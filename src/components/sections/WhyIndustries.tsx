@@ -103,7 +103,9 @@ export function Industries() {
               </article>
             </Reveal>
           ))}
-          <Reveal className="bg-bevred">
+          {/* CTA spans the remaining 2 columns of the last row (lg: 10 industries fill
+              3 rows + 1 cell; sm: 5 rows of 2) so the grid has no empty orphan cell. */}
+          <Reveal className="bg-bevred sm:col-span-2 lg:col-span-2">
             <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-dashed border-creamtext/50 px-6 py-10 text-center">
               <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">YOUR SECTOR</p>
               <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
