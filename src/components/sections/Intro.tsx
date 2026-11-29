@@ -15,8 +15,12 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 40, reduce ? 0 : -40])
 
+  // FIX 2026-11-29 round 2: top padding was py-20 sm:py-28 — the
+  // 112px top padding read as a ~120px empty cream band between the
+  // hero's cropped photo and "A small team in Delhi". The section now
+  // starts immediately below the hero (32–40px top padding).
   return (
-    <section id="intro" aria-labelledby="intro-heading" className="bg-cream py-20 sm:py-28">
+    <section id="intro" aria-labelledby="intro-heading" className="bg-cream pb-20 pt-8 sm:pb-28 sm:pt-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">

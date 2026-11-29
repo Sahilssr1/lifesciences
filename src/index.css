@@ -37,6 +37,18 @@ body {
   outline-offset: 2px;
 }
 
+/* Hero centre-photo width, shared by the photo and the LIFE /
+   SCIENCES split gap so they always stay in sync. Narrow like
+   Royal Bev's bottle: ~23% of viewport width on desktop. */
+:root {
+  --hero-photo-w: min(58vw, 320px);
+}
+@media (min-width: 768px) {
+  :root {
+    --hero-photo-w: min(24vw, 440px);
+  }
+}
+
 /* Display type: very condensed, bold, UPPERCASE sans (Anton). */
 .display {
   font-family: var(--font-display);
