@@ -108,14 +108,14 @@ export default function Header() {
           in-tree fixed div was seen half-clipped at deep scroll, which
           also hid two of its three bars. Icon is the lucide Menu glyph:
           three solid white lines, not hand-drawn spans.
-          FIX 2026-11-29 round 2 (P3): on red sections the red circle
-          was invisible (same red as the background) and the icon could
-          read dark. The circle now has a 3px solid cream outer ring
-          plus a soft drop shadow so it reads on BOTH cream and red,
-          and the icon is three hand-drawn spans with explicit bg-white
-          (never currentColor-dependent, never dark) — the in-header
-          burger above (3 navy lines, no circle, top of page only) is
-          a different state and is intentionally untouched. */}
+          FIX 2026-11-29 round 3: the disc fill is now the darker
+          #a42338 (bevreddisc token) instead of #bb2a40, so the disc
+          reads as a disc on the #bb2a40 section red while staying
+          clearly red; hover deepens to #9c1f33 (bevreddeep). The
+          3px cream ring, shadow and 3 white lines are unchanged.
+          The in-header burger above (3 navy lines, no circle, top
+          of page only) is a different state and is intentionally
+          untouched. */}
       {scrolled &&
         !open &&
         createPortal(
@@ -125,7 +125,7 @@ export default function Header() {
             aria-label="Open menu"
             aria-expanded={open}
             style={{ position: 'fixed', top: 16, left: 16, zIndex: 70, transform: 'none' }}
-            className="flex h-14 w-14 flex-col items-center justify-center gap-[5px] rounded-full border-[3px] border-[#f5f2e9] bg-bevred text-white shadow-[0_12px_32px_rgba(10,10,10,0.35)] transition hover:bg-bevreddeep"
+            className="flex h-14 w-14 flex-col items-center justify-center gap-[5px] rounded-full border-[3px] border-[#f5f2e9] bg-bevreddisc text-white shadow-[0_12px_32px_rgba(10,10,10,0.35)] transition hover:bg-bevreddeep"
           >
             <span aria-hidden className="block h-[3px] w-[26px] bg-white" />
             <span aria-hidden className="block h-[3px] w-[26px] bg-white" />

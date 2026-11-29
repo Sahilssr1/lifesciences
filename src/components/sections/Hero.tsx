@@ -8,38 +8,48 @@ import { IMG } from '../../data/content'
  * rule stands) with a tall lab photograph dead centre, overlapping
  * IN FRONT of both lines, cropped by the bottom edge.
  *
- * HEADLINE GEOMETRY (verified in code, Anton advance ≈ S .47 O .55
- * M .62 Y .50 A .50 / LIFE 1.60em / SCIENCES 3.82em):
- * - Photo is var(--hero-photo-w) = min(24vw, 440px) on desktop
- *   (22.9% of 1920px). SOMYA is 23vw capped at 24rem, so the photo
- *   covers at most the single middle letter M of SOMYA:
- *     1920px: SOMYA ≈1014px wide (453–1467), photo 740–1180 covers
- *       O-tail + M + Y-head — S, O, Y, A all visible.
- *     1440px: SOMYA ≈874px (283–1157), photo 547–893 — same, M only.
- *     1024px: SOMYA ≈623px (200–823), photo 389–635 — same, M only.
- * - Line 2 is SPLIT at lg+: "LIFE" right-aligned in the left half,
- *   "SCIENCES" left-aligned in the right half, each padded away from
- *   the centre by half the photo width + 24px — so the photo sits in
- *   the gap between the words and covers NO letter of line 2:
- *     1920px: LIFE 439–716, SCIENCES 1204–1865, photo 740–1180.
- *     1440px: LIFE 315–523, SCIENCES 917–1414, photo 547–893.
- *     1024px: LIFE 218–365, SCIENCES 659–1010, photo 389–635.
- *   Below lg the split cannot fit, so a single centred "LIFE
- *   SCIENCES" line is used instead (mobile layout).
+ * HEADLINE GEOMETRY (measured from the real Anton latin woff2 with
+ * fontTools — cap height 0.859em, glyph bottom = baseline, yMin ≈ 0;
+ * hhea ascent 1.176em / descent 0.329em, so with line-height 0.88 the
+ * baseline sits 0.8635em below the line-box top):
+ * - SOMYA font-size F = min(23vw, 24rem); section pt = 100px, so the
+ *   SOMYA glyph bottom = 100 + 0.8635 × F px from the section top:
+ *     1920px: F=384 → glyph bottom 432px (43.2svh at 999px height)
+ *     1440px: F=331 → glyph bottom 386px (42.9svh at 900px height)
+ *     1024px: F=236 → glyph bottom 303px (39.5svh at 768px height)
+ *   (Validated: at top 34svh the photo overlapped the glyph bottom by
+ *   ~92px at 1920px = 28% of the 333px cap height — exactly the
+ *   ~25–30% QA saw on O/M/Y. So ~40svh would STILL overlap by ~32px
+ *   at 1920×999 and is not used.)
+ * - Photo top is therefore a HEIGHT-INDEPENDENT px calc, not svh:
+ *   top = 116px + 19.86vw (= glyph bottom + 16px clearance) below the
+ *   1669px cap, and a fixed 448px above it (F caps at 384px there, so
+ *   glyph bottom stays 432px → 448px = 16px clearance). Guaranteed
+ *   ≥16px clearance below the lowest SOMYA glyph at every viewport
+ *   height. The photo still sits in the line-2 gap (LIFE ends 716 /
+ *   SCIENCES starts 1204 at 1920px, photo 740–1180), so no letter of
+ *   either line is covered — the vertical overlap with line 2 is
+ *   inside the gap, by design.
+ * - Photo width var(--hero-photo-w) = min(24vw, 440px) on desktop
+ *   (22.9% of 1920px).
  * - NOTE: show/hide of the two line-2 variants is done on plain
  *   wrapper divs, NOT on .word-mask elements: .word-mask is unlayered
  *   CSS (display: inline-block) which beats Tailwind's layered
  *   `hidden`/`lg:grid` utilities in the cascade.
  *
  * CROP (fix 2026-11-29 round 2): on md+ the photo is ABSOLUTELY
- * positioned with top 34svh and bottom -180px, so it deterministically
+ * positioned with top calc(116px + 19.86vw) — 448px fixed above the
+ * 1669px width cap — and bottom -180px, so it deterministically
  * extends 180px past the hero's bottom edge and is cropped by the
  * section's overflow-hidden — the previous flex/percentage
  * (h-[calc(100%+160px)]) approach was not provably cropping. The
  * section is exactly 100svh at md+ (no bottom padding), and the next
  * section (Intro) now starts with only ~32px top padding, so there is
  * no empty cream band between the cropped photo and "A small team in
- * Delhi".
+ * Delhi". Line 2 is SPLIT at lg+ ("LIFE" right-aligned left half,
+ * "SCIENCES" left-aligned right half, each padded by half the photo
+ * width + 24px); below lg a single centred "LIFE SCIENCES" line is
+ * used instead (mobile layout).
  *
  * Circular red "ISO CERTIFIED" badge mid-left and navy tagline
  * mid-right sit at 62% height, BESIDE the photo below the type
@@ -135,14 +145,17 @@ export default function Hero() {
 
       {/* Tall centre photograph, IN FRONT of both type lines.
           Mobile: in-flow below the type (flex-1, -mt pulls it up over
-          the type). Desktop (md+): absolutely positioned, top 34svh,
-          bottom -180px — extends 180px past the hero's bottom edge
-          and is cropped by the section's overflow-hidden. */}
+          the type). Desktop (md+): absolutely positioned, top
+          calc(116px + 19.86vw) — 448px fixed above the 1669px width
+          cap — bottom -180px: starts 16px BELOW the SOMYA baseline
+          (measured, see header comment — ~40svh would still overlap
+          by ~32px at 1920×999), extends 180px past the hero's bottom
+          edge and is cropped by the section's overflow-hidden. */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[34svh] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2"
+        className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[calc(116px+19.86vw)] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2 min-[1669px]:top-[448px]"
       >
         <div className="h-[52svh] min-h-[380px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] ring-1 ring-black/10 sm:h-[58svh] md:h-full md:min-h-0">
           <img

@@ -8,6 +8,9 @@
   --color-creamdark: #dddbd3;
   --color-bevred: #bb2a40;
   --color-bevreddeep: #9c1f33;
+  /* Fixed hamburger disc on red sections: darker than bevred so the
+     disc reads against the #bb2a40 section red (round 3 fix). */
+  --color-bevreddisc: #a42338;
   --color-bevnavy: #162355;
   --color-creamtext: #f5f2e9;
   --font-display: "Anton", "Arial Narrow", sans-serif;
