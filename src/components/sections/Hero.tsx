@@ -41,6 +41,7 @@ import { IMG } from '../../data/content'
 const FOCUS_WORDS = ['Clinical Trials', 'Regulatory', 'Medical Devices'] as const
 const EASE = [0.22, 1, 0.36, 1] as const
 
+const CUTOUT_FILTER = 'brightness(1.04) contrast(1.06) saturate(1.12) url(#hero-cutout)'
 const STILL_SRCSET = [600, 900, 1300].map((w) => `${IMG.heroStill}&w=${w} ${w}w`).join(', ')
 
 function AnimatedWord({
@@ -189,6 +190,13 @@ function StillLayer({
             height={1255}
             fetchPriority="high"
             decoding="async"
+            // The cut-out filter is INLINE, not in index.css: in the built
+            // site the CSS is an external file, and some Chromium/Edge
+            // builds resolve url(#hero-cutout) against that stylesheet's
+            // URL instead of the page — the filter is then silently
+            // skipped and the photo's white backdrop shows as a box.
+            // Inline styles always resolve against the document.
+            style={ghost ? undefined : { filter: CUTOUT_FILTER }}
             className={`${ghost ? 'hero-still-ghost' : 'hero-still-img'} h-full w-full object-cover object-[50%_20%]`}
           />
         </motion.div>

@@ -213,7 +213,9 @@ body {
   /* Lift the sweep to pure white, then #hero-cutout (inline SVG in
      Hero.tsx) maps near-white to transparent. The bottom fade lets
      the table's soft shadows dissolve into the cream. */
-  filter: brightness(1.04) contrast(1.06) saturate(1.12) url(#hero-cutout);
+  /* filter (incl. url(#hero-cutout)) is set INLINE in Hero.tsx — see
+     the comment there; a fragment url() in this external stylesheet
+     is not resolved against the page by every browser. */
   -webkit-mask-image: radial-gradient(ellipse 58% 70% at 50% 44%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 58% 70% at 50% 44%, #000 72%, transparent 100%);
 }
