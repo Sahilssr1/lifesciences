@@ -26,7 +26,7 @@ export function Why() {
                   { icon: Languages, title: 'Native speakers, every project', body: 'Professional, highly trained native language translators for each individual project.' },
                   { icon: Globe2, title: '24×7, worldwide', body: 'Making our services available 24×7 has proved highly beneficial for us and our global customers alike.' },
                 ].map((f) => (
-                  <div key={f.title} className="flex gap-4 border-t-2 border-bevnavy/30 pt-4">
+                  <div key={f.title} className="flex gap-4 border-2 border-bevnavy p-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-bevred bg-bevnavy text-creamtext">
                       <f.icon className="h-5 w-5" aria-hidden />
                     </span>
@@ -41,10 +41,10 @@ export function Why() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="grid gap-x-8 sm:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {WHY.map((w, i) => (
                 <Reveal key={w.title} delay={Math.min(i * 0.04, 0.3)}>
-                  <div className="flex gap-4 border-t-2 border-bevnavy/30 py-5">
+                  <div className="flex h-full gap-4 border-2 border-bevnavy p-5">
                     <span className="font-display text-lg text-bevred">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -92,7 +92,7 @@ export function Industries() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((ind, i) => (
             <Reveal key={ind.name} delay={Math.min(i * 0.03, 0.24)} className="bg-bevred">
-              <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-creamtext/50 px-6 py-10 text-center">
+              <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-creamtext px-6 py-10 text-center">
                 <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">
                   {String(i + 1).padStart(2, '0')}
                 </p>
@@ -106,7 +106,7 @@ export function Industries() {
           {/* CTA spans the remaining 2 columns of the last row (lg: 10 industries fill
               3 rows + 1 cell; sm: 5 rows of 2) so the grid has no empty orphan cell. */}
           <Reveal className="bg-bevred sm:col-span-2 lg:col-span-2">
-            <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-dashed border-creamtext/50 px-6 py-10 text-center">
+            <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-creamtext px-6 py-10 text-center">
               <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">YOUR SECTOR</p>
               <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
                 Not listed here?

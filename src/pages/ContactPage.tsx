@@ -43,7 +43,7 @@ export default function ContactPage() {
             <div className="mt-7 space-y-5">
               {OFFICES.map((o, i) => (
                 <Reveal key={o.city} delay={0.08 + i * 0.04} initialOpacity={0.6} duration={0.45}>
-                  <article className="border-2 border-bevnavy/40 bg-white/40 p-6">
+                  <article className="border-2 border-bevnavy/60 bg-white/40 p-6">
                     <h3 className="flex items-center gap-2 font-display text-lg uppercase tracking-wide text-bevnavy">
                       <MapPin className="h-5 w-5 text-bevred" aria-hidden /> {o.city}
                     </h3>
@@ -62,11 +62,11 @@ export default function ContactPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="mailto:info@somyatrans.com"
-                  className="btn btn-red"
+                  className="btn btn-red-on-cream"
                 >
                   <Mail className="h-4 w-4" aria-hidden /> info@somyatrans.com
                 </a>
-                <span className="inline-flex items-center gap-2 border-2 border-bevnavy/40 px-5 py-2.5 text-sm font-bold text-bevnavy">
+                <span className="inline-flex items-center gap-2 border-2 border-bevnavy/60 px-5 py-2.5 text-sm font-bold text-bevnavy">
                   <Clock className="h-4 w-4 text-bevred" aria-hidden /> 24×7 availability
                 </span>
               </div>

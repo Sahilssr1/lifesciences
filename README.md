@@ -92,12 +92,14 @@ transparent background — no white chip/card behind it anywhere).
 It is paired with an Anton text wordmark "SOMYA / LIFE SCIENCES"
 (navy on cream, cream on red) in the header, overlay menu and
 footer, and appears on its own in the preloader. On red
-backgrounds (overlay menu) it sits inside a cream circle so the
-red monogram stays visible. The old 225×80 logo files are backed
-up locally in `.backup/` (gitignored, not deployed). The old
-logo's embedded "ISO 17100:2015 Certified Company" text is gone
-with it — no ISO number is on the logo; the ISO 9001:2015 line
-remains as footer text.
+backgrounds (overlay menu) the CREAM variant is used instead
+(`public/logo-cream.png`, generated 2026-11-29 by recolouring the
+red pixels of `logo.png` to cream #f5f2e9 with PIL, alpha kept):
+cream monogram directly on red, NO disc, NO circle, NO chip. The old
+225×80 logo files are backed up locally in `.backup/` (gitignored,
+not deployed). The old logo's embedded "ISO 17100:2015 Certified Company"
+text is gone with it — no ISO number is on the logo; the ISO 9001:2015
+line remains as footer text.
 
 ## Develop
 

@@ -23,7 +23,10 @@ import { SectionHead } from './Royal'
  * there is no expand animation: all panels equal width, full
  * captions visible. Same 6 existing collage images + labels + codes
  * as before — no images swapped (the PATIENT CARE / HEALTHCARE
- * PROFESSIONALS label mismatch still awaits the user's call). */
+ * PROFESSIONALS label mismatch still awaits the user's call). Alt
+ * texts were corrected 2026-11-29 to describe what each image
+ * actually shows (03 virus model, 05 hands on a laptop with a
+ * stethoscope, 06 anatomical heart model) — labels unchanged. */
 export default function ImageCollage() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)

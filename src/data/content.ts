@@ -39,7 +39,7 @@ export const COLLAGE = [
   },
   {
     src: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?q=80&w=1200&auto=format&fit=crop',
-    alt: 'Laboratory test tubes held up for analysis',
+    alt: 'Detailed 3D model of a virus particle',
     label: 'Diagnostics',
     x: -170, y: 60, rotate: 5,
   },
@@ -51,13 +51,13 @@ export const COLLAGE = [
   },
   {
     src: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop',
-    alt: 'Doctor consulting with a patient',
+    alt: 'Hands typing on a laptop with a stethoscope resting nearby',
     label: 'Patient care',
     x: -40, y: -150, rotate: 3,
   },
   {
     src: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1200&auto=format&fit=crop',
-    alt: 'Biotechnology laboratory work',
+    alt: 'Anatomical model of a human heart',
     label: 'Biotechnology',
     x: 30, y: 140, rotate: -4,
   },

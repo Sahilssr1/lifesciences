@@ -23,10 +23,10 @@ export function Global() {
               translators.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <span className="inline-flex items-center gap-2 border-2 border-bevnavy/40 px-4 py-2 text-sm font-bold">
+              <span className="inline-flex items-center gap-2 border-2 border-bevnavy/60 px-4 py-2 text-sm font-bold">
                 <Clock className="h-4 w-4 text-bevred" aria-hidden /> 24×7 availability
               </span>
-              <span className="inline-flex items-center gap-2 border-2 border-bevnavy/40 px-4 py-2 text-sm font-bold">
+              <span className="inline-flex items-center gap-2 border-2 border-bevnavy/60 px-4 py-2 text-sm font-bold">
                 <Mail className="h-4 w-4 text-bevred" aria-hidden /> Reply within 3 hours
               </span>
             </div>
@@ -40,7 +40,7 @@ export function Global() {
           <div className="space-y-4">
             {OFFICES.map((o, i) => (
               <Reveal key={o.city} delay={i * 0.08}>
-                <article className="border-2 border-bevnavy/40 bg-white/40 p-6">
+                <article className="border-2 border-bevnavy/60 bg-white/40 p-6">
                   <h3 className="flex items-center gap-2 font-display text-lg uppercase tracking-wide text-bevnavy">
                     <MapPin className="h-5 w-5 text-bevred" aria-hidden /> {o.city}
                   </h3>

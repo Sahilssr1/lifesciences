@@ -122,6 +122,23 @@ body {
   border-color: #bb2a40;
   box-shadow: inset -6px 0 0 #bb2a40;
 }
+/* FIX 2026-11-29: red button sitting ON CREAM (About Somya, See what
+   we do, email button). The plain .btn-red cream border blends into
+   the cream background and reads as a borderless solid rectangle,
+   so this variant carries a visible NAVY 2px border instead. Hover
+   is the same flat colour-swap: cream fill, red text, border swaps
+   to red so it stays visible against the cream hover fill. */
+.btn-red-on-cream {
+  background: #bb2a40;
+  color: #f5f2e9;
+  border: 2px solid #162355;
+}
+.btn-red-on-cream:hover {
+  background: #f5f2e9;
+  color: #bb2a40;
+  border-color: #bb2a40;
+  box-shadow: inset -6px 0 0 #bb2a40;
+}
 .btn-navy {
   background: #162355;
   color: #f5f2e9;

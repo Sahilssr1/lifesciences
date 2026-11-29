@@ -60,7 +60,7 @@ export default function AboutPage() {
                 languages such as Spanish, French, German, Japanese and Portuguese, and have a
                 global network of qualified native translators.
               </p>
-              <Link to="/services" className="btn btn-red mt-8">
+              <Link to="/services" className="btn btn-red-on-cream mt-8">
                 See what we do <ArrowRight className="h-5 w-5" aria-hidden />
               </Link>
             </Reveal>

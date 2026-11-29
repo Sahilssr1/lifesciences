@@ -67,7 +67,7 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
                 that we give our best shot every time.
               </p>
               {showAboutButton && (
-                <Link to="/about" className="btn btn-red mt-8">
+                <Link to="/about" className="btn btn-red-on-cream mt-8">
                   About Somya
                 </Link>
               )}

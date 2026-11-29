@@ -104,7 +104,7 @@ export function ServicesCarousel() {
                     className="aspect-[4/3] w-full object-cover"
                     draggable={false}
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t-2 border-creamtext/40 bg-bevnavy px-5 py-3.5 text-sm font-bold text-creamtext">
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t-2 border-creamtext/60 bg-bevnavy px-5 py-3.5 text-sm font-bold text-creamtext">
                     <span>{s.title}</span>
                     <span className="text-creamtext/80">
                       {s.no} / 09
@@ -170,7 +170,7 @@ export function ServicesList() {
                 className={`border-2 px-5 py-2.5 font-display text-sm uppercase tracking-wide transition ${
                   group === g
                     ? 'border-bevnavy bg-bevred text-creamtext'
-                    : 'border-bevnavy/25 text-bevnavy hover:border-bevred hover:text-bevred'
+                    : 'border-bevnavy/60 text-bevnavy hover:border-bevred hover:text-bevred'
                 }`}
               >
                 {g === 'All' ? 'All services' : g}
@@ -179,10 +179,10 @@ export function ServicesList() {
           </div>
         </Reveal>
 
-        <div className="mt-10 space-y-0 border-t-2 border-bevnavy/30">
+        <div className="mt-10 space-y-6">
           {visible.map((s, i) => (
             <Reveal key={s.id} delay={Math.min(i * 0.03, 0.2)}>
-              <article id={s.id} className="grid gap-6 border-b-2 border-bevnavy/30 py-8 lg:grid-cols-[80px_1fr_1.2fr] lg:gap-10">
+              <article id={s.id} className="grid gap-6 border-2 border-bevnavy px-5 py-8 sm:px-8 lg:grid-cols-[80px_1fr_1.2fr] lg:gap-10">
                 <p className="display text-3xl text-bevred">{s.no}</p>
                 <div>
                   <h3 className="display text-2xl leading-tight text-bevnavy sm:text-3xl">{s.title}</h3>
