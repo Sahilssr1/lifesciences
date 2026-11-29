@@ -1,23 +1,28 @@
 import Hero from '../components/sections/Hero'
 import Intro from '../components/sections/Intro'
 import Expertise from '../components/sections/Expertise'
-import Services from '../components/sections/Services'
+import { ServicesCarousel } from '../components/sections/Services'
 import ImageCollage from '../components/ImageCollage'
 import { Why, Industries } from '../components/sections/WhyIndustries'
 import { Global, FinalCta } from '../components/sections/GlobalCta'
+import { WaveDivider } from '../components/Royal'
 
-// Collage is imported statically: lazy-loading it caused a
-// "Loading visual story…" flash below the fold on first paint.
+// Royal Bev homepage order: Hero → About intro → Services carousel
+// (red) → Expertise (red) → Visual Story → Industries (red) → Why →
+// Global Reach → Final CTA (red) → Footer (cream).
 export default function Home() {
   return (
     <main>
       <Hero />
       <Intro />
+      <WaveDivider from="#e9e7dc" to="#bb2a40" />
+      <ServicesCarousel />
       <Expertise />
+      <WaveDivider from="#bb2a40" to="#e9e7dc" flip />
       <ImageCollage />
-      <Services />
-      <Why />
       <Industries />
+      <WaveDivider from="#bb2a40" to="#e9e7dc" flip />
+      <Why />
       <Global />
       <FinalCta />
     </main>

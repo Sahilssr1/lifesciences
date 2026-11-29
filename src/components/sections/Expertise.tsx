@@ -1,47 +1,84 @@
-import { ArrowDown } from 'lucide-react'
-import ExpertiseCardStack from '../ExpertiseCardStack'
+import { ArrowUpRight } from 'lucide-react'
+import { EXPERTISE } from '../../data/content'
 import { Reveal } from '../Reveal'
+import { Rings, SectionHead } from '../Royal'
 
-/**
- * Our Expertise — now a Skiper17-style sticky card stack (hand-built,
- * see ExpertiseCardStack.tsx): as you scroll, each card sticks, then
- * scales down slightly and rotates a few degrees as the next card
- * slides over it (GSAP ScrollTrigger + Lenis). Mobile and
- * prefers-reduced-motion get a plain stacked list instead.
- */
+/** Expertise — Royal Bev red-band language. The Skiper17 sticky card
+ * stack was REPLACED by this section (see README): 7 expertise areas
+ * as oversized numbered rows with full 2-sentence descriptions, chips
+ * and a "Discuss a {title} project" link. No sticky stack, no Skiper
+ * credit anywhere on the site. */
 export default function Expertise() {
   return (
-    <section id="expertise" aria-labelledby="expertise-heading" className="bg-pine py-16 text-white sm:py-20 dark:bg-pinedark">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section
+      id="expertise"
+      aria-labelledby="expertise-heading"
+      className="relative overflow-hidden bg-bevred py-20 text-creamtext sm:py-28"
+    >
+      <Rings />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <p className="eyebrow text-teallight">C — Our expertise</p>
-            <h2
-              id="expertise-heading"
-              className="display mt-4 max-w-2xl text-4xl font-extrabold sm:text-5xl"
-            >
-              Seven fields. One promise: nothing lost in translation.
-            </h2>
+            <SectionHead
+              onRed
+              script="One promise: nothing lost in translation."
+              title="Seven Fields"
+            />
+            <span id="expertise-heading" className="sr-only">
+              Seven Fields
+            </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="max-w-md text-[15px] leading-relaxed text-white/70">
+            <p className="max-w-md text-[15px] leading-relaxed text-creamtext/85">
               We provide translation services for diverse LifeScience areas including
               biotechnology, food processing, pharmaceuticals and biomedicine — for
               pharmaceutical, biotech, bio-pharmaceutical, clinical trials, regulatory, contract
               research, manufacturing, diagnostic and medical device organizations.
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teallight">
-              <ArrowDown className="h-4 w-4" aria-hidden /> Scroll — each field stacks as you go
-            </p>
           </Reveal>
         </div>
 
-        <ExpertiseCardStack />
+        <div className="mt-14 border-t-2 border-creamtext/25">
+          {EXPERTISE.map((item, i) => (
+            <Reveal key={item.id} delay={Math.min(i * 0.04, 0.24)}>
+              <article className="grid gap-5 border-b-2 border-creamtext/25 py-10 lg:grid-cols-[110px_1fr_1.4fr] lg:gap-10">
+                <p className="display distress text-[clamp(2.6rem,5vw,4rem)] leading-none text-creamtext/90">
+                  {item.no}
+                </p>
+                <div>
+                  <h3 className="display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.02] text-creamtext">
+                    {item.title}
+                  </h3>
+                  <p className="script mt-2 text-[1.6rem] leading-tight text-creamtext/90">{item.short}</p>
+                  <a
+                    href="/contact"
+                    className="mt-5 inline-flex items-center gap-2 font-display text-sm uppercase tracking-wide text-creamtext underline-offset-4 hover:text-bevnavy hover:underline"
+                  >
+                    Discuss a {item.title.toLowerCase()} project{' '}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                </div>
+                <div>
+                  <p className="text-[15px] leading-relaxed text-creamtext/90">{item.body}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {item.docs.map((d) => (
+                      <li
+                        key={d}
+                        className="border border-creamtext/40 px-3 py-1.5 text-xs font-bold text-creamtext"
+                      >
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
 
-        {/* Verified facts only, under the stack. */}
-        <div className="mt-12 border-t border-white/12 pt-6 sm:mt-16">
-          <p className="text-sm font-bold tracking-wide text-teallight">ISO 9001:2015 CERTIFIED</p>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/70">
+        <div className="mt-12">
+          <p className="font-display text-lg uppercase tracking-wide">ISO 9001:2015 Certified</p>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-creamtext/85">
             Up to 100 languages, with native-speaker review on every project — and a free
             quote within 3 hours.
           </p>

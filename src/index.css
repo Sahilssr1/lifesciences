@@ -1,39 +1,18 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
-  /* Life-science theme — clinical, biotech / research-institute palette.
-     Light: clinical white + soft mint + pale lab blue. Dark: deep pine. */
-  --color-mint: #ecfdf5;
-  --color-mist: #f0fdf9;
-  --color-labblue: #eff6ff;
-  --color-sage: #a7f3d0;
-  --color-sagelight: #d1fae5;
-  --color-paper: #ffffff;
-  --color-soft: #ffffff;
-  /* Teal scale */
-  --color-teal: #0d9488;
-  --color-tealdeep: #0f766e;
-  --color-tealbright: #2dd4bf;
-  --color-teallight: #5eead4;
-  --color-pinedeep: #134e4a;
-  /* Pine ink / dark */
-  --color-pine: #0f2a2e;
-  --color-pinedark: #0b1f1e;
-  --color-pinecard: #14332f;
-  --color-pinecard2: #1a3d38;
-  /* Scientific blue (secondary accent) */
-  --color-science: #1769aa;
-  --color-sciencebright: #60a5fa;
-  /* Text */
-  --color-ink: #0f2a2e;
-  --color-minttext: #d1fae5;
-  --color-muted: #475569;
-  --color-muteddark: #a7f3d0;
-  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
-  --font-heading: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  /* Royal Bev visual language — Somya content only.
+     Warm textured cream, brand red, deep navy. Single cream theme:
+     no dark mode anywhere (Royal Bev has none). */
+  --color-cream: #e9e7dc;
+  --color-creamdark: #dddbd3;
+  --color-bevred: #bb2a40;
+  --color-bevreddeep: #9c1f33;
+  --color-bevnavy: #162355;
+  --color-creamtext: #f5f2e9;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-body: "Manrope", system-ui, sans-serif;
 }
 
 html {
@@ -42,88 +21,116 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: #ffffff;
-  color: #0f2a2e;
+  background: #e9e7dc;
+  color: #162355;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-.dark body {
-  background: #0b1f1e;
-  color: #d1fae5;
-}
-
 ::selection {
-  background: #0d9488;
-  color: #ffffff;
+  background: #bb2a40;
+  color: #f5f2e9;
 }
 
 :focus-visible {
-  outline: 3px solid #0d9488;
+  outline: 3px solid #bb2a40;
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
-/* Editorial display type */
+/* Display type: very condensed, bold, UPPERCASE sans (Anton). */
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-}
-
-/* Giant hero wordmark — life-science recolour. Light: pale teal on the
-   mint-white hero (decorative, not body text). Dark: bright teal at
-   0.72 on deep pine. SCIENCE below stays solid and high-contrast. */
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 0.82;
-  color: rgba(13, 148, 136, 0.22);
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 18px 40px rgba(15, 42, 46, 0.1);
-}
-.dark .wordmark {
-  color: rgba(45, 212, 191, 0.72);
-  text-shadow: 0 2px 0 rgba(45, 212, 191, 0.2), 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-
-/* Bottom SCIENCE wordmark — solid pine in light, solid mint in dark. */
-.wordmark-science {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 0.82;
-  color: rgba(15, 42, 46, 0.88);
-  text-shadow: none;
-}
-.dark .wordmark-science {
-  color: rgba(209, 250, 229, 0.9);
-  text-shadow: none;
-}
-
-.bubble {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-}
-
-.eyebrow {
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-weight: 400;
   text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
 }
 
-/* Hairline rules used instead of card borders */
-.rule {
-  border-color: rgba(15, 42, 46, 0.14);
+/* Script eyebrows/labels: loose handwritten (Caveat), sentence case. */
+.script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  line-height: 1.1;
 }
-.dark .rule {
-  border-color: rgba(209, 250, 229, 0.16);
+
+/* Subtle eroded / distressed texture on display headings.
+   A feTurbulence mask speckles the letter edges. If the mask URL is
+   unsupported it is ignored and the type renders solid — never blank. */
+.distress {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.96 0'/><feComponentTransfer><feFuncA type='linear' slope='6' intercept='-4.6'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.96 0'/><feComponentTransfer><feFuncA type='linear' slope='6' intercept='-4.6'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  -webkit-mask-size: 240px 240px;
+  mask-size: 240px 240px;
+}
+
+/* Site-wide SVG grain / noise overlay (feTurbulence data-URI). */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/></filter><rect width='180' height='180' filter='url(%23g)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* Sharp-cornered Royal Bev buttons: rectangular, uppercase condensed
+   sans, ~55-70px tall. Hover is a flat colour-swap, no shadow/lift. */
+.btn {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0.9rem 2rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  border-radius: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-red {
+  background: #bb2a40;
+  color: #f5f2e9;
+}
+.btn-red:hover {
+  background: #f5f2e9;
+  color: #bb2a40;
+  box-shadow: inset -6px 0 0 #bb2a40;
+}
+.btn-navy {
+  background: #162355;
+  color: #f5f2e9;
+}
+.btn-navy:hover {
+  background: #f5f2e9;
+  color: #162355;
+  box-shadow: inset -6px 0 0 #162355;
+}
+.btn-cream {
+  background: #f5f2e9;
+  color: #bb2a40;
+}
+.btn-cream:hover {
+  background: #bb2a40;
+  color: #f5f2e9;
+  box-shadow: inset -6px 0 0 #f5f2e9;
+}
+.btn-outline-cream {
+  background: transparent;
+  color: #f5f2e9;
+  box-shadow: inset 0 0 0 2px #f5f2e9;
+}
+.btn-outline-cream:hover {
+  background: #f5f2e9;
+  color: #bb2a40;
+}
+
+/* Hairline rules */
+.rule {
+  border-color: rgba(22, 35, 85, 0.16);
 }
 .rule-light {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(245, 242, 233, 0.22);
 }
 
 /* Thin scrollbar-free horizontal scroller */
@@ -136,8 +143,7 @@ body {
 }
 
 /* Word-rise headline: each word in an overflow-hidden mask.
-   Padding is generous (0.24em) so descenders (g, y, j) are never cut
-   mid-animation or at rest. */
+   Padding is generous (0.24em) so descenders are never cut. */
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -147,27 +153,6 @@ body {
 }
 .word-inner {
   display: inline-block;
-  will-change: transform;
-}
-
-/* Subtle molecule / lab dot pattern for the hero background —
-   lightweight CSS only, no image, no WebGL. */
-.dna-dots {
-  background-image: radial-gradient(circle, rgba(13, 148, 136, 0.16) 1.2px, transparent 1.4px),
-    radial-gradient(circle, rgba(23, 105, 170, 0.12) 1.2px, transparent 1.4px);
-  background-size: 26px 26px, 26px 26px;
-  background-position: 0 0, 13px 13px;
-}
-.dark .dna-dots {
-  background-image: radial-gradient(circle, rgba(45, 212, 191, 0.14) 1.2px, transparent 1.4px),
-    radial-gradient(circle, rgba(96, 165, 250, 0.1) 1.2px, transparent 1.4px);
-}
-
-/* Sticky card stack (Skiper17-style, hand-built): cards are sticky on
-   md+ screens; GSAP scales/rotates the card underneath as the next
-   one scrolls over it. On mobile and reduced-motion they are plain
-   stacked cards — no overlap, no clipping. */
-.card-stack-card {
   will-change: transform;
 }
 

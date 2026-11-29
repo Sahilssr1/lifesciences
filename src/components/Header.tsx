@@ -1,144 +1,198 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { NAV } from '../data/content'
-import { useTheme } from '../theme'
+import { Search, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { SERVICES } from '../data/content'
 
-function ThemeToggle({ className = '' }: { className?: string }) {
-  const { theme, toggle } = useTheme()
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-      aria-pressed={theme === 'dark'}
-      title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition ${className}`}
-    >
-      {theme === 'dark' ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
-    </button>
-  )
-}
+const MENU = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Contact', to: '/contact' },
+]
 
+/** Royal Bev header: NO conventional top bar. Transparent ~100px
+ * header — hamburger far left, centred Somya logo (white chip),
+ * circled "EN" badge far right (visual badge only; Somya has no
+ * language toggle). On scroll the header disappears and the hamburger
+ * becomes a fixed solid-red circle top-left. Click opens a full-screen
+ * RED overlay menu with a functional search pill that filters the
+ * service links. */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const { pathname } = useLocation()
-  const atTop = pathname === '/'
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 120)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    setOpen(false)
+    setQuery('')
+  }, [pathname])
 
-  const solid = scrolled || !atTop || open
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open ])
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return SERVICES
+    return SERVICES.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.body.toLowerCase().includes(q) ||
+        s.group.toLowerCase().includes(q),
+    )
+  }, [query])
+
+  const burger = (
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      aria-label="Open menu"
+      aria-expanded={open}
+      className={
+        scrolled
+          ? 'flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-bevred text-creamtext shadow-lg transition hover:bg-bevreddeep'
+          : 'flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] transition'
+      }
+    >
+      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
+      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
+      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
+    </button>
+  )
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid
-          ? 'bg-paper/90 text-ink shadow-[0_10px_40px_-18px_rgba(15,42,46,0.45)] backdrop-blur dark:bg-pine/90 dark:text-minttext'
-          : 'bg-transparent text-ink dark:text-minttext'
-      }`}
-    >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Somya Life Sciences — home">
-          <span className="flex items-center rounded-md bg-white px-2.5 py-1.5 ring-1 ring-black/5 dark:ring-white/10">
-            <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-9 w-auto" />
-          </span>
-          <span className="hidden leading-tight sm:block">
-            <span className="block font-display text-[15px] font-extrabold tracking-wide">
-              SOMYA LIFE SCIENCES
+    <>
+      {/* Top header — hides on scroll; the red circle takes over. */}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ${
+          scrolled ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
+        <div className="mx-auto flex h-[100px] max-w-[1600px] items-center justify-between px-5 sm:px-8">
+          <div className="flex w-24 justify-start">{!scrolled && burger}</div>
+          <Link to="/" className="flex items-center" aria-label="Somya Life Sciences — home">
+            <span className="flex items-center rounded-sm bg-white px-3 py-2 shadow-sm ring-1 ring-black/5">
+              <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-10 w-auto sm:h-12" />
             </span>
-            <span className="block text-[10px] font-semibold tracking-[0.18em] opacity-60">
-              ISO 9001:2015 CERTIFIED
-            </span>
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex" aria-label="Primary">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.to}
-              className={({ isActive }) =>
-                `group relative shrink-0 whitespace-nowrap pb-1 text-[13.5px] font-semibold tracking-wide opacity-85 transition hover:opacity-100 ${
-                  isActive && !item.to.includes('#') ? 'opacity-100' : ''
-                }`
-              }
-            >
-              {item.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-tealdeep transition-transform duration-300 group-hover:scale-x-100" />
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle className="text-ink hover:bg-black/5 dark:text-minttext dark:hover:bg-white/10" />
-          <Link
-            to="/contact"
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-black dark:bg-tealbright dark:text-ink xl:inline-flex"
-          >
-            Contact Our Experts <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition hover:bg-black/5 dark:hover:bg-white/10 xl:hidden"
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex w-24 justify-end">
+            <span
+              aria-hidden
+              title="English"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-bevnavy font-display text-sm tracking-wide text-bevnavy"
+            >
+              EN
+            </span>
+          </div>
         </div>
-      </div>
+      </header>
+
+      {/* Scrolled state: fixed solid-red circle, top-left, always visible. */}
+      {scrolled && !open && (
+        <div className="fixed left-5 top-5 z-50 sm:left-8">{burger}</div>
+      )}
 
       <AnimatePresence>
         {open && (
-          <motion.nav
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-paper text-ink dark:bg-pine dark:text-minttext xl:hidden"
-            aria-label="Mobile"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[100] overflow-y-auto bg-bevred text-creamtext"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
           >
-            <div className="space-y-1 px-5 pb-6 pt-2">
-              {NAV.map((item, i) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
+            <div className="mx-auto flex min-h-full max-w-7xl flex-col px-5 pb-10 pt-6 sm:px-8">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center rounded-sm bg-white px-3 py-2">
+                  <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-10 w-auto" />
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-bevreddeep text-creamtext transition hover:bg-bevnavy"
                 >
-                  <Link
-                    to={item.to}
-                    className="flex items-center justify-between border-b border-ink/10 py-3.5 font-display text-lg font-bold dark:border-white/10"
-                  >
-                    {item.label}
-                    <ArrowRight className="h-4 w-4 text-pinedeep dark:text-teallight" aria-hidden />
-                  </Link>
-                </motion.div>
-              ))}
-              <div className="flex items-center justify-between pt-4">
-                <p className="text-sm opacity-60">New Delhi · Mumbai · Noida — 24×7, worldwide.</p>
-                <ThemeToggle className="bg-black/5 text-ink dark:bg-white/10 dark:text-minttext" />
+                  <X className="h-7 w-7" aria-hidden />
+                </button>
               </div>
-              <a
-                href="mailto:info@somyatrans.com"
-                className="mt-2 inline-block text-sm font-semibold text-pinedeep dark:text-teallight"
-              >
-                info@somyatrans.com
-              </a>
+
+              <nav aria-label="Menu" className="mt-10 flex-1">
+                <ul className="space-y-1">
+                  {MENU.map((item, i) => (
+                    <motion.li
+                      key={item.label}
+                      initial={{ opacity: 0, x: -24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.08 + i * 0.06 }}
+                    >
+                      <Link
+                        to={item.to}
+                        className="display distress block text-[clamp(3rem,9vw,5.5rem)] leading-[1.02] text-creamtext transition hover:text-bevnavy"
+                      >
+                        {item.label}
+                      </Link>
+                      {item.label === 'Services' && (
+                        <ul className="mb-4 mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+                          {filtered.map((s) => (
+                            <li key={s.id}>
+                              <Link
+                                to={`/services#${s.id}`}
+                                className="text-[15px] font-semibold text-creamtext/85 underline-offset-4 transition hover:text-white hover:underline"
+                              >
+                                {s.title}
+                              </Link>
+                            </li>
+                          ))}
+                          {filtered.length === 0 && (
+                            <li className="text-[15px] text-creamtext/70">
+                              No service matches “{query}”.
+                            </li>
+                          )}
+                        </ul>
+                      )}
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="mt-10">
+                <label className="flex items-center gap-3 rounded-full bg-creamtext px-6 py-4 text-bevnavy shadow-lg">
+                  <Search className="h-5 w-5 shrink-0 text-bevred" aria-hidden />
+                  <span className="sr-only">Search services</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search our services…"
+                    className="w-full bg-transparent text-[15px] font-semibold outline-none placeholder:text-bevnavy/50"
+                  />
+                </label>
+                <p className="mt-4 text-sm font-semibold text-creamtext/75">
+                  New Delhi · Mumbai · Noida — 24×7, worldwide ·{' '}
+                  <a href="mailto:info@somyatrans.com" className="underline underline-offset-4">
+                    info@somyatrans.com
+                  </a>
+                </p>
+              </div>
             </div>
-          </motion.nav>
+          </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }

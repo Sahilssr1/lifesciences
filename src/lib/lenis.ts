@@ -2,8 +2,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
 /**
- * Shared Lenis instance (smooth scrolling, used by the Skiper17-style
- * card stack). Created once in App.tsx. Skipped entirely when the user
+ * Shared Lenis instance (smooth scrolling, used by the services
+ * carousel scroll-zoom and section reveals). Created once in App.tsx. Skipped entirely when the user
  * prefers reduced motion.
  */
 let lenis: Lenis | null = null

@@ -8,28 +8,53 @@ React 19 + TypeScript + Vite + Tailwind CSS v4 + Framer Motion + React Router
 No backend, no database. The quote/contact form is a simulated submission only
 (shows a success state on the page; it sends no email).
 
-## Theme
+## Theme — Royal Bev visual language (design reference only)
 
-Life-science theme: clinical white + soft mint (#ECFDF5) + pale lab blue
-(#EFF6FF), deep pine-teal ink (#0F2A2E), primary teal (#0D9488 / #0F766E),
-scientific blue (#1769AA) as secondary accent. Dark mode: deep pine
-(#0B1F1E / #0F2A2E) with bright teal (#2DD4BF) accents and mint text
-(#D1FAE5). Sun/Moon toggle in the navbar (localStorage `somya-theme`,
-system default, pre-paint). No gold/amber anywhere.
+Warm textured cream (#E9E7DC / #DDDBD3), brand red (#BB2A40), deep navy
+(#162355). Three type voices, NO serif: Anton (very condensed bold
+uppercase display, distressed via an SVG feTurbulence mask + site-wide
+grain overlay), Caveat (handwritten script eyebrows/labels), Manrope
+(body/UI). Sharp-cornered rectangular buttons (red fill/white text,
+navy for VIEW buttons; flat colour-swap hover, no shadow/lift).
+Wavy/curved SVG dividers (cream ↔ red), concentric-ring motifs in red
+sections, line/clip text reveals (GSAP ScrollTrigger / Framer Motion),
+scroll-linked zoom on the carousel centre image, fanned/tilted cards.
+No marquee/ticker, no auto-playing video. **Single cream theme — no
+dark mode**: the dark/white toggle and the dark theme were removed
+entirely in this rebuild (`src/theme.tsx` deleted, pre-paint dark
+script removed from `index.html`); the old `somya-theme` localStorage
+key is never read or written and is harmless. The life-science
+teal/mint palette was replaced by cream/red/navy.
 
-## Animation — Skiper17 card stack
+No Royal Bev business content, products, branding, logo, text or
+company details were copied — Royal Bev was used as a visual/design
+reference only. All copy, services, offices and claims are Somya's.
 
-The Expertise section uses a hand-built sticky card stack inspired by
-Skiper UI skiper17 — "Card stack with gsap and rotate"
-(https://skiper-ui.com/v1/skiper17). The Skiper component source was NOT
-copied or installed; our own implementation lives in
-`src/components/ExpertiseCardStack.tsx` (GSAP ScrollTrigger scale/rotate
-+ Lenis smooth scrolling, `src/lib/lenis.ts`). As the user scrolls, each
-expertise card sticks, then scales down slightly and rotates a few
-degrees as the next card slides over it. On mobile (&lt;768px) and with
-prefers-reduced-motion the cards are a plain stacked list — no overlap,
-no clipping. Skiper UI's free version requires attribution, so the
-inspiration is credited in the footer and here.
+## What was dropped / changed in the Royal Bev rebuild
+
+- Goldie variant selector (01/02/03) — dropped; the Royal Bev hero has
+  none. Hero is now two lines of giant distressed red type
+  ("SOMYA" / "LIFE SCIENCES") with a tall lab photograph dead centre
+  in front of both lines, cropped by the bottom edge, no CTA in the
+  hero viewport.
+- Giant SCIENCE wordmark — dropped.
+- Dark/white toggle + dark theme — removed (see Theme above).
+- Skiper17 sticky card stack — REPLACED by a Royal Bev-style red
+  section: 7 expertise areas as oversized numbered rows (01–07) with
+  full 2-sentence descriptions, chips and "Discuss a {title} project"
+  links. `src/components/ExpertiseCardStack.tsx` was deleted and the
+  Skiper credit line was removed from the footer.
+- Navbar — no conventional top bar: transparent ~100px header with
+  hamburger far left, centred Somya logo, circled "EN" badge far right
+  (visual badge only — Somya has no language toggle). On scroll the
+  header hides and the hamburger becomes a fixed solid-red circle
+  top-left; click opens a full-screen red overlay menu with a
+  functional search pill that filters the service links.
+- Preloader on every page load: plain cream screen, huge distressed
+  red number counting 0 → 100 in ~2.4s, then the page reveals.
+- ISO badge says "ISO CERTIFIED" with no number: the logo says
+  ISO 17100:2015, the site text says ISO 9001:2015, and which is
+  current is unconfirmed.
 
 ## Content source
 

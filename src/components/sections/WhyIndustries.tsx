@@ -1,19 +1,20 @@
 import { Clock, Globe2, Languages } from 'lucide-react'
 import { INDUSTRIES, WHY } from '../../data/content'
 import { Reveal } from '../Reveal'
+import { SectionHead } from '../Royal'
 
 export function Why() {
   return (
-    <section aria-labelledby="why-heading" className="bg-mint dark:bg-pine pb-16 pt-24 sm:pb-20 sm:pt-32">
+    <section aria-labelledby="why-heading" className="bg-cream py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="eyebrow text-pinedeep dark:text-teallight">F — Why choose Somya</p>
-              <h2 id="why-heading" className="display mt-4 text-4xl font-extrabold text-ink dark:text-minttext sm:text-5xl">
-                Why teams hand us the words that matter most.
-              </h2>
-              <p className="mt-5 leading-relaxed text-slate-600 dark:text-sage">
+              <SectionHead script="Why choose Somya" title="Why Somya" />
+              <span id="why-heading" className="sr-only">
+                Why Somya
+              </span>
+              <p className="mt-6 leading-relaxed text-bevnavy/85">
                 Only a few agencies cater to the medical field specifically. Our team comprises
                 professionals who are highly qualified and up to date with events related to the
                 pharmaceutical and health sector — and reaching us is just a phone call away,
@@ -25,13 +26,13 @@ export function Why() {
                   { icon: Languages, title: 'Native speakers, every project', body: 'Professional, highly trained native language translators for each individual project.' },
                   { icon: Globe2, title: '24×7, worldwide', body: 'Making our services available 24×7 has proved highly beneficial for us and our global customers alike.' },
                 ].map((f) => (
-                  <div key={f.title} className="flex gap-4 border-t border-ink/10 dark:border-white/10 pt-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pine dark:bg-pinedark text-white">
+                  <div key={f.title} className="flex gap-4 border-t-2 border-bevnavy/15 pt-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-bevnavy text-creamtext">
                       <f.icon className="h-5 w-5" aria-hidden />
                     </span>
                     <div>
-                      <p className="font-display font-bold text-ink dark:text-minttext">{f.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-sage">{f.body}</p>
+                      <p className="font-display text-base uppercase tracking-wide text-bevnavy">{f.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-bevnavy/75">{f.body}</p>
                     </div>
                   </div>
                 ))}
@@ -43,13 +44,13 @@ export function Why() {
             <div className="grid gap-x-8 sm:grid-cols-2">
               {WHY.map((w, i) => (
                 <Reveal key={w.title} delay={Math.min(i * 0.04, 0.3)}>
-                  <div className="flex gap-4 border-t border-ink/10 dark:border-white/10 py-5">
-                    <span className="font-display text-sm font-extrabold text-pinedeep dark:text-teallight">
+                  <div className="flex gap-4 border-t-2 border-bevnavy/15 py-5">
+                    <span className="font-display text-lg text-bevred">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="font-display text-[17px] font-bold text-ink dark:text-minttext">{w.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-sage">{w.body}</p>
+                      <h3 className="font-display text-[17px] uppercase tracking-wide text-bevnavy">{w.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-bevnavy/75">{w.body}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -62,62 +63,65 @@ export function Why() {
   )
 }
 
+/** Industries — Royal Bev "Meet the Brands" red logo wall: RED section,
+ * 10 industries as a 3-column wall of huge cream text cells. */
 export function Industries() {
   return (
-    <section id="industries" aria-labelledby="industries-heading" className="overflow-hidden bg-white dark:bg-pinecard py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section
+      id="industries"
+      aria-labelledby="industries-heading"
+      className="relative overflow-hidden bg-bevred py-20 text-creamtext sm:py-28"
+    >
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <p className="eyebrow text-pinedeep dark:text-teallight">G — Industries we serve</p>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h2 id="industries-heading" className="display max-w-2xl text-4xl font-extrabold text-ink dark:text-minttext sm:text-5xl">
-              Wherever science is made, we go with it.
-            </h2>
-            <p className="max-w-md text-[15px] leading-relaxed text-slate-600 dark:text-sage">
-              Whether you are a pharmaceutical, biotech, bio-pharmaceutical, clinical trials,
-              regulatory, contract research, manufacturing, clinical or molecular diagnostic,
-              medical device or healthcare service provider — Somya serves you.
-            </p>
-          </div>
+          <SectionHead
+            onRed
+            script="Wherever science is made, we go with it"
+            title="Industries"
+          />
+          <span id="industries-heading" className="sr-only">
+            Industries
+          </span>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-creamtext/85">
+            Whether you are a pharmaceutical, biotech, bio-pharmaceutical, clinical trials,
+            regulatory, contract research, manufacturing, clinical or molecular diagnostic,
+            medical device or healthcare service provider — Somya serves you.
+          </p>
         </Reveal>
-      </div>
 
-      {/*
-        The scroller is NOT wrapped in <Reveal>: that whileInView fade kept
-        the whole card row at opacity 0 while scrolling past, which read as
-        a tall blank white band before Global Reach. Cards render immediately.
-      */}
-      <div className="mt-10">
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+        <div className="mt-12 grid gap-px bg-creamtext/25 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((ind, i) => (
-            <article
-              key={ind.name}
-              className="group w-[280px] shrink-0 snap-start rounded-2xl bg-pine dark:bg-pinedark p-7 text-white transition-colors hover:bg-pinedeep sm:w-[320px]"
-            >
-              <p className="font-display text-sm font-bold text-teallight">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-14 font-display text-2xl font-extrabold leading-tight">{ind.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{ind.note}</p>
-              <span className="mt-6 block h-px w-10 bg-teallight transition-all duration-300 group-hover:w-20" aria-hidden />
-            </article>
+            <Reveal key={ind.name} delay={Math.min(i * 0.03, 0.24)} className="bg-bevred">
+              <article className="flex h-full min-h-[190px] flex-col items-center justify-center px-6 py-10 text-center">
+                <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 className="display distress mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
+                  {ind.name}
+                </h3>
+                <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-creamtext/80">{ind.note}</p>
+              </article>
+            </Reveal>
           ))}
-          <article className="flex w-[280px] shrink-0 snap-start flex-col justify-between rounded-2xl border-2 border-dashed border-ink/20 dark:border-white/15 p-7 sm:w-[320px]">
-            <p className="text-sm font-bold tracking-wide text-slate-600 dark:text-sage">YOUR SECTOR</p>
-            <div>
-              <h3 className="font-display text-2xl font-extrabold leading-tight text-ink dark:text-minttext">
+          <Reveal className="bg-bevred">
+            <article className="flex h-full min-h-[190px] flex-col items-center justify-center border-2 border-dashed border-creamtext/50 px-6 py-10 text-center">
+              <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">YOUR SECTOR</p>
+              <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
                 Not listed here?
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-sage">
+              <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-creamtext/80">
                 Somya has experience across legal, telecom, medical, technical, aviation,
                 tourism, financial and other document translation — ask us.
               </p>
-              <a href="/contact" className="mt-5 inline-block font-display text-sm font-bold text-pinedeep dark:text-teallight hover:text-pinedeep dark:text-teallight">
+              <a
+                href="/contact"
+                className="mt-4 font-display text-sm uppercase tracking-wide text-creamtext underline underline-offset-4 hover:text-bevnavy"
+              >
                 Ask about your sector →
               </a>
-            </div>
-          </article>
+            </article>
+          </Reveal>
         </div>
-        <p className="mt-2 px-5 text-xs font-semibold tracking-wide text-slate-600 dark:text-sage sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-          SCROLL HORIZONTALLY →
-        </p>
       </div>
     </section>
   )
