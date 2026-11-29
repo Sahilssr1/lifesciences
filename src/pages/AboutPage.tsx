@@ -66,7 +66,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <div className="relative">
-                <div className="overflow-hidden">
+                <div className="overflow-hidden border-2 border-bevnavy">
                   <img
                     src={IMG.clinical}
                     alt="Scientist working with samples in a laboratory"

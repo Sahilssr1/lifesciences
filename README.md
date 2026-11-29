@@ -12,9 +12,10 @@ No backend, no database. The quote/contact form is a simulated submission only
 
 Warm textured cream (#E9E7DC / #DDDBD3), brand red (#BB2A40), deep navy
 (#162355). Three type voices, NO serif: Anton (very condensed bold
-uppercase display, distressed via an SVG feTurbulence mask + site-wide
-grain overlay), Caveat (handwritten script eyebrows/labels), Manrope
-(body/UI). Sharp-cornered rectangular buttons (red fill/white text,
+uppercase display, solid — the SVG feTurbulence distress mask was
+removed in a fix round because it made every heading invisible;
+texture now comes only from the site-wide grain overlay), Caveat
+(handwritten script eyebrows/labels), Manrope (body/UI). Sharp-cornered rectangular buttons (red fill/white text,
 navy for VIEW buttons; flat colour-swap hover, no shadow/lift).
 Wavy/curved SVG dividers (cream ↔ red), concentric-ring motifs in red
 sections, line/clip text reveals (GSAP ScrollTrigger / Framer Motion),
@@ -44,6 +45,27 @@ reference only. All copy, services, offices and claims are Somya's.
   full 2-sentence descriptions, chips and "Discuss a {title} project"
   links. `src/components/ExpertiseCardStack.tsx` was deleted and the
   Skiper credit line was removed from the footer.
+- Skiper53 hover-expand gallery — the Visual Story ("The work, up
+  close") fanned/tilted cards were REPLACED by a hand-built vertical
+  hover-expand gallery (`src/components/ImageCollage.tsx`): 6 columns
+  in a row on desktop, hovering/focusing one expands it with a
+  Framer Motion spring while the others contract; tap-to-expand on
+  mobile (first panel expanded by default); all panels equal width
+  with full captions under prefers-reduced-motion. The Skiper
+  component source was NOT fetched, downloaded or installed and the
+  shadcn add command was NOT run. Attribution to Skiper UI is
+  required for the free version — code comment in
+  `ImageCollage.tsx`, this section, and a footer credit line
+  ("Hover-expand gallery inspired by Skiper UI — skiper53",
+  https://skiper-ui.com/v1/skiper53).
+- Borders on every rectangle box (2026-11-29) — no plain solid
+  rectangle anywhere: every card/panel/button/field carries a visible
+  2px border (cream on red sections, red/navy on cream sections; the
+  dashed border on "Not listed here?" is kept). Buttons carry a 2px
+  border that swaps with the flat colour-swap hover. Circular
+  elements (hamburger disc, ISO badge, rings) are left borderless.
+  Section backgrounds themselves are unchanged (red bands stay red,
+  cream stays cream).
 - Navbar — no conventional top bar: transparent ~100px header with
   hamburger far left, centred Somya logo, circled "EN" badge far right
   (visual badge only — Somya has no language toggle). On scroll the
@@ -64,8 +86,18 @@ it is NOT Somya's profile. No competitor names, emails, links, stats or claims
 appear on this site; it was used only as competitive framing (lifecycle /
 patient-facing vs physician-facing grouping).
 
-Logo: the live site's own `images/logo.png` (Somya Translators Pvt. Ltd.,
-ISO 17100:2015 Certified Company), saved as `public/logo.png`.
+Logo: the red ST monogram uploaded by the user 2026-11-29
+(`public/logo.png` and `public/footer-logo.png`, 676×369 PNG,
+transparent background — no white chip/card behind it anywhere).
+It is paired with an Anton text wordmark "SOMYA / LIFE SCIENCES"
+(navy on cream, cream on red) in the header, overlay menu and
+footer, and appears on its own in the preloader. On red
+backgrounds (overlay menu) it sits inside a cream circle so the
+red monogram stays visible. The old 225×80 logo files are backed
+up locally in `.backup/` (gitignored, not deployed). The old
+logo's embedded "ISO 17100:2015 Certified Company" text is gone
+with it — no ISO number is on the logo; the ISO 9001:2015 line
+remains as footer text.
 
 ## Develop
 

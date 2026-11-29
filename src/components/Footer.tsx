@@ -1,6 +1,7 @@
 import { Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { OFFICES } from '../data/content'
+import Logo from './Logo'
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -17,9 +18,7 @@ export default function Footer() {
     <footer className="bg-cream text-bevnavy">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1fr_1fr] lg:py-20">
         <div>
-          <span className="inline-flex items-center rounded-sm bg-white px-3 py-2 ring-1 ring-black/5">
-            <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-12 w-auto" />
-          </span>
+          <Logo imgClassName="h-12 w-auto sm:h-14" wordmarkClassName="text-xl leading-none sm:text-2xl" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">
             Somya Life Sciences is helping life sciences and healthcare companies reach the
             global market — providing localization and life science translation services that
@@ -68,6 +67,17 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] font-semibold sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© 2026 Somya Life Sciences — Somya Translators Pvt. Ltd.</p>
           <p>ISO 9001:2015 CERTIFIED · Life science medical translation &amp; localization</p>
+        </div>
+        <div className="mx-auto max-w-7xl px-5 pb-6 text-center text-xs font-semibold text-bevnavy/60 sm:px-8">
+          Hover-expand gallery inspired by{' '}
+          <a
+            href="https://skiper-ui.com/v1/skiper53"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:text-bevred"
+          >
+            Skiper UI — skiper53
+          </a>
         </div>
       </div>
     </footer>

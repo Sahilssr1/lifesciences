@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { SERVICES } from '../data/content'
+import Logo from './Logo'
 
 const MENU = [
   { label: 'Home', to: '/' },
@@ -13,12 +14,13 @@ const MENU = [
 ]
 
 /** Royal Bev header: NO conventional top bar. Transparent ~100px
- * header — hamburger far left, centred Somya logo (white chip),
- * circled "EN" badge far right (visual badge only; Somya has no
- * language toggle). On scroll the header disappears and the hamburger
- * becomes a fixed solid-red circle top-left. Click opens a full-screen
- * RED overlay menu with a functional search pill that filters the
- * service links. */
+ * header — hamburger far left, centred Somya logo (red ST monogram
+ * directly on cream + Anton wordmark, NO white chip — the monogram
+ * is transparent), circled "EN" badge far right (visual badge only;
+ * Somya has no language toggle). On scroll the header disappears and
+ * the hamburger becomes a fixed solid-red circle top-left. Click opens
+ * a full-screen RED overlay menu with a functional search pill that
+ * filters the service links. */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -83,9 +85,7 @@ export default function Header() {
         <div className="mx-auto flex h-[100px] max-w-[1600px] items-center justify-between px-5 sm:px-8">
           <div className="flex w-24 justify-start">{!scrolled && burger}</div>
           <Link to="/" className="flex items-center" aria-label="Somya Life Sciences — home">
-            <span className="flex items-center rounded-sm bg-white px-3 py-2 shadow-sm ring-1 ring-black/5">
-              <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-10 w-auto sm:h-12" />
-            </span>
+            <Logo />
           </Link>
           <div className="flex w-24 justify-end">
             <span
@@ -148,9 +148,7 @@ export default function Header() {
           >
             <div className="mx-auto flex min-h-full max-w-7xl flex-col px-5 pb-10 pt-6 sm:px-8">
               <div className="flex items-center justify-between">
-                <span className="flex items-center rounded-sm bg-white px-3 py-2">
-                  <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-10 w-auto" />
-                </span>
+                <Logo variant="cream" onRed imgClassName="h-10 w-auto" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -201,7 +199,7 @@ export default function Header() {
               </nav>
 
               <div className="mt-10">
-                <label className="flex items-center gap-3 rounded-full bg-creamtext px-6 py-4 text-bevnavy shadow-lg">
+                <label className="flex items-center gap-3 rounded-full border-2 border-bevnavy bg-creamtext px-6 py-4 text-bevnavy shadow-lg">
                   <Search className="h-5 w-5 shrink-0 text-bevred" aria-hidden />
                   <span className="sr-only">Search services</span>
                   <input

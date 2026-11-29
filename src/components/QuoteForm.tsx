@@ -15,11 +15,11 @@ export default function QuoteForm({ onRed = false }: { onRed?: boolean }) {
   }
 
   const panel = onRed
-    ? 'border-2 border-creamtext/30 bg-bevreddeep/40 text-creamtext'
-    : 'border-2 border-bevnavy/15 bg-white/50 text-bevnavy'
+    ? 'border-2 border-creamtext/60 bg-bevreddeep/40 text-creamtext'
+    : 'border-2 border-bevnavy/40 bg-white/50 text-bevnavy'
   const input = onRed
-    ? 'w-full border-2 border-creamtext/30 bg-creamtext px-4 py-3 text-[15px] text-bevnavy placeholder:text-bevnavy/50 focus:border-bevnavy focus:outline-none'
-    : 'w-full border-2 border-bevnavy/20 bg-white px-4 py-3 text-[15px] text-bevnavy placeholder:text-bevnavy/50 focus:border-bevred focus:outline-none'
+    ? 'w-full border-2 border-bevnavy/40 bg-creamtext px-4 py-3 text-[15px] text-bevnavy placeholder:text-bevnavy/50 focus:border-bevnavy focus:outline-none'
+    : 'w-full border-2 border-bevnavy/40 bg-white px-4 py-3 text-[15px] text-bevnavy placeholder:text-bevnavy/50 focus:border-bevred focus:outline-none'
 
   if (sent) {
     return (

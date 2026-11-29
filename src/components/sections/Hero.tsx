@@ -157,7 +157,7 @@ export default function Hero() {
         transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[calc(116px+19.86vw)] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2 min-[1669px]:top-[448px]"
       >
-        <div className="h-[52svh] min-h-[380px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] ring-1 ring-black/10 sm:h-[58svh] md:h-full md:min-h-0">
+        <div className="h-[52svh] min-h-[380px] overflow-hidden border-2 border-bevnavy shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] sm:h-[58svh] md:h-full md:min-h-0">
           <img
             src={IMG.hero}
             alt="Scientist working in a laboratory"

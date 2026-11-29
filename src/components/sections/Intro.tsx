@@ -77,7 +77,7 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
           <div ref={ref} className="relative lg:col-span-5">
             <motion.div style={{ y }} className="relative">
               <Reveal>
-                <div className="overflow-hidden">
+                <div className="overflow-hidden border-2 border-bevnavy">
                   <img
                     src={IMG.intro}
                     alt="Healthcare professional reviewing medical information on a tablet"
@@ -98,7 +98,7 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
                   className="aspect-[3/2] w-full object-cover"
                 />
               </div>
-              <div className="absolute -top-5 right-4 bg-bevnavy px-5 py-4 text-creamtext shadow-xl">
+              <div className="absolute -top-5 right-4 border-2 border-bevred bg-bevnavy px-5 py-4 text-creamtext shadow-xl">
                 <p className="font-display text-2xl">100</p>
                 <p className="text-xs font-bold tracking-wide text-creamtext/70">
                   LANGUAGES, HUMAN-GENERATED
