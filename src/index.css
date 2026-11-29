@@ -40,18 +40,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Hero centre-photo width, shared by the photo and the LIFE /
-   SCIENCES split gap so they always stay in sync. Narrow like
-   Royal Bev's bottle: ~23% of viewport width on desktop. */
-:root {
-  --hero-photo-w: min(58vw, 320px);
-}
-@media (min-width: 768px) {
-  :root {
-    --hero-photo-w: min(24vw, 440px);
-  }
-}
-
 /* Display type: very condensed, bold, UPPERCASE sans (Anton). */
 .display {
   font-family: var(--font-display);
@@ -217,63 +205,55 @@ body {
   }
 }
 
-/* HERO RESPONSIVE MODES (fix 2026-11-29 — 1024px overlap).
- *
- * Root cause: the badge/tagline sat at top: 62% of the section
- * height while the headline height is fixed in px (vw-driven font
- * sizes). At 1920x999, 62% = 619px vs a ~587px line-2 glyph bottom
- * — clears by 32px, which is why 1919px QA passed. At 1024x497,
- * 62% = 308px vs a ~386px line-2 glyph bottom — the badge covered
- * LIFE's "L" and the tagline printed across SCIENCES. 62% is
- * fragile at ANY width on a short viewport (1920x768: 476px < 587px).
- *
- * .hero-side floors the top at the line-2 glyph bottom + 24px:
- * line-2 bottom = 100px (section padding) + 0.88 x SOMYA font-size
- * (its line box) + 0.8635 x line-2 font-size (baseline offset in its
- * line box), where SOMYA = min(23vw, 24rem) and line-2 =
- * min(9vw, 11.5rem). max() keeps the exact verified 62% position
- * wherever it was already safe (1920x999: max(619, 611) = 619px)
- * and raises the elements below the headline everywhere else.
- *
- * The absolute desktop composition applies ONLY when the viewport
- * is both wide (>=1280px) and tall (>=800px): with the floored top,
- * the 170px badge fits at every width >=1280 once H >= 800
- * (worst case 1920px: top 611 + 170 = 781 <= 800; tagline ~120px
- * is never the binding constraint). Below that — width <1280 OR
- * height <800 — the hero restacks in normal flow: section height
- * auto, photo relative below the headline, absolute badge/tagline
- * hidden, and the flow row (badge + tagline + rotator) shown
- * instead. In flow mode nothing is absolutely positioned, so no
- * element can overlap the headline at any width or height.
- * These rules are UNLAYERED, so they beat Tailwind's layered
- * utilities (md:absolute, md:h-svh, md:hidden, -mt-*, etc.). */
-.hero-side {
-  top: max(62%, calc(124px + 0.88 * min(23vw, 24rem) + 0.8635 * min(9vw, 11.5rem)));
+/* HERO (redesign 2026-11-29 — Royal Bev cut-out composition).
+ * The still-life photo sits on a white studio sweep; an SVG
+ * luminance-to-alpha filter cuts it out (see Hero.tsx) so the glass
+ * sits opaque in front of the type, Royal Bev style. */
+.hero-still-img {
+  /* Lift the sweep to pure white, then #hero-cutout (inline SVG in
+     Hero.tsx) maps near-white to transparent. The bottom fade lets
+     the table's soft shadows dissolve into the cream. */
+  filter: brightness(1.04) contrast(1.06) saturate(1.12) url(#hero-cutout);
+  -webkit-mask-image: radial-gradient(ellipse 58% 70% at 50% 44%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 58% 70% at 50% 44%, #000 72%, transparent 100%);
 }
 
-@media (max-width: 1279.98px), (max-height: 799.98px) {
-  .hero-section {
-    height: auto;
-  }
-  .hero-photo {
-    position: relative;
-    top: auto;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: min(58vw, 340px);
-    margin: 1.5rem auto 0;
-    flex: none;
-  }
-  .hero-photo-frame {
-    height: 52svh;
-    min-height: 380px;
-  }
-  .hero-badge,
-  .hero-tagline {
-    display: none;
-  }
-  .hero-flow-row {
-    display: flex;
+/* Ghost layer under the cut-out (mix-blend-multiply in Hero.tsx):
+   white sweep x cream = cream, so only the glass outlines and the
+   table shadows/caustics print onto the type and background. */
+.hero-still-ghost {
+  filter: brightness(1.08) contrast(1.3);
+  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 46%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 62% at 50% 46%, #000 55%, transparent 100%);
+}
+
+/* Rotating ring text on the ISO badge. */
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
+.hero-spin {
+  animation: hero-spin 22s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Bubbles rising out of the flask necks — transform/opacity only. */
+@keyframes hero-bubble {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(10px, -140px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+.hero-bubble {
+  animation: hero-bubble 6s ease-out infinite both;
+  will-change: transform, opacity;
+}
+

@@ -4,6 +4,10 @@
 
 export const IMG = {
   hero: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2000&auto=format&fit=crop',
+  /** Hero still-life: volumetric + Erlenmeyer flasks on a white sweep
+   * (Unsplash, free licence). Multiply-blended into the cream in the hero
+   * so it reads as a studio cut-out. Base URL — width is added per srcset. */
+  heroStill: 'https://images.unsplash.com/photo-1554475900-0a0350e3fc7b?q=80&auto=format&fit=crop',
   intro:
     'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1400&auto=format&fit=crop',
   introSmall:

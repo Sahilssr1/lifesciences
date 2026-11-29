@@ -1,114 +1,48 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
 import { IMG } from '../../data/content'
 
-/** Royal Bev hero — Somya content only. Full viewport (100svh), still
- * photographic composition on textured cream, NO video, NO CTA button
- * in the hero viewport. Two lines of giant SOLID red Anton type
- * "SOMYA" / "LIFE SCIENCES" (no mask/distress — the .distress no-op
- * rule stands) with a tall lab photograph dead centre, overlapping
- * IN FRONT of both lines, cropped by the bottom edge.
+/** HERO — redesign 2026-11-29, Royal Bev composition (design reference
+ * only; every word is Somya's).
  *
- * HEADLINE GEOMETRY (measured from the real Anton latin woff2 with
- * fontTools — cap height 0.859em, glyph bottom = baseline, yMin ≈ 0;
- * hhea ascent 1.176em / descent 0.329em, so with line-height 0.88 the
- * baseline sits 0.8635em below the line-box top):
- * - SOMYA font-size F = min(23vw, 24rem); section pt = 100px, so the
- *   SOMYA glyph bottom = 100 + 0.8635 × F px from the section top:
- *     1920px: F=384 → glyph bottom 432px (43.2svh at 999px height)
- *     1440px: F=331 → glyph bottom 386px (42.9svh at 900px height)
- *     1024px: F=236 → glyph bottom 303px (39.5svh at 768px height)
- *   (Validated: at top 34svh the photo overlapped the glyph bottom by
- *   ~92px at 1920px = 28% of the 333px cap height — exactly the
- *   ~25–30% QA saw on O/M/Y. So ~40svh would STILL overlap by ~32px
- *   at 1920×999 and is not used.)
- * - Photo top is therefore a HEIGHT-INDEPENDENT px calc, not svh:
- *   top = 116px + 19.86vw (= glyph bottom + 16px clearance) below the
- *   1669px cap, and a fixed 448px above it (F caps at 384px there, so
- *   glyph bottom stays 432px → 448px = 16px clearance). Guaranteed
- *   ≥16px clearance below the lowest SOMYA glyph at every viewport
- *   height. The photo still sits in the line-2 gap (LIFE ends 716 /
- *   SCIENCES starts 1204 at 1920px, photo 740–1180), so no letter of
- *   either line is covered — the vertical overlap with line 2 is
- *   inside the gap, by design.
- * - Photo width var(--hero-photo-w) = min(24vw, 440px) on desktop
- *   (22.9% of 1920px).
- * - NOTE: show/hide of the two line-2 variants is done on plain
- *   wrapper divs, NOT on .word-mask elements: .word-mask is unlayered
- *   CSS (display: inline-block) which beats Tailwind's layered
- *   `hidden`/`lg:grid` utilities in the cascade.
+ * COMPOSITION (what Royal Bev does, translated):
+ * - Two lines of giant solid red Anton type — "SOMYA" / "LIFE SCIENCES"
+ *   — centred on textured cream.
+ * - A cut-out still-life dead centre IN FRONT of both lines, grounded
+ *   at the bottom edge, its tallest element (the volumetric flask
+ *   neck) breaking out above line 1 the way Royal Bev's splash does.
+ *   The photo (Unsplash, free licence — flasks on a white sweep) is
+ *   multiply-blended and edge-masked, so its white studio sweep drops
+ *   out and the glass reads as a cut-out sitting in the cream scene;
+ *   the red letters show through the clear glass like refraction.
+ *   No frame, no border box — the old bordered rectangle is gone.
+ * - "Splash" layer: soft bubbles rising out of the flask necks.
+ * - Circular navy ISO 17100:2015 badge top-left (rotating ring text),
+ *   navy tagline + rotating focus line top-right (lg+). Below lg both
+ *   move into a flow row under the image so nothing collides.
  *
- * CROP (fix 2026-11-29 round 2): on md+ the photo is ABSOLUTELY
- * positioned with top calc(116px + 19.86vw) — 448px fixed above the
- * 1669px width cap — and bottom -180px, so it deterministically
- * extends 180px past the hero's bottom edge and is cropped by the
- * section's overflow-hidden — the previous flex/percentage
- * (h-[calc(100%+160px)]) approach was not provably cropping. The
- * section is exactly 100svh at md+ (no bottom padding), and the next
- * section (Intro) now starts with only ~32px top padding, so there is
- * no empty cream band between the cropped photo and "A small team in
- * Delhi". Line 2 is SPLIT at lg+ ("LIFE" right-aligned left half,
- * "SCIENCES" left-aligned right half, each padded by half the photo
- * width + 24px); below lg a single centred "LIFE SCIENCES" line is
- * used instead (mobile layout).
- *
- * Circular red badge mid-left and navy tagline mid-right sit BESIDE
- * the photo below the type lines. Their top is NOT a bare 62% of
- * the section height: 62% is height-fragile — at 1024x497 it is
- * 308px while the line-2 glyph bottom is ~386px, so the badge
- * covered LIFE's "L" and the tagline printed across SCIENCES
- * (QA 2026-11-29; 1919x999 passed only because 62% = 619px vs a
- * 587px line-2 bottom). Top is now max(62%, line-2 glyph bottom +
- * 24px) via the .hero-side rule in index.css: at 1920x999 it is
- * still exactly 619px, and everywhere else it is floored below
- * the headline. Badge says "ISO / 17100:2015" — ISO 17100:2015
- * confirmed current by the user 2026-11-29.
- *
- * RESPONSIVE MODES (fix 2026-11-29 — 1024px overlap): the absolute
- * desktop composition (photo + badge + tagline absolutely
- * positioned) applies ONLY when the viewport is both wide
- * (>=1280px) and tall (>=800px) enough for the 170px badge to fit
- * below the floored top (worst case 1920px: top 611 + 170 = 781
- * <= 800). Below that — width <1280 OR height <800 — an
- * unlayered media query in index.css restacks the hero in normal
- * flow: section height auto, photo relative below the headline,
- * badge/tagline hidden, and the flow row (badge + tagline +
- * rotator, normally mobile-only) shown instead. In flow mode
- * nothing is absolutely positioned, so no element can overlap the
- * headline at any width or height. The 1919px layout is untouched
- * (1920x999 is desktop mode: badge top still 619px, photo top
- * still 16px below the SOMYA baseline).
- *
- * HERO ANIMATION (added 2026-11-29, nothing else changed — same
- * wording, size, position, photo and geometry):
- * - Per-letter clip reveal: every headline letter rises from its
- *   .word-mask (staggered ~0.045s, ~0.8–1.2s total), tagline fades/
- *   slides in after it, badge pops in. Letters are inline-block
- *   spans inside the static .word-inner, so glyph positions and the
- *   measured geometry above are unchanged.
- * - Rotating focus line under the tagline: cycles the three existing
- *   verified hero-variant phrases — "Clinical Trials", "Regulatory",
- *   "Medical Devices" — every 3s, fade/slide swap. No new claims.
- * - Background blur animation: 3 large soft blurred blobs (brand
- *   red, navy, soft rose — Royal Bev palette only, 0.14–0.16 opacity,
- *   blur 60–80px) drift slowly behind all hero content (z-0,
- *   pointer-events none), 19–26s loops, alternate directions.
- * - Ken Burns: the existing lab photo slowly zooms 1.0 → 1.06 over
- *   20s, alternating (inside its overflow-hidden frame).
- * - No video is generated or fetched (video generation is regionally
- *   blocked for this account — 403, never retried); motion comes from
- *   the existing photo + blobs + text only. A video background would
- *   need a real video file supplied by the user.
- * - prefers-reduced-motion: ALL hero animation off — letters, blobs,
- *   Ken Burns and the rotator render static (first phrase), full text
- *   visible immediately on load. */
-const FOCUS_WORDS = ['Clinical Trials', 'Regulatory', 'Medical Devices'] as const
-const LETTER_EASE = [0.22, 1, 0.36, 1] as const
+ * MOTION (Framer Motion, transform/opacity only):
+ * - Per-letter clip reveal on the headline (staggered).
+ * - Still-life rises in with a blur-to-sharp settle, then floats.
+ * - Scroll: type drifts down slower than the page, still-life zooms
+ *   1 → 1.08 and lifts — layered parallax depth.
+ * - Pointer parallax (fine pointers only): layers shift by depth.
+ * - prefers-reduced-motion: everything static, all text visible. */
 
-/** One word rendered as per-letter rising spans inside a static
- * .word-inner (the .word-mask parent clips the rise). Letters are
- * inline-block spans from a map — no whitespace nodes between them,
- * so glyph positions are identical to the plain word. */
+const FOCUS_WORDS = ['Clinical Trials', 'Regulatory', 'Medical Devices'] as const
+const EASE = [0.22, 1, 0.36, 1] as const
+
+const STILL_SRCSET = [600, 900, 1300].map((w) => `${IMG.heroStill}&w=${w} ${w}w`).join(', ')
+
 function AnimatedWord({
   word,
   baseDelay,
@@ -122,24 +56,25 @@ function AnimatedWord({
 }) {
   return (
     <span className={className}>
-      {word.split('').map((letter, i) => (
-        <motion.span
-          key={`${letter}-${i}`}
-          initial={reduce ? false : { y: '110%', opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: baseDelay + i * 0.045, ease: LETTER_EASE }}
-          className="inline-block will-change-transform"
-        >
-          {letter}
-        </motion.span>
-      ))}
+      {word.split('').map((letter, i) =>
+        letter === ' ' ? (
+          <span key={i} className="inline-block w-[0.22em]" />
+        ) : (
+          <motion.span
+            key={`${letter}-${i}`}
+            initial={reduce ? false : { y: '105%' }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, delay: baseDelay + i * 0.05, ease: EASE }}
+            className="inline-block will-change-transform"
+          >
+            {letter}
+          </motion.span>
+        ),
+      )}
     </span>
   )
 }
 
-/** Rotating focus line: cycles the three existing verified hero-variant
- * phrases under the tagline. Static (first phrase) when the user
- * prefers reduced motion. `align` controls the row alignment. */
 function RotatingFocus({ reduce, align }: { reduce: boolean; align: 'end' | 'center' }) {
   const [index, setIndex] = useState(0)
   useEffect(() => {
@@ -150,7 +85,7 @@ function RotatingFocus({ reduce, align }: { reduce: boolean; align: 'end' | 'cen
 
   return (
     <div
-      className={`mt-3 flex items-center gap-2 text-[14px] font-bold uppercase tracking-[0.18em] text-bevred ${
+      className={`mt-3 flex items-center gap-2 whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.18em] text-bevred ${
         align === 'end' ? 'justify-end' : 'justify-center'
       }`}
     >
@@ -173,162 +108,290 @@ function RotatingFocus({ reduce, align }: { reduce: boolean; align: 'end' | 'cen
   )
 }
 
+/** Circular ISO badge: navy ring, rotating ring text, red centre. */
+function IsoBadge({ size, reduce }: { size: number; reduce: boolean }) {
+  return (
+    <div
+      className="group relative flex items-center justify-center rounded-full border-2 border-bevnavy bg-cream text-bevnavy shadow-[0_18px_40px_-18px_rgba(22,35,85,0.45)] transition-transform duration-500 ease-out hover:scale-[1.06]"
+      style={{ width: size, height: size }}
+    >
+      <svg
+        viewBox="0 0 200 200"
+        aria-hidden
+        className={`absolute inset-0 h-full w-full ${reduce ? '' : 'hero-spin group-hover:[animation-duration:6s]'}`}
+      >
+        <defs>
+          <path id="hero-badge-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+        </defs>
+        <text className="fill-bevnavy" style={{ fontFamily: 'var(--font-body)', fontWeight: 800, fontSize: 15.5, letterSpacing: 3.2 }}>
+          <textPath href="#hero-badge-ring">CERTIFIED TRANSLATION • ISO 17100:2015 • </textPath>
+        </text>
+      </svg>
+      <span className="relative flex h-[52%] w-[52%] flex-col items-center justify-center rounded-full bg-bevred text-creamtext">
+        <span className="display leading-none" style={{ fontSize: size * 0.12 }}>
+          ISO
+        </span>
+        <span className="display leading-none" style={{ fontSize: size * 0.1 }}>
+          17100
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/** One rising bubble out of a flask neck (CSS keyframes, compositor-only). */
+const BUBBLES = [
+  { left: '25.5%', top: '3%', s: 14, d: 0, t: 6.5 },
+  { left: '27%', top: '8%', s: 8, d: 1.8, t: 5.5 },
+  { left: '24.5%', top: '11%', s: 6, d: 3.1, t: 7 },
+  { left: '71%', top: '24%', s: 12, d: 0.9, t: 6 },
+  { left: '74%', top: '27%', s: 7, d: 2.6, t: 5.2 },
+  { left: '68%', top: '28%', s: 5, d: 4, t: 6.8 },
+  { left: '55%', top: '42%', s: 9, d: 1.3, t: 5.8 },
+]
+
+function StillLayer({
+  ghost = false,
+  reduce,
+  x,
+  y,
+  scale,
+}: {
+  ghost?: boolean
+  reduce: boolean
+  x: MotionValue<number>
+  y: MotionValue<number>
+  scale: MotionValue<number>
+}) {
+  return (
+    <motion.div
+      style={{ x, y, scale }}
+      className={`absolute inset-0 z-10 origin-bottom ${ghost ? 'mix-blend-multiply' : ''}`}
+    >
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 90, scale: 1.06, filter: 'blur(14px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        transition={{ delay: 0.35, duration: 1.4, ease: EASE }}
+        className="h-full w-full"
+      >
+        <motion.div
+          animate={reduce ? undefined : { y: [0, -8, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1.8 }}
+          className="h-full w-full will-change-transform"
+        >
+          <img
+            src={`${IMG.heroStill}&w=900`}
+            srcSet={STILL_SRCSET}
+            sizes="(min-width: 768px) 44vw, 92vw"
+            alt={ghost ? '' : 'Laboratory glassware — a volumetric flask and two Erlenmeyer flasks holding blue, green and red solutions'}
+            aria-hidden={ghost || undefined}
+            width={900}
+            height={1255}
+            fetchPriority="high"
+            decoding="async"
+            className={`${ghost ? 'hero-still-ghost' : 'hero-still-img'} h-full w-full object-cover object-[50%_20%]`}
+          />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
 export default function Hero() {
   const reduce = useReducedMotion() ?? false
+  const ref = useRef<HTMLElement>(null)
+
+  // Scroll parallax: type sinks slowly, still-life zooms and lifts.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const typeY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140])
+  const stillY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60])
+  const stillScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08])
+  const sideOpacity = useTransform(scrollYProgress, [0, 0.45], [1, reduce ? 1 : 0])
+
+  // Pointer parallax (fine pointers only), spring-smoothed.
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const px = useSpring(rawX, { stiffness: 60, damping: 18, mass: 0.6 })
+  const py = useSpring(rawY, { stiffness: 60, damping: 18, mass: 0.6 })
+  const stillPX = useTransform(px, (v) => v * 0.6)
+  const stillPY = useTransform(py, (v) => v * 0.4)
+  const stillCombinedY = useTransform([stillY, stillPY] as MotionValue<number>[], ([a, b]: number[]) => a + b)
+
+  useEffect(() => {
+    if (reduce) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    const onMove = (e: PointerEvent) => {
+      rawX.set((e.clientX / window.innerWidth - 0.5) * 2 * 14)
+      rawY.set((e.clientY / window.innerHeight - 0.5) * 2 * 10)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [reduce, rawX, rawY])
 
   return (
     <section
+      ref={ref}
       aria-labelledby="hero-heading"
-      className="hero-section relative flex min-h-svh flex-col overflow-hidden bg-cream pt-[100px] md:h-svh"
+      className="hero relative isolate flex flex-col overflow-hidden bg-cream pt-[100px] md:h-svh md:min-h-[620px]"
     >
       <h1 id="hero-heading" className="sr-only">
         Somya Life Sciences — Bridging Science, Language &amp; Global Healthcare
       </h1>
 
-      {/* Animated blurred background blobs — Royal Bev palette only,
-          behind all hero content (z-0, pointer-events none). Static
-          when the user prefers reduced motion. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+      {/* Studio light: warm key light behind the still-life, faint navy
+          falloff at the corners, soft brand-red bloom low-left. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_48%_62%_at_50%_58%,rgba(255,253,246,0.9),rgba(233,231,220,0)_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_90%_at_50%_40%,rgba(233,231,220,0)_55%,rgba(22,35,85,0.10))]" />
         <motion.div
-          animate={reduce ? undefined : { x: [0, 48, -24, 0], y: [0, -36, 24, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-[8%] top-[4%] h-[42vw] w-[42vw] rounded-full bg-bevred opacity-[0.16] blur-[70px]"
+          animate={reduce ? undefined : { x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -left-[10%] bottom-[-18%] h-[40vw] w-[40vw] rounded-full bg-bevred opacity-[0.10] blur-[90px]"
         />
         <motion.div
-          animate={reduce ? undefined : { x: [0, -40, 28, 0], y: [0, 32, -20, 0] }}
-          transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -right-[6%] bottom-[-12%] h-[36vw] w-[36vw] rounded-full bg-bevnavy opacity-[0.14] blur-[80px]"
-        />
-        <motion.div
-          animate={reduce ? undefined : { x: [0, 32, -16, 0], y: [0, -24, 16, 0] }}
-          transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute left-[52%] top-[42%] h-[30vw] w-[30vw] rounded-full bg-[#E7A6AC] opacity-[0.14] blur-[60px]"
+          animate={reduce ? undefined : { x: [0, -36, 24, 0], y: [0, 26, -18, 0] }}
+          transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -right-[8%] top-[6%] h-[34vw] w-[34vw] rounded-full bg-bevnavy opacity-[0.08] blur-[100px]"
         />
       </div>
 
-      {/* Giant solid red type, centred. */}
-      <div aria-hidden className="pointer-events-none relative z-0 select-none px-2 text-center">
-        <p className="word-mask block">
+      {/* ───────── TYPE (behind the still-life) ───────── */}
+      <motion.div
+        aria-hidden
+        style={{ y: typeY }}
+        className="hero-type pointer-events-none relative z-0 flex select-none flex-col items-center px-2 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[9svh] md:justify-center"
+      >
+        <span className="word-mask block">
           <AnimatedWord
             word="SOMYA"
-            baseDelay={0.15}
+            baseDelay={0.1}
             reduce={reduce}
-            className="word-inner display text-[clamp(5rem,23vw,24rem)] leading-[0.88] text-bevred"
+            className="word-inner display text-[31vw] leading-[0.86] tracking-[0.005em] text-bevred md:text-[min(20vw,31svh)]"
           />
-        </p>
-
-        {/* Line 2, lg+: split around the centre-photo gap. */}
-        <div className="-mt-[0.06em] hidden lg:block">
-          <div className="grid grid-cols-2">
-            <span className="word-mask justify-self-end pr-[calc(var(--hero-photo-w)/2+24px)]">
-              <AnimatedWord
-                word="LIFE"
-                baseDelay={0.3}
-                reduce={reduce}
-                className="word-inner display whitespace-nowrap text-[clamp(2.6rem,9vw,11.5rem)] leading-[0.88] text-bevred"
-              />
-            </span>
-            <span className="word-mask justify-self-start pl-[calc(var(--hero-photo-w)/2+24px)]">
-              <AnimatedWord
-                word="SCIENCES"
-                baseDelay={0.3}
-                reduce={reduce}
-                className="word-inner display whitespace-nowrap text-[clamp(2.6rem,9vw,11.5rem)] leading-[0.88] text-bevred"
-              />
-            </span>
-          </div>
-        </div>
-
-        {/* Line 2, below lg: single centred line (split cannot fit). */}
-        <div className="-mt-[0.06em] lg:hidden">
-          <span className="word-mask block">
-            <span className="word-inner display whitespace-nowrap text-[clamp(2.6rem,12.4vw,11.5rem)] leading-[0.88] text-bevred">
-              <AnimatedWord word="LIFE" baseDelay={0.3} reduce={reduce} className="inline-block" />
-              {' '}
-              <AnimatedWord word="SCIENCES" baseDelay={0.45} reduce={reduce} className="inline-block" />
-            </span>
-          </span>
-        </div>
-      </div>
-
-      {/* Circular red badge, mid-left, beside the photo below the type. */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 0.7, rotate: -12 }}
-        animate={{ opacity: 1, scale: 1, rotate: -8 }}
-        transition={{ delay: 0.7, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="hero-badge hero-side absolute left-[4%] z-20 hidden h-[170px] w-[170px] items-center justify-center rounded-full bg-bevred text-center text-creamtext shadow-xl md:flex lg:left-[7%]"
-      >
-        <p className="display px-4 text-[1.35rem] leading-[1.1]">
-          ISO
-          <br />
-          17100:2015
-        </p>
+        </span>
+        <span className="word-mask -mt-[0.02em] block">
+          <AnimatedWord
+            word="LIFE SCIENCES"
+            baseDelay={0.32}
+            reduce={reduce}
+            className="word-inner display whitespace-nowrap text-[13.6vw] leading-[0.86] text-bevred md:text-[min(12.8vw,20svh)]"
+          />
+        </span>
       </motion.div>
 
-      {/* Navy tagline + rotating focus line, mid-right, beside the photo. */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.7 }}
-        className="hero-tagline hero-side absolute right-[4%] z-20 hidden max-w-[240px] text-right md:block lg:right-[7%] lg:max-w-[280px]"
+      {/* Cut-out filter: turns the photo's white studio sweep into
+          transparency (alpha = 7.8 − 3·(R+G+B), clamped — anything lighter than ~87% grey drops out), so the glass
+          and liquid sit OPAQUE in front of the red type while clear
+          glass stays partly see-through and the table shadows/colour
+          caustics survive as a natural contact shadow. */}
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <filter id="hero-cutout" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 7.8"
+          />
+        </filter>
+      </svg>
+
+      {/* ───────── STILL-LIFE (in front of the type) ─────────
+          Positioning box carries NO transform (left is computed from the
+          height instead of translate-x) so it never isolates blending:
+          - ghost layer: the whole photo, mix-blend-multiply — keeps the
+            clear-glass outlines and table shadows over the red type;
+          - cut-out layer: #hero-cutout on top — opaque liquid + glass.
+          Both use one image URL (one download). */}
+      <div className="hero-still pointer-events-none relative mx-auto -mt-[36vw] aspect-[900/1100] w-[min(92vw,480px)] md:absolute md:bottom-[-2svh] md:left-[calc(50%-min(84svh,58vw)*0.40909)] md:mt-0 md:h-[min(84svh,58vw)] md:w-auto">
+        <StillLayer ghost reduce={reduce} x={stillPX} y={stillCombinedY} scale={stillScale} />
+        <StillLayer reduce={reduce} x={stillPX} y={stillCombinedY} scale={stillScale} />
+      </div>
+
+      {/* Soft contact shadow grounding the glass on the cream. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-[2svh] left-1/2 z-[5] hidden h-[7svh] w-[min(38vw,520px)] -translate-x-1/2 rounded-[50%] bg-bevnavy/20 blur-2xl md:block"
+      />
+
+      {/* ───────── SPLASH LAYER: bubbles rising from the flask necks ───────── */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 z-20 hidden aspect-[900/1100] -translate-x-1/2 md:bottom-[-2svh] md:block md:h-[min(84svh,58vw)]"
       >
-        <p className="text-[19px] font-semibold leading-snug text-bevnavy">
+        {!reduce &&
+          BUBBLES.map((b, i) => (
+            <span
+              key={i}
+              className="hero-bubble absolute rounded-full border border-white/70 bg-[radial-gradient(circle_at_32%_30%,rgba(255,255,255,0.95),rgba(255,255,255,0.15)_55%,rgba(22,35,85,0.12))] shadow-[inset_0_-1px_2px_rgba(22,35,85,0.25)]"
+              style={{
+                left: b.left,
+                top: b.top,
+                width: b.s,
+                height: b.s,
+                animationDelay: `${b.d}s`,
+                animationDuration: `${b.t}s`,
+              }}
+            />
+          ))}
+
+      </div>
+
+      {/* ───────── SIDE ELEMENTS (lg+): badge top-left, tagline top-right ───────── */}
+      <motion.div style={{ opacity: sideOpacity }} className="absolute left-[4.5%] top-[128px] z-30 hidden lg:block">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ delay: 0.9, duration: 0.9, ease: EASE }}
+        >
+          <IsoBadge size={150} reduce={reduce} />
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        style={{ opacity: sideOpacity }}
+        className="absolute right-[4.5%] top-[140px] z-30 hidden max-w-[250px] text-right lg:block"
+      >
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.05, duration: 0.8, ease: EASE }}
+        >
+          <p className="text-[17px] font-semibold leading-snug text-bevnavy">
+            Bridging Science, Language &amp; Global Healthcare.
+          </p>
+          <RotatingFocus reduce={reduce} align="end" />
+        </motion.div>
+      </motion.div>
+
+      {/* ───────── FLOW ROW (below lg): badge + tagline + focus ───────── */}
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.7, ease: EASE }}
+        className="relative z-30 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-4 px-5 pb-10 pt-6 text-center md:absolute md:left-[4%] md:right-auto md:top-[118px] md:max-w-[220px] md:flex-col md:items-start md:gap-3 md:p-0 md:text-left lg:hidden"
+      >
+        <IsoBadge size={104} reduce={reduce} />
+        <div className="md:hidden">
+          <p className="max-w-[230px] text-left text-[16px] font-semibold leading-snug text-bevnavy">
+            Bridging Science, Language &amp; Global Healthcare.
+          </p>
+        </div>
+        <div className="w-full md:hidden">
+          <RotatingFocus reduce={reduce} align="center" />
+        </div>
+      </motion.div>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.05, duration: 0.7, ease: EASE }}
+        className="absolute right-[4%] top-[130px] z-30 hidden max-w-[200px] text-right md:block lg:hidden"
+      >
+        <p className="text-[15px] font-semibold leading-snug text-bevnavy">
           Bridging Science, Language &amp; Global Healthcare.
         </p>
         <RotatingFocus reduce={reduce} align="end" />
       </motion.div>
 
-      {/* Tall centre photograph, IN FRONT of both type lines in
-          desktop-tall mode (md+, width >=1280px AND height >=800px):
-          absolutely positioned, top calc(116px + 19.86vw) — 448px
-          fixed above the 1669px width cap — bottom -180px: starts
-          16px BELOW the SOMYA baseline (measured, see header
-          comment — ~40svh would still overlap by ~32px at 1920×999),
-          extends 180px past the hero's bottom edge and is cropped
-          by the section's overflow-hidden. Below that mode the
-          index.css media query restacks it in normal flow below the
-          headline (relative, no overlap). Mobile: in-flow below the
-          type (flex-1, -mt pulls it up over the type). */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="hero-photo relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[calc(116px+19.86vw)] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2 min-[1669px]:top-[448px]"
-      >
-        <div className="hero-photo-frame h-[52svh] min-h-[380px] overflow-hidden border-2 border-bevnavy shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] sm:h-[58svh] md:h-full md:min-h-0">
-          <motion.img
-            src={IMG.hero}
-            alt="Scientist working in a laboratory"
-            fetchPriority="high"
-            width={1400}
-            height={1800}
-            animate={reduce ? undefined : { scale: [1, 1.06] }}
-            transition={{ duration: 20, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </motion.div>
-
-      {/* Mobile tagline + badge + rotating focus, below the image.
-          Also the flow row for every viewport below the desktop-tall
-          mode (see index.css): there the absolute badge/tagline are
-          hidden and this row carries them in normal flow, so nothing
-          can overlap the headline. */}
-      <div className="hero-flow-row relative z-20 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-4 px-5 pb-8 pt-6 text-center md:hidden">
-        <span className="flex h-24 w-24 items-center justify-center rounded-full bg-bevred text-center text-creamtext">
-          <span className="display px-2 text-[11px] leading-tight">
-            ISO
-            <br />
-            17100:2015
-          </span>
-        </span>
-        <p className="max-w-[220px] text-left text-[16px] font-semibold leading-snug text-bevnavy">
-          Bridging Science, Language &amp; Global Healthcare.
-        </p>
-        <div className="w-full">
-          <RotatingFocus reduce={reduce} align="center" />
-        </div>
-      </div>
+      {/* Bottom fade into the Intro section's cream. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[8svh] bg-gradient-to-t from-cream to-transparent" />
     </section>
   )
 }
