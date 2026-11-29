@@ -26,9 +26,10 @@ import { IMG } from '../../data/content'
  *   the pill can never sit on a SCIENCE letter.
  * - Variant switches are a TRUE crossfade: all 3 images stay mounted
  *   stacked in the fixed aspect box (opacity only), all 3 are preloaded
- *   on mount, and headline/desc crossfade opacity-only inside fixed
- *   height containers (AnimatePresence mode="sync", no y/clip, no
- *   WordRise mask replay). The mid-transition frame always shows a
+ *   on mount, and headline/desc crossfade opacity-only inside containers
+ *   sized by a hidden sizer to the TALLEST variant (no fixed min-height
+ *   — the 4-line variant-03 headline used to overflow its 11rem box
+ *   onto the subtext). The mid-transition frame always shows a
  *   complete image and headline, never a blank box or clipped fragment.
  */
 const VARIANTS = [
@@ -74,7 +75,14 @@ const VARIANTS = [
 ]
 
 export default function Hero() {
-  const [idx, setIdx] = useState(0)
+  // Initial variant is ALWAYS 01 Clinical Trials, deterministically.
+  // Deliberately NOT persisted: no localStorage/sessionStorage read
+  // here (only the theme is persisted, in theme.tsx). The QA report of
+  // a variant-03 headline on a first load was a stale edge cache — the
+  // page was loaded in the same minute the afc87b0 deploy went live —
+  // not app state: every build since f7a8c9e has defaulted to idx 0.
+  const DEFAULT_VARIANT = 0
+  const [idx, setIdx] = useState(DEFAULT_VARIANT)
   const v = VARIANTS[idx]
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
@@ -150,14 +158,30 @@ export default function Hero() {
           <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink dark:border-white/20 dark:bg-white/10 dark:text-creamtext">
             <ShieldCheck className="h-4 w-4 text-amberdeep dark:text-amber" aria-hidden /> ISO 9001:2015 CERTIFIED
           </p>
-          {/* Headline crossfades opacity-only inside a fixed-height
-              container. No WordRise mask replay, no y movement, no
-              mode="wait" blank — outgoing and incoming overlap briefly
-              and the frame is never blank or clipped. */}
+          {/* Headline crossfades opacity-only inside a container sized
+              by a HIDDEN SIZER: all 3 headlines stacked in one grid
+              cell, invisible but in flow, so the h1 grows to the
+              TALLEST headline at the current width. The old fixed
+              min-height (11rem at lg) was too small for the 4-line
+              variant-03 headline ("The science stays / exact. In every
+              language."), which overflowed the box and sat on top of
+              the subtext below. With the sizer the subtext always
+              starts below the longest headline, at every width — no
+              min-height can go stale when the column narrows. The
+              visible headline crossfades absolutely on top of it. */}
           <h1
             id="hero-heading"
-            className="bubble relative mt-5 min-h-[9.5rem] text-[2.6rem] font-extrabold text-ink sm:min-h-[10rem] sm:text-5xl lg:min-h-[11rem] lg:text-[3.4rem] dark:text-creamtext"
+            className="bubble relative mt-5 text-[2.6rem] font-extrabold text-ink sm:text-5xl lg:text-[3.4rem] dark:text-creamtext"
           >
+            <span aria-hidden className="invisible grid">
+              {VARIANTS.map((item) => (
+                <span key={item.no} className="col-start-1 row-start-1 block">
+                  {item.headline}
+                  <br />
+                  {item.headline2}
+                </span>
+              ))}
+            </span>
             <AnimatePresence mode="sync" initial={false}>
               <motion.span
                 key={v.no}
@@ -173,7 +197,18 @@ export default function Hero() {
               </motion.span>
             </AnimatePresence>
           </h1>
-          <div className="relative mt-5 min-h-[5.25rem]">
+          {/* Subtext: same hidden-sizer pattern as the headline — the
+              box grows to the tallest description at the current
+              width, so a 4-line description at narrow widths can
+              never overflow into the "Bridging…" line below it. */}
+          <div className="relative mt-5">
+            <span aria-hidden className="invisible grid">
+              {VARIANTS.map((item) => (
+                <span key={item.no} className="col-start-1 row-start-1 block max-w-sm text-[15px] leading-relaxed">
+                  {item.desc}
+                </span>
+              ))}
+            </span>
             <AnimatePresence mode="sync" initial={false}>
               <motion.p
                 key={v.no + '-desc'}

@@ -70,7 +70,10 @@ body {
   line-height: 1.08;
 }
 
-/* Giant Goldie-style bubble wordmark */
+/* Giant Goldie-style bubble wordmark. Light: glossy white at 0.92 on
+   gold. Dark: solid cream at 0.72 — raised from 0.14 (near-invisible
+   olive-grey on dark olive) so TRIALS / APPROVAL / DEVICES reads as
+   clearly in dark mode as in light. SCIENCE below is 0.9 in dark. */
 .wordmark {
   font-family: var(--font-bubble);
   font-weight: 800;
@@ -80,8 +83,8 @@ body {
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 18px 40px rgba(26, 20, 8, 0.18);
 }
 .dark .wordmark {
-  color: rgba(255, 246, 216, 0.14);
-  text-shadow: none;
+  color: rgba(255, 246, 216, 0.72);
+  text-shadow: 0 2px 0 rgba(255, 246, 216, 0.2), 0 18px 40px rgba(0, 0, 0, 0.4);
 }
 
 /* Bottom SCIENCE wordmark — solid and high-contrast, unlike the glossy
