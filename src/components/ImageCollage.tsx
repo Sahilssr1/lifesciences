@@ -7,10 +7,9 @@ import { SectionHead } from './Royal'
 /** Visual Story — Skiper53 "ExpandOnHover vertical" (HoverExpand_002),
  * HAND-BUILT with the already-installed Framer Motion. The Skiper
  * component source was NOT fetched, downloaded or installed and the
- * shadcn add command from that page was NOT run. Attribution to
- * Skiper UI is required for the free version — see README and the
- * footer credit ("Hover-expand gallery inspired by Skiper UI —
- * skiper53", https://skiper-ui.com/v1/skiper53).
+ * shadcn add command from that page was NOT run — no Skiper code is
+ * used, so the footer credit line was removed at the owner's request
+ * (2026-11-29). Design idea: https://skiper-ui.com/v1/skiper53.
  *
  * Behaviour: 6 columns in a row on desktop; hovering (or focusing)
  * one expands it with a smooth spring (flex-grow 4 vs 1) while the

@@ -68,17 +68,6 @@ export default function Footer() {
           <p>© 2026 Somya Life Sciences — Somya Translators Pvt. Ltd.</p>
           <p>ISO 17100:2015 CERTIFIED · Life science medical translation &amp; localization</p>
         </div>
-        <div className="mx-auto max-w-7xl px-5 pb-6 text-center text-xs font-semibold text-bevnavy/60 sm:px-8">
-          Hover-expand gallery inspired by{' '}
-          <a
-            href="https://skiper-ui.com/v1/skiper53"
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2 hover:text-bevred"
-          >
-            Skiper UI — skiper53
-          </a>
-        </div>
       </div>
     </footer>
   )

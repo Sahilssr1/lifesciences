@@ -267,7 +267,8 @@ export default function Hero() {
       <motion.div
         aria-hidden
         style={{ y: typeY }}
-        className="hero-type pointer-events-none relative z-0 flex select-none flex-col items-center px-2 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[9svh] md:justify-center"
+        translate="no"
+        className="hero-type notranslate pointer-events-none relative z-0 flex select-none flex-col items-center px-2 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[9svh] md:justify-center"
       >
         <span className="word-mask block">
           <AnimatedWord

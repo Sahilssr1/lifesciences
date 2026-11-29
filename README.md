@@ -53,11 +53,10 @@ reference only. All copy, services, offices and claims are Somya's.
   mobile (first panel expanded by default); all panels equal width
   with full captions under prefers-reduced-motion. The Skiper
   component source was NOT fetched, downloaded or installed and the
-  shadcn add command was NOT run. Attribution to Skiper UI is
-  required for the free version — code comment in
-  `ImageCollage.tsx`, this section, and a footer credit line
-  ("Hover-expand gallery inspired by Skiper UI — skiper53",
-  https://skiper-ui.com/v1/skiper53).
+  shadcn add command was NOT run — no Skiper code is used. The
+  footer credit line ("Hover-expand gallery inspired by Skiper UI —
+  skiper53") was removed at the owner's request (2026-11-29); the
+  design idea is noted in `ImageCollage.tsx`.
 - Borders on every rectangle box (2026-11-29) — no plain solid
   rectangle anywhere: every card/panel/button/field carries a visible
   2px border (cream on red sections, red/navy on cream sections; the
@@ -67,8 +66,12 @@ reference only. All copy, services, offices and claims are Somya's.
   Section backgrounds themselves are unchanged (red bands stay red,
   cream stays cream).
 - Navbar — no conventional top bar: transparent ~100px header with
-  hamburger far left, centred Somya logo, circled "EN" badge far right
-  (visual badge only — Somya has no language toggle). On scroll the
+  hamburger far left, centred Somya logo, circled language badge far right
+  — a working switcher since 2026-11-29 (`LanguageSwitcher.tsx`): 25
+  languages via Google machine translation, Google's script loaded only
+  once a visitor picks a language, choice remembered in the `googtrans`
+  cookie, Google's own banner/tooltip hidden, labelled as machine
+  translation in the dropdown. On scroll the
   header hides and the hamburger becomes a fixed solid-red circle
   top-left; click opens a full-screen red overlay menu with a
   functional search pill that filters the service links.

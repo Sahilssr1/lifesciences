@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { SERVICES } from '../data/content'
+import LanguageSwitcher from './LanguageSwitcher'
 import Logo from './Logo'
 
 const MENU = [
@@ -84,17 +85,11 @@ export default function Header() {
       >
         <div className="mx-auto flex h-[100px] max-w-[1600px] items-center justify-between px-5 sm:px-8">
           <div className="flex w-24 justify-start">{!scrolled && burger}</div>
-          <Link to="/" className="flex items-center" aria-label="Somya Life Sciences — home">
+          <Link to="/" className="notranslate flex items-center" translate="no" aria-label="Somya Life Sciences — home">
             <Logo />
           </Link>
           <div className="flex w-24 justify-end">
-            <span
-              aria-hidden
-              title="English"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-bevnavy font-display text-sm tracking-wide text-bevnavy"
-            >
-              EN
-            </span>
+            <LanguageSwitcher />
           </div>
         </div>
       </header>
