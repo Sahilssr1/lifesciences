@@ -1,9 +1,8 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IMG } from '../../data/content'
-import { WordRise } from '../Reveal'
 
 /**
  * Goldie-style hero, adapted — structure and feeling only, Somya content.
@@ -11,12 +10,32 @@ import { WordRise } from '../Reveal'
  * bubble wordmark behind a tall centre visual, left headline column,
  * right variant selector (01 Clinical Trials / 02 Regulatory / 03 Medical
  * Devices), bottom bar with CTAs / stat / stepper. Cursor-driven gentle
- * wobble on the centre card; switching variant replays the intro.
+ * wobble on the centre card.
+ *
+ * GEOMETRY (measured, 1920x1000 and 1440x900 — do not reintroduce overlap):
+ * - Header is 76px. Top wordmark: top 88px, 8.5vw at lg (163px at 1920,
+ *   122px at 1440), line-height 0.82 → bottom edge ≈ 222px (1920) /
+ *   188px (1440), right margin fixed 64px (right-16).
+ * - Main grid is items-start with pt-44 at lg (176px), so the centre
+ *   image top = 76 + 176 = 252px. Gap wordmark-bottom → image-top is
+ *   ≈30px at 1920 and ≈64px at 1440 — the first letter of TRIALS /
+ *   APPROVAL / DEVICES is never covered by the image.
+ * - SCIENCE sits bottom-[118px]: its bottom edge is 118px above the
+ *   section bottom, while the bottom bar's "Explore Our Services" pill
+ *   tops out ≈76px above the section bottom — a ≈42px clear gap, so
+ *   the pill can never sit on a SCIENCE letter.
+ * - Variant switches are a TRUE crossfade: all 3 images stay mounted
+ *   stacked in the fixed aspect box (opacity only), all 3 are preloaded
+ *   on mount, and headline/desc crossfade opacity-only inside fixed
+ *   height containers (AnimatePresence mode="sync", no y/clip, no
+ *   WordRise mask replay). The mid-transition frame always shows a
+ *   complete image and headline, never a blank box or clipped fragment.
  */
 const VARIANTS = [
   {
     no: '01',
     name: 'Clinical Trials',
+    short: 'Consent, protocols & patient leaflets',
     word: 'TRIALS',
     headline: 'Science,',
     headline2: 'spoken everywhere.',
@@ -29,6 +48,7 @@ const VARIANTS = [
   {
     no: '02',
     name: 'Regulatory',
+    short: 'Dossiers, brochures & study reports',
     word: 'APPROVAL',
     headline: 'Every word,',
     headline2: 'clinically exact.',
@@ -41,6 +61,7 @@ const VARIANTS = [
   {
     no: '03',
     name: 'Medical Devices',
+    short: 'Instructions, labels & trial material',
     word: 'DEVICES',
     headline: 'The science stays',
     headline2: 'exact. In every language.',
@@ -57,6 +78,15 @@ export default function Hero() {
   const v = VARIANTS[idx]
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
+
+  // Preload all 3 variant images on mount, so a switch never shows
+  // a blank box while the incoming image loads.
+  useEffect(() => {
+    VARIANTS.forEach((item) => {
+      const im = new Image()
+      im.src = item.image
+    })
+  }, [])
 
   // Cursor-driven wobble (lightweight, disabled for reduced motion)
   const mx = useMotionValue(0)
@@ -85,68 +115,84 @@ export default function Hero() {
       {/* dark vignette across lower third for legibility */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 via-black/10 to-transparent dark:from-black/60" />
 
-      {/* Giant background wordmark — sized to FIT the viewport, never
-          cropped mid-letter. Top word: max ~60vw wide; SCIENCE: ~40vw.
-          Both sit with a clear margin from the viewport edges. */}
+      {/* Giant background wordmarks. Top word: right margin fixed 64px,
+          top 88px (just below the 76px header), 8.5vw at lg — its bottom
+          edge clears the centre image top (252px) by 30px+ at 1920px
+          and 64px at 1440px. SCIENCE: solid ink/cream (see .wordmark-
+          science), bottom 118px so the bottom-bar pill can never cover
+          a letter. Both crossfade opacity-only (mode="sync"), never
+          unmount-then-enter. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="sync" initial={false}>
           <motion.p
             key={v.word}
-            initial={reduce ? false : { opacity: 0, y: 40, rotate: -3 }}
-            animate={{ opacity: 1, y: 0, rotate: -3 }}
-            exit={{ opacity: 0, y: -30 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="wordmark absolute right-[3vw] top-[9%] whitespace-nowrap text-[15vw] lg:text-[12vw]"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="wordmark absolute right-16 top-[88px] whitespace-nowrap text-[13vw] lg:text-[8.5vw]"
           >
             {v.word}
           </motion.p>
         </AnimatePresence>
-        <p className="wordmark absolute bottom-[4%] left-[3vw] whitespace-nowrap text-[10vw] opacity-50 lg:text-[7.5vw]">
+        <p className="wordmark-science absolute bottom-[118px] left-16 whitespace-nowrap text-[9vw] lg:text-[6.5vw]">
           SCIENCE
         </p>
       </div>
 
-      {/* Main 3-column layer */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 pb-6 pt-8 sm:px-8 lg:grid-cols-[minmax(0,30%)_minmax(0,1fr)_minmax(0,25%)] lg:gap-6 lg:pt-4">
+      {/* Main 3-column layer — items-start + large top padding so the
+          centre image starts below the top wordmark (see geometry note
+          above). On mobile the padding is smaller (pt-24) because the
+          wordmark is smaller there. */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-start gap-8 px-5 pb-6 pt-24 sm:px-8 lg:grid-cols-[minmax(0,30%)_minmax(0,1fr)_minmax(0,25%)] lg:gap-6 lg:pt-44">
         {/* Left headline column */}
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink dark:border-white/20 dark:bg-white/10 dark:text-creamtext">
             <ShieldCheck className="h-4 w-4 text-amberdeep dark:text-amber" aria-hidden /> ISO 9001:2015 CERTIFIED
           </p>
-          <h1 id="hero-heading" className="bubble mt-5 min-h-[7.8rem] text-[2.6rem] font-extrabold text-ink sm:min-h-[8.6rem] sm:text-5xl lg:min-h-[10.2rem] lg:text-[3.4rem] dark:text-creamtext">
-            <AnimatePresence mode="wait">
+          {/* Headline crossfades opacity-only inside a fixed-height
+              container. No WordRise mask replay, no y movement, no
+              mode="wait" blank — outgoing and incoming overlap briefly
+              and the frame is never blank or clipped. */}
+          <h1
+            id="hero-heading"
+            className="bubble relative mt-5 min-h-[9.5rem] text-[2.6rem] font-extrabold text-ink sm:min-h-[10rem] sm:text-5xl lg:min-h-[11rem] lg:text-[3.4rem] dark:text-creamtext"
+          >
+            <AnimatePresence mode="sync" initial={false}>
               <motion.span
                 key={v.no}
-                initial={reduce ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45 }}
-                className="block"
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="absolute inset-0 block"
               >
-                <WordRise text={v.headline} />
+                {v.headline}
                 <br />
-                <WordRise text={v.headline2} delayStep={0.09} />
+                {v.headline2}
               </motion.span>
             </AnimatePresence>
           </h1>
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={v.no + '-desc'}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink/75 dark:text-creamtext/80"
-            >
-              {v.desc}
-            </motion.p>
-          </AnimatePresence>
+          <div className="relative mt-5 min-h-[5.25rem]">
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.p
+                key={v.no + '-desc'}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="absolute inset-0 max-w-sm text-[15px] leading-relaxed text-ink/75 dark:text-creamtext/80"
+              >
+                {v.desc}
+              </motion.p>
+            </AnimatePresence>
+          </div>
           <p className="mt-4 text-sm font-semibold text-ink/60 dark:text-creamtext/60">
             Bridging science, language &amp; global healthcare — from clinical trials to product launch.
           </p>
           {/* CTA row — solid backdrop so the links never sit directly on
-              the SCIENCE wordmark. "Explore Our Services" lives only in
-              the bottom bar (Goldie bar); the mid-hero duplicate is removed. */}
+              the SCIENCE wordmark. "See all services" lives ONLY here
+              (the duplicate in the right card was removed). */}
           <div className="mt-7 flex flex-wrap items-center gap-4 rounded-2xl bg-white/70 p-3 shadow-sm ring-1 ring-black/5 backdrop-blur-sm dark:bg-black/40 dark:ring-white/10">
             <Link
               to="/contact"
@@ -163,45 +209,46 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Centre visual — fixed-height container that stays mounted
-            during variant switches, so the image never vanishes. The
-            AnimatePresence is mode="wait" INSIDE the fixed aspect box:
-            the exiting image is absolutely positioned, the box keeps its
-            height, and the new image enters into the same box. */}
+        {/* Centre visual — ALL 3 variant images stay mounted, stacked
+            absolutely in the fixed aspect box, opacity crossfade only.
+            The outgoing image stays visible until the incoming one has
+            faded in over it, so the frame is never a blank box. */}
         <div className="relative mx-auto w-full max-w-[420px]">
           <motion.div
             style={reduce ? undefined : { rotateX: rx, rotateY: ry, x: cx, y: cy, transformPerspective: 900 }}
             className="relative"
           >
-            <div className="relative aspect-[3/4] w-full">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={v.no}
-                  initial={reduce ? false : { opacity: 0, scale: 0.94, y: 24, rotate: -2 }}
-                  animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -16 }}
-                  transition={{ type: 'spring', stiffness: 110, damping: 16 }}
-                  className="absolute inset-0 overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(26,20,8,0.55)] ring-4 ring-white/70 dark:ring-white/15"
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(26,20,8,0.55)] ring-4 ring-white/70 dark:ring-white/15">
+              {VARIANTS.map((item, i) => (
+                <div
+                  key={item.no}
+                  aria-hidden={i !== idx}
+                  className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                    i === idx ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+                  }`}
                 >
                   <img
-                    src={v.image}
-                    alt={v.alt}
-                    fetchPriority="high"
+                    src={item.image}
+                    alt={i === idx ? item.alt : ''}
+                    fetchPriority={i === idx ? 'high' : 'low'}
                     width={900}
                     height={1150}
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink/85 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-sm">
-                    <span>{v.caption}</span>
-                    <span className="text-white/60">{v.no} / 03</span>
+                  {/* Solid ink caption bar — no transparency, white text,
+                      so it reads on the dark photo in both themes. */}
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/15 bg-[#1a1408] px-5 py-3.5 text-sm font-bold text-white">
+                    <span>{item.caption}</span>
+                    <span className="text-white/90">{item.no} / 03</span>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              ))}
             </div>
 
-            {/* Floating chips — kept mounted (no AnimatePresence exit
-                wait), so they never all disappear mid-switch; each chip
-                animates in quickly with a short stagger. */}
+            {/* Floating chips — positioned INSIDE the image bounds
+                (left-3 / right-3, never negative offsets), max-width
+                capped so the longest chip ("Native-speaker review")
+                cannot spill past the image's right edge. */}
             <div className="contents">
               {v.chips.map((c, i) => (
                 <motion.span
@@ -209,8 +256,8 @@ export default function Hero() {
                   initial={reduce ? false : { opacity: 0, y: 10, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ delay: 0.05 + i * 0.08, type: 'spring', stiffness: 160, damping: 15 }}
-                  className={`absolute z-10 rounded-full bg-cream/95 px-3.5 py-2 text-xs font-bold text-ink shadow-lg ring-1 ring-black/5 dark:bg-carddark dark:text-creamtext ${
-                    i === 0 ? '-left-3 top-[12%] sm:-left-8' : i === 1 ? '-right-2 top-[46%] sm:-right-7' : '-left-2 bottom-[20%] sm:-left-6'
+                  className={`absolute z-10 max-w-[80%] rounded-full bg-cream/95 px-3.5 py-2 text-center text-xs font-bold leading-tight text-ink shadow-lg ring-1 ring-black/5 dark:bg-carddark dark:text-creamtext ${
+                    i === 0 ? 'left-3 top-[12%]' : i === 1 ? 'right-3 top-[46%]' : 'left-3 bottom-[20%]'
                   }`}
                 >
                   {c}
@@ -220,50 +267,70 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right variant selector — solid background in BOTH themes and
-            at every breakpoint, so the label and pills sit on a solid
-            surface and never on the DEVICES wordmark (no white blur
-            smear). Pills have room: nowrap + wider padding. */}
+        {/* Right variant selector — rebuilt as a vertical list of 3
+            full-width buttons (no narrow segmented pill, no truncation):
+            each button shows its number, full label and short
+            descriptor, wrapping normally, with gaps between options
+            in both themes. "Clinical Trials", "Regulatory" and
+            "Medical Devices" each render in full inside their button. */}
         <div className="relative z-20 rounded-3xl bg-white/85 p-5 shadow-lg ring-1 ring-black/10 backdrop-blur-md dark:bg-black/45 dark:ring-white/15">
           <p className="inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white dark:bg-amber dark:text-ink">CHOOSE A FOCUS</p>
-          <div className="mt-3 flex gap-1.5 rounded-full bg-white/90 p-1.5 ring-1 ring-black/5 dark:bg-white/10" role="group" aria-label="Choose a service focus">
-            {VARIANTS.map((item, i) => (
-              <button
-                key={item.no}
-                type="button"
-                onClick={() => setIdx(i)}
-                aria-pressed={idx === i}
-                className={`min-w-0 flex-1 whitespace-nowrap rounded-full px-2 py-2 text-[12px] font-bold transition sm:px-3 sm:text-[13px] ${
-                  idx === i ? 'bg-ink text-white shadow dark:bg-amber dark:text-ink' : 'text-ink/70 hover:text-ink dark:text-creamtext/70 dark:hover:text-creamtext'
-                }`}
-              >
-                {item.name}
-              </button>
-            ))}
+          <div className="mt-4 space-y-2.5" role="group" aria-label="Choose a service focus">
+            {VARIANTS.map((item, i) => {
+              const active = idx === i
+              return (
+                <button
+                  key={item.no}
+                  type="button"
+                  onClick={() => setIdx(i)}
+                  aria-pressed={active}
+                  className={`flex w-full items-start gap-3 rounded-2xl px-4 py-3 text-left transition ${
+                    active
+                      ? 'bg-ink text-white shadow dark:bg-amber dark:text-ink'
+                      : 'bg-white/60 text-ink ring-1 ring-black/10 hover:bg-white dark:bg-white/5 dark:text-creamtext dark:ring-white/10 dark:hover:bg-white/10'
+                  }`}
+                >
+                  <span className="shrink-0 pt-0.5 font-bubble text-lg font-extrabold leading-none">{item.no}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block whitespace-normal text-[15px] font-bold leading-snug">{item.name}</span>
+                    <span
+                      className={`mt-0.5 block whitespace-normal text-[13px] leading-snug ${
+                        active ? 'text-white/75 dark:text-ink/70' : 'text-ink/60 dark:text-creamtext/60'
+                      }`}
+                    >
+                      {item.short}
+                    </span>
+                  </span>
+                  {active && <Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />}
+                </button>
+              )
+            })}
           </div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={v.no + '-side'}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35 }}
-              className="mt-5"
-            >
-              <p className="font-bubble text-2xl font-extrabold text-ink dark:text-creamtext">{v.name}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70 dark:text-creamtext/70">{v.desc}</p>
-              <ul className="mt-4 space-y-2">
-                {v.chips.map((c) => (
-                  <li key={c} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-creamtext">
-                    <span aria-hidden className="h-2 w-2 rounded-full bg-honey" /> {c}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/services" className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-amberdeep underline underline-offset-4 dark:text-amber">
-                See all services <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </motion.div>
-          </AnimatePresence>
+          {/* Selected-focus detail — chips only, opacity crossfade,
+              no repeated headline/desc and no duplicate "See all
+              services" link (that link lives once, in the left CTA
+              card above). */}
+          <div className="relative mt-5 min-h-[6.5rem]">
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.div
+                key={v.no + '-side'}
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className="absolute inset-0"
+              >
+                <p className="text-[11px] font-bold tracking-[0.18em] text-ink/50 dark:text-creamtext/50">IN THIS FOCUS</p>
+                <ul className="mt-3 space-y-2">
+                  {v.chips.map((c) => (
+                    <li key={c} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-creamtext">
+                      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-honey" /> {c}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 

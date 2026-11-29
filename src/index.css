@@ -84,6 +84,23 @@ body {
   text-shadow: none;
 }
 
+/* Bottom SCIENCE wordmark — solid and high-contrast, unlike the glossy
+   white top wordmark: solid ink at 88% in light mode, solid cream at
+   90% in dark mode. (The old .wordmark at opacity-50 was pale cream
+   on gold in light mode and near-invisible in dark mode.) */
+.wordmark-science {
+  font-family: var(--font-bubble);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  color: rgba(26, 20, 8, 0.88);
+  text-shadow: none;
+}
+.dark .wordmark-science {
+  color: rgba(255, 246, 216, 0.9);
+  text-shadow: none;
+}
+
 .bubble {
   font-family: var(--font-bubble);
   letter-spacing: -0.02em;
