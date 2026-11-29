@@ -77,7 +77,7 @@ export default function Expertise() {
         </div>
 
         <div className="mt-12">
-          <p className="font-display text-lg uppercase tracking-wide">ISO 9001:2015 Certified</p>
+          <p className="font-display text-lg uppercase tracking-wide">ISO 17100:2015 Certified</p>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-creamtext/85">
             Up to 100 languages, with native-speaker review on every project — and a free
             quote within 3 hours.

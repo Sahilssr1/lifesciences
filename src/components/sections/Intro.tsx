@@ -38,7 +38,7 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
                 Somya Life Sciences began with a simple problem: people could not understand
                 each other, and in healthcare that misunderstanding matters most. Through our
                 dedication to LifeScience documents Translation practice —{' '}
-                <strong className="font-bold text-bevnavy">ISO 9001:2015 Certified</strong> —
+                <strong className="font-bold text-bevnavy">ISO 17100:2015 Certified</strong> —
                 Somya Life Science is helping life sciences and healthcare companies reach the
                 global market, providing localization and life science translation services that
                 back their endeavours, from clinical trials to product launch.

@@ -72,11 +72,14 @@ reference only. All copy, services, offices and claims are Somya's.
   header hides and the hamburger becomes a fixed solid-red circle
   top-left; click opens a full-screen red overlay menu with a
   functional search pill that filters the service links.
-- Preloader on every page load: plain cream screen, huge distressed
-  red number counting 0 → 100 in ~2.4s, then the page reveals.
-- ISO badge says "ISO CERTIFIED" with no number: the logo says
-  ISO 17100:2015, the site text says ISO 9001:2015, and which is
-  current is unconfirmed.
+- No preloader (removed 2026-11-29): the site opens straight to the
+  hero — no 0 → 100 count, no reveal delay. The hero's own
+  per-letter text reveal, drifting blurred background blobs and
+  Ken Burns photo zoom are the only intro motion (all static under
+  prefers-reduced-motion).
+- ISO 17100:2015 CONFIRMED current (user, 2026-11-29): the footer,
+  Intro, Expertise, meta description and hero badge all say
+  ISO 17100:2015.
 
 ## Content source
 
@@ -91,14 +94,14 @@ Logo: the red ST monogram uploaded by the user 2026-11-29
 transparent background — no white chip/card behind it anywhere).
 It is paired with an Anton text wordmark "SOMYA / LIFE SCIENCES"
 (navy on cream, cream on red) in the header, overlay menu and
-footer, and appears on its own in the preloader. On red
+footer, and appears on its own as the favicon. On red
 backgrounds (overlay menu) the CREAM variant is used instead
 (`public/logo-cream.png`, generated 2026-11-29 by recolouring the
 red pixels of `logo.png` to cream #f5f2e9 with PIL, alpha kept):
 cream monogram directly on red, NO disc, NO circle, NO chip. The old
 225×80 logo files are backed up locally in `.backup/` (gitignored,
 not deployed). The old logo's embedded "ISO 17100:2015 Certified Company"
-text is gone with it — no ISO number is on the logo; the ISO 9001:2015
+text is gone with it — no ISO number is on the logo; the ISO 17100:2015
 line remains as footer text.
 
 ## Develop

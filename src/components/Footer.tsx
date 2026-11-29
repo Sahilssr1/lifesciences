@@ -66,7 +66,7 @@ export default function Footer() {
       <div className="border-t border-bevnavy/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] font-semibold sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© 2026 Somya Life Sciences — Somya Translators Pvt. Ltd.</p>
-          <p>ISO 9001:2015 CERTIFIED · Life science medical translation &amp; localization</p>
+          <p>ISO 17100:2015 CERTIFIED · Life science medical translation &amp; localization</p>
         </div>
         <div className="mx-auto max-w-7xl px-5 pb-6 text-center text-xs font-semibold text-bevnavy/60 sm:px-8">
           Hover-expand gallery inspired by{' '}
