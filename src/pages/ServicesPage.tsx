@@ -6,12 +6,12 @@ import { Reveal } from '../components/Reveal'
 export default function ServicesPage() {
   return (
     <main>
-      <section className="bg-navy pb-20 pt-36 text-white sm:pt-40">
+      <section className="bg-coal dark:bg-coaldark pb-20 pt-36 text-white sm:pt-40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <p className="eyebrow text-teal">Services</p>
+            <p className="eyebrow text-amberdeep dark:text-amber">Services</p>
             <h1 className="display mt-4 max-w-3xl text-4xl font-extrabold sm:text-6xl">
-              Medical device and clinical research trial translation.
+              Translation for the documents that decide things.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
               By emphasizing customer satisfaction, we have always achieved our targets and

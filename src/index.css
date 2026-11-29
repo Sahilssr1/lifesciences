@@ -1,17 +1,38 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --color-navy: #10243a;
-  --color-navy-2: #0b1a2c;
-  --color-blue: #1769aa;
-  --color-teal: #16a6a0;
-  --color-soft: #f8fafc;
-  --color-mist: #eef2f5;
-  --color-ink: #172b3a;
-  --color-muted: #5b6b7a;
+  /* Warm gold / cream — light theme */
+  --color-cream: #fff6d8;
+  --color-paper: #fffdf5;
+  --color-lemon: #ffe873;
+  --color-sun: #ffd93d;
+  --color-amber: #f5b81e;
+  --color-honey: #e9a319;
+  --color-amberdeep: #8a5a00;
+  --color-goldline: #d9a406;
+  /* Deep charcoal — dark theme */
+  --color-coal: #14100a;
+  --color-coaldark: #0e0b06;
+  --color-carddark: #221b0e;
+  --color-carddark2: #2b2110;
+  --color-creamtext: #fff6d8;
+  --color-muteddark: #d8c9a3;
+  /* Text */
+  --color-ink: #1a1408;
+  --color-muted: #6b5d3a;
+  /* Legacy names remapped so old navy/blue/teal classes stay coherent */
+  --color-navy: #14100a;
+  --color-navy-2: #0e0b06;
+  --color-blue: #8a5a00;
+  --color-teal: #b7791f;
+  --color-soft: #fffdf5;
+  --color-mist: #fff6d8;
   --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
   --font-heading: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-bubble: "Baloo 2", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 html {
@@ -20,19 +41,24 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: #f8fafc;
-  color: #172b3a;
+  background: #fffdf5;
+  color: #1a1408;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
+.dark body {
+  background: #14100a;
+  color: #fff6d8;
+}
+
 ::selection {
-  background: #1769aa;
-  color: #fff;
+  background: #f5b81e;
+  color: #1a1408;
 }
 
 :focus-visible {
-  outline: 3px solid #16a6a0;
+  outline: 3px solid #e9a319;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -42,6 +68,26 @@ body {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
   line-height: 1.08;
+}
+
+/* Giant Goldie-style bubble wordmark */
+.wordmark {
+  font-family: var(--font-bubble);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 18px 40px rgba(26, 20, 8, 0.18);
+}
+.dark .wordmark {
+  color: rgba(255, 246, 216, 0.14);
+  text-shadow: none;
+}
+
+.bubble {
+  font-family: var(--font-bubble);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
 
 .eyebrow {
@@ -54,7 +100,10 @@ body {
 
 /* Hairline rules used instead of card borders */
 .rule {
-  border-color: rgba(23, 43, 58, 0.14);
+  border-color: rgba(26, 20, 8, 0.14);
+}
+.dark .rule {
+  border-color: rgba(255, 246, 216, 0.16);
 }
 .rule-light {
   border-color: rgba(255, 255, 255, 0.16);
@@ -71,7 +120,7 @@ body {
 
 /* Word-rise headline: each word in an overflow-hidden mask.
    Padding is generous (0.24em) so descenders (g, y, j) are never cut
-   mid-animation or at rest — the mask previously clipped them. */
+   mid-animation or at rest. */
 .word-mask {
   display: inline-block;
   overflow: hidden;

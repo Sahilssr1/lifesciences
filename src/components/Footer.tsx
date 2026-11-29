@@ -4,11 +4,11 @@ import { NAV, OFFICES, SERVICES } from '../data/content'
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-2 text-white">
+    <footer className="bg-coaldark text-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr_0.9fr_1.1fr]">
           <div>
-            <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5">
+            <span className="inline-flex items-center rounded-md bg-white dark:bg-carddark px-2.5 py-1.5">
               <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className="h-10 w-auto" />
             </span>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/70">
@@ -16,23 +16,23 @@ export default function Footer() {
               global market — providing localization and life science translation services that
               back their endeavours, from clinical trials to product launch.
             </p>
-            <p className="mt-4 text-xs font-bold tracking-[0.18em] text-teal">
+            <p className="mt-4 text-xs font-bold tracking-[0.18em] text-amber">
               ISO 9001:2015 CERTIFIED
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="mailto:info@somyatrans.com"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-teal hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-honey hover:text-white"
               >
-                <Mail className="h-4 w-4 text-teal" aria-hidden /> info@somyatrans.com
+                <Mail className="h-4 w-4 text-amber" aria-hidden /> info@somyatrans.com
               </a>
               <a
                 href="https://www.somyatrans.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-teal hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-honey hover:text-white"
               >
-                <Globe className="h-4 w-4 text-teal" aria-hidden /> somyatrans.com
+                <Globe className="h-4 w-4 text-amber" aria-hidden /> somyatrans.com
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </a>
             </div>
@@ -43,7 +43,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {NAV.map((item) => (
                 <li key={item.label}>
-                  <Link to={item.to} className="text-[15px] text-white/80 transition hover:text-teal">
+                  <Link to={item.to} className="text-[15px] text-white/80 transition hover:text-amber">
                     {item.label}
                   </Link>
                 </li>
@@ -58,14 +58,14 @@ export default function Footer() {
                 <li key={s.id}>
                   <Link
                     to={`/services#${s.id}`}
-                    className="text-[15px] text-white/80 transition hover:text-teal"
+                    className="text-[15px] text-white/80 transition hover:text-amber"
                   >
                     {s.title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/services" className="text-[15px] font-semibold text-teal">
+                <Link to="/services" className="text-[15px] font-semibold text-amber">
                   All services →
                 </Link>
               </li>
@@ -78,11 +78,11 @@ export default function Footer() {
               {OFFICES.map((o) => (
                 <li key={o.city} className="text-[14px] leading-relaxed text-white/75">
                   <p className="flex items-start gap-2 font-semibold text-white">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden /> {o.city}
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden /> {o.city}
                   </p>
                   <p className="mt-1 pl-6">{o.address}</p>
                   <p className="mt-1 flex items-center gap-2 pl-6">
-                    <Phone className="h-3.5 w-3.5 text-teal" aria-hidden /> {o.phone}
+                    <Phone className="h-3.5 w-3.5 text-amber" aria-hidden /> {o.phone}
                   </p>
                 </li>
               ))}

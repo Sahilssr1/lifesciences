@@ -10,16 +10,16 @@ export default function Expertise() {
   const open = EXPERTISE.find((e) => e.id === openId) ?? EXPERTISE[0]
 
   return (
-    <section id="expertise" aria-labelledby="expertise-heading" className="bg-navy py-24 text-white sm:py-32">
+    <section id="expertise" aria-labelledby="expertise-heading" className="bg-coal dark:bg-coaldark py-24 text-white sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <p className="eyebrow text-teal">C — Our expertise</p>
+            <p className="eyebrow text-amber">C — Our expertise</p>
             <h2
               id="expertise-heading"
               className="display mt-4 max-w-2xl text-4xl font-extrabold sm:text-5xl"
             >
-              Seven specializations. One standard: technically accurate.
+              Seven fields. One promise: nothing lost in translation.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -43,9 +43,9 @@ export default function Expertise() {
                       type="button"
                       onClick={() => setOpenId(item.id)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center gap-5 py-5 text-left transition hover:bg-white/[0.03]"
+                      className="flex w-full items-center gap-5 py-5 text-left transition hover:bg-white/[0.04]"
                     >
-                      <span className={`font-display text-sm font-bold ${isOpen ? 'text-teal' : 'text-white/40'}`}>
+                      <span className={`font-display text-sm font-bold ${isOpen ? 'text-amber' : 'text-white/40'}`}>
                         {item.no}
                       </span>
                       <span className={`flex-1 font-display text-xl font-bold sm:text-2xl ${isOpen ? 'text-white' : 'text-white/85'}`}>
@@ -53,7 +53,7 @@ export default function Expertise() {
                       </span>
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${
-                          isOpen ? 'rotate-45 border-teal bg-teal text-white' : 'border-white/25 text-white/70'
+                          isOpen ? 'rotate-45 border-honey bg-honey text-white' : 'border-white/25 text-white/70'
                         }`}
                       >
                         <Plus className="h-4 w-4" aria-hidden />
@@ -80,14 +80,14 @@ export default function Expertise() {
                 large empty navy area): verified facts only, plus the
                 project link that also sits in the detail panel. */}
             <div className="mt-8 border-t border-white/12 pt-6">
-              <p className="text-sm font-bold tracking-wide text-teal">ISO 9001:2015 CERTIFIED</p>
+              <p className="text-sm font-bold tracking-wide text-amber">ISO 9001:2015 CERTIFIED</p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/70">
                 Up to 100 languages, with native-speaker review on every project — and a free
                 quote within 3 hours.
               </p>
               <a
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal transition hover:text-white"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber transition hover:text-white"
               >
                 Discuss a clinical trials project <ArrowUpRight className="h-4 w-4" aria-hidden />
               </a>
@@ -140,7 +140,7 @@ function ExpertiseDetail({ item, compact = false }: { item: (typeof EXPERTISE)[n
       </ul>
       <a
         href="/contact"
-        className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal transition hover:text-white"
+        className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-amber transition hover:text-white"
       >
         Discuss a {item.title.toLowerCase()} project <ArrowUpRight className="h-4 w-4" aria-hidden />
       </a>
