@@ -34,7 +34,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="display distress block text-[clamp(2.4rem,5vw,3.8rem)] leading-[1.05] text-bevnavy transition hover:text-bevred"
+                  className="display block text-[clamp(2.4rem,5vw,3.8rem)] leading-[1.05] text-bevnavy transition hover:text-bevred"
                 >
                   {item.label}
                 </Link>

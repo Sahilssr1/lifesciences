@@ -14,7 +14,7 @@ export default function ServicesPage() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="script text-[2.2rem] text-creamtext sm:text-[2.6rem]">What we do</p>
-            <h1 className="display distress mt-2 max-w-4xl text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] text-creamtext">
+            <h1 className="display mt-2 max-w-4xl text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] text-creamtext">
               Our Services
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-creamtext/90">

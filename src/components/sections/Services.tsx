@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORISED, SERVICES } from '../../data/content'
@@ -10,7 +10,8 @@ const GROUPS = ['Documents', 'Spoken & Sound', 'Digital & Design'] as const
 
 /** Services carousel — Royal Bev "Products", full-bleed RED. 9 Somya
  * services, one per slide: script flavour line, huge service name,
- * navy VIEW SERVICE button → /services, counter "1/9", distressed
+ * navy VIEW SERVICE button → /services, counter "1/9", solid
+ * prev/next chevron arrows, concentric rings + large cream disc.
  * prev/next arrows, concentric rings + large cream disc behind the
  * centre image, scroll-linked zoom on the centre image. Prev/next +
  * counter work; swipeable on touch (drag). */
@@ -77,7 +78,7 @@ export function ServicesCarousel() {
             >
               <div>
                 <p className="script text-[2rem] text-creamtext sm:text-[2.4rem]">{s.group}</p>
-                <h3 className="display distress mt-2 text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] text-creamtext">
+                <h3 className="display mt-2 text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] text-creamtext">
                   {s.title}
                 </h3>
                 <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-creamtext/90">{s.body}</p>
@@ -115,7 +116,7 @@ export function ServicesCarousel() {
           </AnimatePresence>
         </div>
 
-        {/* Counter + distressed arrows. */}
+        {/* Counter + solid arrows. */}
         <div className="relative mt-12 flex items-center justify-between border-t border-creamtext/25 pt-6">
           <p className="display text-2xl tracking-wide">
             {s.no} <span className="text-creamtext/60">/ 09</span>
@@ -125,17 +126,17 @@ export function ServicesCarousel() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous service"
-              className="display distress flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-3xl text-creamtext transition hover:bg-creamtext hover:text-bevred"
+              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-creamtext transition hover:bg-creamtext hover:text-bevred focus-visible:outline-2 focus-visible:outline-creamtext"
             >
-              ←
+              <ChevronLeft className="h-8 w-8" strokeWidth={2.5} aria-hidden />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Next service"
-              className="display distress flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-3xl text-creamtext transition hover:bg-creamtext hover:text-bevred"
+              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-creamtext transition hover:bg-creamtext hover:text-bevred focus-visible:outline-2 focus-visible:outline-creamtext"
             >
-              →
+              <ChevronRight className="h-8 w-8" strokeWidth={2.5} aria-hidden />
             </button>
           </div>
         </div>
@@ -154,7 +155,7 @@ export function ServicesList() {
     <section aria-labelledby="services-list-heading" className="bg-cream py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <h2 id="services-list-heading" className="display distress text-[clamp(2.4rem,6vw,4.5rem)] text-bevnavy">
+          <h2 id="services-list-heading" className="display text-[clamp(2.4rem,6vw,4.5rem)] text-bevnavy">
             All nine services
           </h2>
         </Reveal>

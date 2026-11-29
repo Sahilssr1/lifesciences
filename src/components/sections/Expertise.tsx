@@ -42,7 +42,7 @@ export default function Expertise() {
           {EXPERTISE.map((item, i) => (
             <Reveal key={item.id} delay={Math.min(i * 0.04, 0.24)}>
               <article className="grid gap-5 border-b-2 border-creamtext/25 py-10 lg:grid-cols-[110px_1fr_1.4fr] lg:gap-10">
-                <p className="display distress text-[clamp(2.6rem,5vw,4rem)] leading-none text-creamtext/90">
+                <p className="display text-[clamp(2.6rem,5vw,4rem)] leading-none text-creamtext/90">
                   {item.no}
                 </p>
                 <div>

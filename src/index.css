@@ -53,14 +53,18 @@ body {
   line-height: 1.1;
 }
 
-/* Subtle eroded / distressed texture on display headings.
-   A feTurbulence mask speckles the letter edges. If the mask URL is
-   unsupported it is ignored and the type renders solid — never blank. */
+/* REMOVED 2026-11-29 (P0): the feTurbulence mask that used to live here
+   erased the letter fill. Its alpha transfer (feFuncA slope 6,
+   intercept -4.6 on noise with a 0.96 base) zeroes out every pixel
+   whose noise alpha is below ~0.8 -- i.e. almost the whole glyph --
+   leaving only faint speckles. Every display heading site-wide
+   (hero, menu, footer nav, section heads, carousel titles/arrows)
+   rendered near-invisible. DO NOT re-add a mask/filter to display
+   type. .distress is kept as a no-op so any missed usage stays solid;
+   the texture now comes only from the site-wide .grain overlay
+   (5% opacity, above the text, cannot reduce legibility). */
 .distress {
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.96 0'/><feComponentTransfer><feFuncA type='linear' slope='6' intercept='-4.6'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.96 0'/><feComponentTransfer><feFuncA type='linear' slope='6' intercept='-4.6'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-  -webkit-mask-size: 240px 240px;
-  mask-size: 240px 240px;
+  /* intentionally empty: display type must stay fully opaque */
 }
 
 /* Site-wide SVG grain / noise overlay (feTurbulence data-URI). */

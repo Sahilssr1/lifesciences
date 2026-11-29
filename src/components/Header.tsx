@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Search, X } from 'lucide-react'
+import { Menu, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { SERVICES } from '../data/content'
 
@@ -54,21 +55,20 @@ export default function Header() {
     )
   }, [query])
 
+  // In-header hamburger (top of page): 3 navy bars. The `bg-current`
+  // prefix that used to sit on these spans is gone — two competing
+  // background-color utilities made the bar colour order-dependent.
   const burger = (
     <button
       type="button"
       onClick={() => setOpen(true)}
       aria-label="Open menu"
       aria-expanded={open}
-      className={
-        scrolled
-          ? 'flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-bevred text-creamtext shadow-lg transition hover:bg-bevreddeep'
-          : 'flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] transition'
-      }
+      className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] transition"
     >
-      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
-      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
-      <span aria-hidden className={`block h-[3px] bg-current ${scrolled ? 'w-6 bg-creamtext' : 'w-[30px] bg-bevnavy'}`} />
+      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
+      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
+      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
     </button>
   )
 
@@ -99,10 +99,30 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Scrolled state: fixed solid-red circle, top-left, always visible. */}
-      {scrolled && !open && (
-        <div className="fixed left-5 top-5 z-50 sm:left-8">{burger}</div>
-      )}
+      {/* Scrolled state: fixed solid-red circle, top-left.
+          FIX 2026-11-29 (P1): rendered through a portal to document.body
+          with explicit inline fixed positioning (top 16px / left 16px,
+          transform none, z-index 70 above the grain overlay) so no
+          ancestor transform, scroll-linked offset or stacking context
+          can ever push it half above the viewport edge — the previous
+          in-tree fixed div was seen half-clipped at deep scroll, which
+          also hid two of its three bars. Icon is the lucide Menu glyph:
+          three solid white lines, not hand-drawn spans. */}
+      {scrolled &&
+        !open &&
+        createPortal(
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            style={{ position: 'fixed', top: 16, left: 16, zIndex: 70, transform: 'none' }}
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-bevred text-creamtext shadow-lg transition hover:bg-bevreddeep"
+          >
+            <Menu className="h-7 w-7" aria-hidden />
+          </button>,
+          document.body,
+        )}
 
       <AnimatePresence>
         {open && (
@@ -142,7 +162,7 @@ export default function Header() {
                     >
                       <Link
                         to={item.to}
-                        className="display distress block text-[clamp(3rem,9vw,5.5rem)] leading-[1.02] text-creamtext transition hover:text-bevnavy"
+                        className="display block text-[clamp(3rem,9vw,5.5rem)] leading-[1.02] text-creamtext transition hover:text-bevnavy"
                       >
                         {item.label}
                       </Link>

@@ -62,7 +62,7 @@ export function SectionHead({
         </p>
       ) : null}
       <h2
-        className={`display distress mt-1 text-[clamp(2.6rem,7vw,5.5rem)] ${
+        className={`display mt-1 text-[clamp(2.6rem,7vw,5.5rem)] ${
           onRed ? 'text-creamtext' : 'text-bevnavy'
         }`}
       >

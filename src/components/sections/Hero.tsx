@@ -3,7 +3,7 @@ import { IMG } from '../../data/content'
 
 /** Royal Bev hero — Somya content only. Full viewport (100svh), still
  * photographic composition on textured cream, NO video, NO CTA button
- * in the hero viewport. Two lines of giant distressed red type
+ * in the hero viewport. Two lines of giant solid red type
  * "SOMYA" / "LIFE SCIENCES" with a tall lab photograph dead centre,
  * overlapping IN FRONT of both lines, cropped by the bottom edge.
  * Circular red "ISO CERTIFIED" badge mid-left (no number: the logo
@@ -20,19 +20,19 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-cream pt-[100px]"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-cream pt-[100px] md:h-svh"
     >
       <h1 id="hero-heading" className="sr-only">
         Somya Life Sciences — Bridging Science, Language &amp; Global Healthcare
       </h1>
 
-      {/* Giant distressed red type, centred, spanning ~75-85% width.
+      {/* Giant solid red type, centred, spanning ~75-85% width.
           Cropping at the edges on smaller widths is acceptable. */}
       <div aria-hidden className="pointer-events-none relative z-0 select-none px-2 text-center">
         <p className="word-mask block">
           <motion.span
             {...rise(0.15)}
-            className="word-inner display distress text-[clamp(5rem,20vw,19rem)] leading-[0.88] text-bevred"
+            className="word-inner display text-[clamp(5rem,20vw,19rem)] leading-[0.88] text-bevred"
           >
             SOMYA
           </motion.span>
@@ -40,7 +40,7 @@ export default function Hero() {
         <p className="word-mask -mt-[0.06em] block">
           <motion.span
             {...rise(0.3)}
-            className="word-inner display distress whitespace-nowrap text-[clamp(2.6rem,12.4vw,11.5rem)] leading-[0.88] text-bevred"
+            className="word-inner display whitespace-nowrap text-[clamp(2.6rem,12.4vw,11.5rem)] leading-[0.88] text-bevred"
           >
             LIFE SCIENCES
           </motion.span>
@@ -77,9 +77,9 @@ export default function Hero() {
         initial={reduce ? false : { opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[min(78vw,560px)] flex-1"
+        className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[min(78vw,560px)] min-h-0 flex-1"
       >
-        <div className="h-[52svh] min-h-[380px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] ring-1 ring-black/10 sm:h-[58svh]">
+        <div className="h-[52svh] min-h-[380px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] ring-1 ring-black/10 sm:h-[58svh] md:h-[calc(100%+160px)] md:min-h-0">
           <img
             src={IMG.hero}
             alt="Scientist working in a laboratory"

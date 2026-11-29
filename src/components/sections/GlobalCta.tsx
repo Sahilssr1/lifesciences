@@ -82,7 +82,7 @@ export function FinalCta() {
             <p className="script text-[2rem] text-creamtext sm:text-[2.4rem]">Start a conversation</p>
             <h2
               id="cta-heading"
-              className="display distress mt-2 text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95] text-creamtext"
+              className="display mt-2 text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95] text-creamtext"
             >
               Let&rsquo;s Make Healthcare Communication Global.
             </h2>

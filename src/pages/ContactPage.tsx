@@ -16,7 +16,7 @@ export default function ContactPage() {
             <p className="script text-[2.2rem] text-creamtext sm:text-[2.6rem]">
               Every success begins with a plan.
             </p>
-            <h1 className="display distress mt-2 max-w-4xl text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] text-creamtext">
+            <h1 className="display mt-2 max-w-4xl text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] text-creamtext">
               Tell us what needs translating.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-creamtext/90">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Preloader on every page load: plain cream screen, huge distressed
+/** Preloader on every page load: plain cream screen, hugeed
  * red number counting 0 → 100 over ~2.4s, then the page reveals.
  * Skipped (near-instant) when the user prefers reduced motion. */
 export default function Preloader({ onDone }: { onDone: () => void }) {
@@ -34,7 +34,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       aria-label="Loading Somya Life Sciences"
       className="fixed inset-0 z-[200] flex items-center justify-center bg-cream"
     >
-      <p className="display distress text-[38vw] leading-none text-bevred sm:text-[26vw] lg:text-[20rem]">
+      <p className="display text-[38vw] leading-none text-bevred sm:text-[26vw] lg:text-[20rem]">
         {n}
       </p>
       <p className="script absolute bottom-10 text-3xl text-bevnavy">Somya Life Sciences</p>

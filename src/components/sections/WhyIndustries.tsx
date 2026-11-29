@@ -96,7 +96,7 @@ export function Industries() {
                 <p className="font-display text-sm tracking-[0.25em] text-creamtext/60">
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <h3 className="display distress mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
+                <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.02] text-creamtext">
                   {ind.name}
                 </h3>
                 <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-creamtext/80">{ind.note}</p>
