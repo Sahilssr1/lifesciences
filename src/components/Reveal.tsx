@@ -47,7 +47,7 @@ export function WordRise({
             className="word-inner"
             initial={reduce ? false : { y: '110%' }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 + i * delayStep, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.05 + i * delayStep, ease: [0.22, 1, 0.36, 1] }}
           >
             {w}
             {i < words.length - 1 ? ' ' : ''}

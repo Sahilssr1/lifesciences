@@ -64,7 +64,7 @@ export function Why() {
 
 export function Industries() {
   return (
-    <section id="industries" aria-labelledby="industries-heading" className="overflow-hidden bg-white py-24 sm:py-32">
+    <section id="industries" aria-labelledby="industries-heading" className="overflow-hidden bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <p className="eyebrow text-blue">G — Industries we serve</p>
@@ -81,7 +81,12 @@ export function Industries() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-12">
+      {/*
+        The scroller is NOT wrapped in <Reveal>: that whileInView fade kept
+        the whole card row at opacity 0 while scrolling past, which read as
+        a tall blank white band before Global Reach. Cards render immediately.
+      */}
+      <div className="mt-10">
         <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           {INDUSTRIES.map((ind, i) => (
             <article
@@ -113,7 +118,7 @@ export function Industries() {
         <p className="mt-2 px-5 text-xs font-semibold tracking-wide text-muted sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           SCROLL HORIZONTALLY →
         </p>
-      </Reveal>
+      </div>
     </section>
   )
 }

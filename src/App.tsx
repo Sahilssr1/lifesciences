@@ -1,12 +1,11 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-
-const AboutPage = lazy(() => import('./pages/AboutPage'))
-const ServicesPage = lazy(() => import('./pages/ServicesPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
+import AboutPage from './pages/AboutPage'
+import ServicesPage from './pages/ServicesPage'
+import ContactPage from './pages/ContactPage'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -20,20 +19,21 @@ function ScrollToTop() {
   return null
 }
 
+// Pages are imported statically (no lazy/Suspense): the subpages are small
+// local chunks, and the lazy split caused a full-screen "Loading…" flash
+// on every subpage navigation. Content now renders immediately.
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <Header />
-      <Suspense fallback={<div className="flex min-h-svh items-center justify-center bg-soft text-sm text-muted">Loading…</div>}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
       <Footer />
     </BrowserRouter>
   )

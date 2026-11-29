@@ -32,7 +32,7 @@ export default function Hero() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.6, delay: 0 }}
           className="flex flex-wrap items-center gap-3 text-[12px] font-bold tracking-[0.2em] text-white/80"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
@@ -57,7 +57,7 @@ export default function Hero() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-6 max-w-xl text-lg leading-relaxed text-white/80"
         >
           Empowering life sciences and healthcare organizations with accurate, reliable and
@@ -67,7 +67,7 @@ export default function Hero() {
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
           className="mt-9 flex flex-wrap items-center gap-4"
         >
           <Link
@@ -87,7 +87,7 @@ export default function Hero() {
         <motion.div
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ delay: 0.55, duration: 0.8 }}
           className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/70"
         >
           <span>

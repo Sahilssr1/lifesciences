@@ -41,7 +41,7 @@ body {
 .display {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
-  line-height: 1.02;
+  line-height: 1.08;
 }
 
 .eyebrow {
@@ -69,13 +69,15 @@ body {
   scrollbar-width: none;
 }
 
-/* Word-rise headline: each word in an overflow-hidden mask */
+/* Word-rise headline: each word in an overflow-hidden mask.
+   Padding is generous (0.24em) so descenders (g, y, j) are never cut
+   mid-animation or at rest — the mask previously clipped them. */
 .word-mask {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 .word-inner {
   display: inline-block;
