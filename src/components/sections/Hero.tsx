@@ -263,19 +263,23 @@ export default function Hero() {
         />
       </div>
 
-      {/* ───────── TYPE (behind the still-life) ───────── */}
+      {/* ───────── TYPE (in FRONT of the still-life, 2026-11-29) ─────────
+          The flasks used to sit in front and hid "SCIEN" on desktop; the
+          brand name must always read in full, so the type now paints
+          above the glass (z-20) with a faint cream halo (.hero-type-halo)
+          where the red letters cross the red flask. */}
       <motion.div
         aria-hidden
         style={{ y: typeY }}
         translate="no"
-        className="hero-type notranslate pointer-events-none relative z-0 flex select-none flex-col items-center px-2 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[9svh] md:justify-center"
+        className="hero-type notranslate pointer-events-none relative z-20 flex select-none flex-col items-center px-2 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[9svh] md:justify-center"
       >
         <span className="word-mask block">
           <AnimatedWord
             word="SOMYA"
             baseDelay={0.1}
             reduce={reduce}
-            className="word-inner display text-[31vw] leading-[0.86] tracking-[0.005em] text-bevred md:text-[min(20vw,31svh)]"
+            className="word-inner hero-type-halo display text-[31vw] leading-[0.86] tracking-[0.005em] text-bevred md:text-[min(20vw,31svh)]"
           />
         </span>
         <span className="word-mask -mt-[0.02em] block">
@@ -283,7 +287,7 @@ export default function Hero() {
             word="LIFE SCIENCES"
             baseDelay={0.32}
             reduce={reduce}
-            className="word-inner display whitespace-nowrap text-[13.6vw] leading-[0.86] text-bevred md:text-[min(12.8vw,20svh)]"
+            className="word-inner hero-type-halo display whitespace-nowrap text-[13.6vw] leading-[0.86] text-bevred md:text-[min(12.8vw,20svh)]"
           />
         </span>
       </motion.div>
@@ -313,7 +317,7 @@ export default function Hero() {
             clear-glass outlines and table shadows over the red type;
           - cut-out layer: #hero-cutout on top — opaque liquid + glass.
           Both use one image URL (one download). */}
-      <div className="hero-still pointer-events-none relative mx-auto -mt-[36vw] aspect-[900/1100] w-[min(92vw,480px)] md:absolute md:bottom-[-2svh] md:left-[calc(50%-min(84svh,58vw)*0.40909)] md:mt-0 md:h-[min(84svh,58vw)] md:w-auto">
+      <div className="hero-still pointer-events-none relative mx-auto -mt-[36vw] aspect-[900/1100] w-[min(92vw,480px)] md:absolute md:bottom-[-6svh] md:left-[calc(50%-min(78svh,54vw)*0.40909)] md:mt-0 md:h-[min(78svh,54vw)] md:w-auto">
         <StillLayer ghost reduce={reduce} x={stillPX} y={stillCombinedY} scale={stillScale} />
         <StillLayer reduce={reduce} x={stillPX} y={stillCombinedY} scale={stillScale} />
       </div>
@@ -327,7 +331,7 @@ export default function Hero() {
       {/* ───────── SPLASH LAYER: bubbles rising from the flask necks ───────── */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 z-20 hidden aspect-[900/1100] -translate-x-1/2 md:bottom-[-2svh] md:block md:h-[min(84svh,58vw)]"
+        className="pointer-events-none absolute left-1/2 z-20 hidden aspect-[900/1100] -translate-x-1/2 md:bottom-[-6svh] md:block md:h-[min(78svh,54vw)]"
       >
         {!reduce &&
           BUBBLES.map((b, i) => (

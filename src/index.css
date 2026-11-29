@@ -289,3 +289,12 @@ body {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* Hero headline sits in front of the flasks: a soft cream halo keeps
+   the red letters crisp where they cross coloured glass (invisible on
+   the plain cream background). */
+.hero-type-halo {
+  text-shadow:
+    0 0 1px rgba(245, 242, 233, 0.9),
+    0 0 18px rgba(245, 242, 233, 0.55);
+}
