@@ -297,7 +297,11 @@ export default function Hero() {
           <feColorMatrix
             type="matrix"
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 7.8"
+            result="cut"
           />
+          {/* Keep the source's own transparency, so the not-yet-loaded
+              image never renders as an opaque black box. */}
+          <feComposite in="cut" in2="SourceGraphic" operator="in" />
         </filter>
       </svg>
 

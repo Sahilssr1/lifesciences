@@ -259,3 +259,11 @@ body {
   will-change: transform, opacity;
 }
 
+
+/* Services carousel cut-out objects: feather the photo's square crop
+   edges so nothing straight ever shows past the disc (the filter itself
+   is inline in Services.tsx). */
+.svc-cutout {
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}

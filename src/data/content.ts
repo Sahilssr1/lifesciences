@@ -163,6 +163,10 @@ export type Service = {
   points: string[]
   image: string
   imageAlt: string
+  /** Object shot on a white sweep (Unsplash, free licence), cut out on the
+   * services carousel disc. Base URL - size is added where it is used. */
+  cutout: string
+  cutoutAlt: string
 }
 
 export const SERVICES: Service[] = [
@@ -175,6 +179,8 @@ export const SERVICES: Service[] = [
     points: ['Up to 100 languages', 'Error-free delivery within the stipulated time', 'Names of medications transcribed with particular care'],
     image: IMG.regulatory,
     imageAlt: 'Translation documents on a desk',
+    cutout: 'https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Desk globe',
   },
   {
     id: 'content-writing',
@@ -185,6 +191,8 @@ export const SERVICES: Service[] = [
     points: ['Websites and company profiles', 'Mailers, flyers, catalogues and manuals', 'Copy editing'],
     image: IMG.intro,
     imageAlt: 'Healthcare professional reviewing content on a tablet',
+    cutout: 'https://images.unsplash.com/photo-1526459181387-e472f440e31c?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Vintage typewriter',
   },
   {
     id: 'interpretation',
@@ -195,6 +203,8 @@ export const SERVICES: Service[] = [
     points: ['Conference interpretation', 'Medical terminology expertise', 'Years of field experience'],
     image: IMG.biomedicine,
     imageAlt: 'Doctor consulting with a patient',
+    cutout: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Over-ear headphones',
   },
   {
     id: 'audio-video',
@@ -205,6 +215,8 @@ export const SERVICES: Service[] = [
     points: ['Multi-lingual voice over', 'Audio and video localization', 'Delivered to your company\u2019s standard'],
     image: IMG.devices,
     imageAlt: 'Medical team at work',
+    cutout: 'https://images.unsplash.com/photo-1620245446020-879dc5cf2414?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Studio microphone on a stand',
   },
   {
     id: 'editing',
@@ -215,6 +227,8 @@ export const SERVICES: Service[] = [
     points: ['Authentic, understandable target text', 'Accuracy and precision on every project', 'Native-speaker review'],
     image: IMG.clinical,
     imageAlt: 'Scientist reviewing samples in a laboratory',
+    cutout: 'https://images.unsplash.com/photo-1686165863154-b8f9d69add82?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Reading glasses',
   },
   {
     id: 'subtitling',
@@ -225,6 +239,8 @@ export const SERVICES: Service[] = [
     points: ['Original soundtrack preserved', 'Authentic audio and visual', 'Made understandable to foreign audiences'],
     image: IMG.pharma,
     imageAlt: 'Laboratory test tubes',
+    cutout: 'https://images.unsplash.com/photo-1682130301125-5b63bbf93241?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Film clapperboard',
   },
   {
     id: 'dtp',
@@ -235,6 +251,8 @@ export const SERVICES: Service[] = [
     points: ['PageMaker, Illustrator, Photoshop', 'Print-ready, effective copy', 'Layout preserved across languages'],
     image: IMG.biotech,
     imageAlt: 'Desktop publishing and design work',
+    cutout: 'https://images.unsplash.com/photo-1527697911963-20cb424e9608?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Drawing tablet and stylus',
   },
   {
     id: 'web-localization',
@@ -245,6 +263,8 @@ export const SERVICES: Service[] = [
     points: ['Website localization', 'Software localization', 'Built around the client\u2019s requirements'],
     image: IMG.diagnostics,
     imageAlt: 'Digital diagnostics imagery',
+    cutout: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Open laptop',
   },
   {
     id: 'seo',
@@ -255,6 +275,8 @@ export const SERVICES: Service[] = [
     points: ['Visible to your niche market', 'Cost-effective', 'Your message, reaching its audience'],
     image: IMG.introSmall,
     imageAlt: 'Researcher at a microscope',
+    cutout: 'https://images.unsplash.com/photo-1617601277530-93e14ca78db8?q=80&auto=format&fit=crop',
+    cutoutAlt: 'Coin-operated viewing binoculars',
   },
 ]
 

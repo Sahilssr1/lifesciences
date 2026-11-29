@@ -1,144 +1,356 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORISED, SERVICES } from '../../data/content'
 import { Reveal } from '../Reveal'
-import { Rings, SectionHead } from '../Royal'
 
 const GROUPS = ['Documents', 'Spoken & Sound', 'Digital & Design'] as const
+const EASE = [0.22, 1, 0.36, 1] as const
+const TOTAL = String(SERVICES.length).padStart(2, '0')
+// No drop-shadow() after url(): Chrome renders that chain solid black.
+const CUTOUT_FILTER = 'brightness(1.04) contrast(1.06) url(#svc-cutout)'
 
-/** Services carousel — Royal Bev "Products", full-bleed RED. 9 Somya
- * services, one per slide: script flavour line, huge service name,
- * navy VIEW SERVICE button → /services, counter "1/9", solid
- * prev/next chevron arrows, concentric rings + large cream disc.
- * prev/next arrows, concentric rings + large cream disc behind the
- * centre image, scroll-linked zoom on the centre image. Prev/next +
- * counter work; swipeable on touch (drag). */
+/** First sentence of a service body — the one-line "flavour" under the title. */
+const lead = (body: string) => body.split(/(?<=\.)\s/)[0]
+
+/** Services carousel — redesign 2026-11-29 after Royal Bev's
+ * "Meet the speed / Our Products" section (layout reference only; all
+ * copy is Somya's).
+ *
+ * Full-bleed RED. Script eyebrow + giant cream "OUR SERVICES" top-left,
+ * oversized "01 / 09" counter top-right. Centre stage: concentric
+ * rings around a large cream disc holding the service photo as a
+ * circle, with a navy number badge breaking out of the disc edge.
+ * Below: script group line, huge service name, its first sentence,
+ * point chips and a VIEW SERVICE button → /services#id. Round
+ * prev/next arrows flank the disc; a numbered rail jumps to any one.
+ *
+ * Motion: per slide the photo circle spins/scales in, the title rises
+ * from a clip mask, the counter digit rolls, the rings pulse once;
+ * scroll slowly turns the ring stack; swipe (drag), keyboard ←/→ and
+ * the rail all work. prefers-reduced-motion: cross-fades only. */
 export function ServicesCarousel() {
   const [idx, setIdx] = useState(0)
   const [dir, setDir] = useState(1)
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotion() ?? false
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const zoom = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1, 1, 1] : [1.12, 1, 1.08])
+  const ringRotate = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -18, reduce ? 0 : 18])
+  const ringScale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1, 1, 1] : [0.9, 1, 1.06])
   const s = SERVICES[idx]
 
-  const go = (d: number) => {
+  const go = useCallback((d: number) => {
     setDir(d)
     setIdx((i) => (i + SERVICES.length + d) % SERVICES.length)
+  }, [])
+  const goTo = (next: number) => {
+    if (next === idx) return
+    setDir(next > idx ? 1 : -1)
+    setIdx(next)
   }
+
+  // Preload neighbouring slide photos so a swap never flashes empty.
+  useEffect(() => {
+    const n = SERVICES.length
+    for (const svc of [SERVICES[(idx + 1) % n], SERVICES[(idx + n - 1) % n]]) {
+      const im = new Image()
+      im.src = `${svc.cutout}&w=900`
+    }
+  }, [idx])
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') go(1)
+    if (e.key === 'ArrowLeft') go(-1)
+  }
+
+  const photoMotion = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : {
+        initial: { opacity: 0, scale: 0.7, rotate: dir * 25 },
+        animate: { opacity: 1, scale: 1, rotate: 0 },
+        exit: { opacity: 0, scale: 0.75, rotate: dir * -25 },
+      }
 
   return (
     <section
       ref={ref}
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-bevred py-20 text-creamtext sm:py-28"
+      aria-roledescription="carousel"
+      // overflow-clip, NOT overflow-hidden: the ring stack overflows the
+      // section, and a hidden-overflow box is still programmatically
+      // scrollable — focusing an arrow scrolled the whole stage sideways.
+      className="relative overflow-clip bg-bevred pb-20 pt-16 text-creamtext sm:pb-24 sm:pt-20"
     >
-      <Rings />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal>
-          <SectionHead
-            onRed
-            script="Nine ways we carry your words"
-            title="Our Services"
-          />
-          <span id="services-heading" className="sr-only">
-            Our Services
-          </span>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-creamtext/85">
-            Customer satisfaction is the target we have always hit — and intend to keep hitting.
-            Quality and affordability rarely go together; that is where we come in.
-          </p>
-        </Reveal>
+      {/* ───────── Header row ───────── */}
+      <div className="relative z-20 mx-auto flex max-w-7xl items-start justify-between gap-6 px-5 sm:px-8">
+        <div>
+          <Reveal>
+            <p className="script text-[1.7rem] text-creamtext sm:text-[2.2rem]">Nine ways we carry your words</p>
+          </Reveal>
+          <h2 id="services-heading" className="display mt-1 text-[clamp(3rem,9vw,7.5rem)] leading-[0.9] text-creamtext">
+            <span className="word-mask">
+              <motion.span
+                className="word-inner"
+                initial={reduce ? false : { y: '105%' }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.9, ease: EASE }}
+              >
+                Our Services
+              </motion.span>
+            </span>
+          </h2>
+          <Reveal delay={0.1}>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-creamtext/80">
+              Customer satisfaction is the target we have always hit — and intend to keep hitting.
+              Quality and affordability rarely go together; that is where we come in.
+            </p>
+          </Reveal>
+        </div>
 
-        <div className="relative mt-12">
-          {/* Large cream disc + rings behind the centre image. */}
+        {/* Oversized counter — the current number rolls. */}
+        <p className="display hidden shrink-0 items-baseline text-[clamp(3rem,7vw,6rem)] leading-none sm:flex">
+          <span className="sr-only" aria-live="polite">
+            Service {s.no} of {TOTAL}: {s.title}
+          </span>
+          <span aria-hidden className="relative inline-block overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={s.no}
+                className="inline-block"
+                initial={reduce ? { opacity: 0 } : { y: dir > 0 ? '100%' : '-100%' }}
+                animate={reduce ? { opacity: 1 } : { y: 0 }}
+                exit={reduce ? { opacity: 0 } : { y: dir > 0 ? '-100%' : '100%' }}
+                transition={{ duration: 0.5, ease: EASE }}
+              >
+                {s.no}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          <span aria-hidden className="ml-2 text-creamtext/45">
+            / {TOTAL}
+          </span>
+        </p>
+      </div>
+
+      {/* ───────── Stage: rings + disc + arrows ───────── */}
+      <div
+        className="relative mx-auto mt-14 max-w-7xl px-5 outline-none sm:mt-8 sm:px-8"
+        tabIndex={0}
+        onKeyDown={onKey}
+        aria-label="Services carousel — use the left and right arrow keys to browse"
+      >
+        <div className="relative mx-auto aspect-square w-[min(66vw,460px)]">
+          {/* Concentric rings centred on the disc: scroll turns them,
+              each slide change pulses them once. */}
+          <motion.div aria-hidden style={{ rotate: ringRotate, scale: ringScale }} className="pointer-events-none absolute inset-0">
+            {[1.45, 1.9, 2.4, 2.95].map((m, i) => (
+              <motion.span
+                key={`${m}-${idx}`}
+                className={`absolute left-1/2 top-1/2 rounded-full border-2 ${
+                  i % 2 ? 'border-dashed border-creamtext/15' : 'border-[#d23a52]'
+                }`}
+                style={{ width: `${m * 100}%`, height: `${m * 100}%`, x: '-50%', y: '-50%' }}
+                initial={reduce ? false : { scale: 0.94, opacity: 0.4 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }}
+              />
+            ))}
+          </motion.div>
+
+          {/* Cream disc. */}
+          <div className="absolute inset-0 rounded-full bg-cream shadow-[0_50px_90px_-40px_rgba(0,0,0,0.55)]" />
+
+          {/* Cut-out filter (same technique as the hero): the object's
+              white studio sweep becomes transparent, so the object sits
+              ON the cream disc like Royal Bev's can. Applied INLINE (a
+              fragment url() in the external CSS is not resolved against
+              the page by every browser). */}
+          <svg aria-hidden width="0" height="0" className="absolute">
+            <filter id="svc-cutout" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 7.8" result="cut" />
+              {/* Keep the source's own transparency: without this, empty
+                  (RGB 0, alpha 0) pixels — letterbox, or the whole image
+                  while it loads — come out opaque BLACK. */}
+              <feComposite in="cut" in2="SourceGraphic" operator="in" />
+            </filter>
+          </svg>
+
+          {/* Soft contact shadow on the disc under the object. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-creamtext/10 lg:block"
+            className="pointer-events-none absolute bottom-[14%] left-1/2 h-[9%] w-[52%] -translate-x-1/2 rounded-[50%] bg-bevnavy/25 blur-xl"
           />
-          <AnimatePresence mode="wait" custom={dir} initial={false}>
+
+          {/* Cut-out object, swapped per slide; swipeable. Larger than
+              the disc so it breaks out of the edge; the radial mask
+              feathers the photo's crop edges. */}
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={s.id}
-              custom={dir}
-              initial={reduce ? false : { opacity: 0, x: 60 * dir }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, x: -60 * dir }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -inset-[6%] z-[5]"
+              {...photoMotion}
+              transition={{ duration: 0.75, ease: EASE }}
               drag={reduce ? false : 'x'}
               dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
+              dragElastic={0.25}
               onDragEnd={(_, info) => {
                 if (info.offset.x < -60) go(1)
                 else if (info.offset.x > 60) go(-1)
               }}
-              className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]"
+              style={{ touchAction: 'pan-y' }}
             >
-              <div>
-                <p className="script text-[2rem] text-creamtext sm:text-[2.4rem]">{s.group}</p>
-                <h3 className="display mt-2 text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] text-creamtext">
-                  {s.title}
-                </h3>
-                <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-creamtext/90">{s.body}</p>
-                <ul className="mt-6 space-y-2.5">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-[15px] font-semibold">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {p}
-                    </li>
-                  ))}
-                </ul>
-                <Link to={`/services#${s.id}`} className="btn btn-navy mt-8">
-                  View Service <ArrowRight className="h-5 w-5" aria-hidden />
-                </Link>
-              </div>
-              <div className="relative mx-auto w-full max-w-[480px]">
-                <motion.div style={{ scale: zoom }} className="relative overflow-hidden border-2 border-creamtext shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)]">
-                  <img
-                    src={s.image}
-                    alt={s.imageAlt}
-                    loading="lazy"
-                    width={1200}
-                    height={800}
-                    className="aspect-[4/3] w-full object-cover"
-                    draggable={false}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t-2 border-creamtext/60 bg-bevnavy px-5 py-3.5 text-sm font-bold text-creamtext">
-                    <span>{s.title}</span>
-                    <span className="text-creamtext/80">
-                      {s.no} / 09
-                    </span>
-                  </div>
-                </motion.div>
-              </div>
+              <motion.div
+                className="h-full w-full"
+                animate={reduce ? undefined : { y: [0, -10, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+              >
+                <img
+                  src={`${s.cutout}&w=900`}
+                  alt={s.cutoutAlt}
+                  loading="lazy"
+                  decoding="async"
+                  width={900}
+                  height={900}
+                  draggable={false}
+                  style={{ filter: CUTOUT_FILTER }}
+                  className="svc-cutout h-full w-full cursor-grab object-contain active:cursor-grabbing"
+                />
+              </motion.div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Number badge breaking out of the disc edge. */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={`badge-${s.id}`}
+              aria-hidden
+              className="absolute right-[1%] top-[5%] z-10 flex h-[22%] w-[22%] flex-col items-center justify-center rounded-full border-2 border-creamtext bg-bevnavy text-creamtext shadow-xl"
+              initial={reduce ? { opacity: 0 } : { scale: 0, rotate: -40 }}
+              animate={reduce ? { opacity: 1 } : { scale: 1, rotate: -8 }}
+              exit={reduce ? { opacity: 0 } : { scale: 0 }}
+              transition={{ duration: 0.6, delay: reduce ? 0 : 0.25, ease: EASE }}
+            >
+              <span className="display text-[clamp(1.2rem,3.4vw,2.2rem)] leading-none">{s.no}</span>
+              <span className="mt-0.5 text-[clamp(7px,1.1vw,10px)] font-extrabold tracking-[0.2em] text-creamtext/70">
+                SERVICE
+              </span>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Arrows flanking the disc. */}
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous service"
+            className="group absolute left-0 top-1/2 z-20 flex h-12 w-12 -translate-x-[115%] -translate-y-1/2 items-center justify-center rounded-full border-2 border-creamtext bg-bevred text-creamtext transition-colors duration-300 hover:bg-creamtext hover:text-bevred sm:h-16 sm:w-16 lg:-translate-x-[160%]"
+          >
+            <ChevronLeft className="h-7 w-7 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={2.5} aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next service"
+            className="group absolute right-0 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 translate-x-[115%] items-center justify-center rounded-full border-2 border-creamtext bg-bevred text-creamtext transition-colors duration-300 hover:bg-creamtext hover:text-bevred sm:h-16 sm:w-16 lg:translate-x-[160%]"
+          >
+            <ChevronRight className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.5} aria-hidden />
+          </button>
         </div>
 
-        {/* Counter + solid arrows. */}
-        <div className="relative mt-12 flex items-center justify-between border-t border-creamtext/25 pt-6">
-          <p className="display text-2xl tracking-wide">
-            {s.no} <span className="text-creamtext/60">/ 09</span>
-          </p>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous service"
-              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-creamtext transition hover:bg-creamtext hover:text-bevred focus-visible:outline-2 focus-visible:outline-creamtext"
+        {/* ───────── Caption ───────── */}
+        <div className="relative z-10 mx-auto mt-10 max-w-3xl text-center">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={s.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.3 }}
             >
-              <ChevronLeft className="h-8 w-8" strokeWidth={2.5} aria-hidden />
-            </button>
+              <motion.p
+                className="script text-[1.8rem] text-creamtext/90 sm:text-[2.2rem]"
+                initial={reduce ? false : { y: 14, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+              >
+                {s.group}
+              </motion.p>
+              <h3 className="display mt-1 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] text-creamtext">
+                <span className="word-mask">
+                  <motion.span
+                    className="word-inner"
+                    initial={reduce ? false : { y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
+                  >
+                    {s.title}
+                  </motion.span>
+                </span>
+              </h3>
+              <motion.p
+                className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-creamtext/85 sm:text-[16px]"
+                initial={reduce ? false : { y: 14, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
+              >
+                {lead(s.body)}
+              </motion.p>
+              <ul className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-2">
+                {s.points.map((p, i) => (
+                  <motion.li
+                    key={p}
+                    className="flex items-center gap-1.5 border-2 border-creamtext/50 px-3 py-1.5 text-[13px] font-semibold"
+                    initial={reduce ? false : { y: 10, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.35 + i * 0.06, ease: EASE }}
+                  >
+                    <Check className="h-4 w-4 shrink-0" aria-hidden /> {p}
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+
+          <Link to={`/services#${s.id}`} className="btn btn-cream group mt-8">
+            View Service{' '}
+            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+          </Link>
+        </div>
+
+        {/* ───────── Numbered rail ───────── */}
+        <div
+          className="relative z-10 mx-auto mt-12 flex max-w-3xl items-center justify-center gap-1.5 sm:gap-2"
+          role="group"
+          aria-label="Choose a service"
+        >
+          {SERVICES.map((svc, i) => (
             <button
+              key={svc.id}
               type="button"
-              onClick={() => go(1)}
-              aria-label="Next service"
-              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-creamtext text-creamtext transition hover:bg-creamtext hover:text-bevred focus-visible:outline-2 focus-visible:outline-creamtext"
+              onClick={() => goTo(i)}
+              aria-label={`${svc.no} — ${svc.title}`}
+              aria-current={i === idx ? 'true' : undefined}
+              className="group relative flex h-9 flex-1 items-end justify-center pb-1.5"
             >
-              <ChevronRight className="h-8 w-8" strokeWidth={2.5} aria-hidden />
+              <span
+                className={`display text-[13px] transition-colors duration-300 ${
+                  i === idx ? 'text-creamtext' : 'text-creamtext/45 group-hover:text-creamtext/80'
+                }`}
+              >
+                {svc.no}
+              </span>
+              <span className="absolute inset-x-0 bottom-0 h-[3px] bg-creamtext/20" />
+              {i === idx && (
+                <motion.span
+                  layoutId="svc-rail"
+                  className="absolute inset-x-0 bottom-0 h-[3px] bg-creamtext"
+                  transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+                />
+              )}
             </button>
-          </div>
+          ))}
         </div>
       </div>
     </section>
