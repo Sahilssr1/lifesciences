@@ -57,7 +57,7 @@ export default function ExpertiseCardStack() {
         <article
           key={item.id}
           aria-label={`${item.no} — ${item.title}`}
-          className="card-stack-card mb-6 overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_-24px_rgba(15,42,46,0.35)] ring-1 ring-teal/25 last:mb-0 md:sticky md:top-24 md:mb-20 md:h-[460px] dark:bg-pinecard dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] dark:ring-white/10"
+          className="card-stack-card mb-6 overflow-hidden rounded-3xl bg-white shadow-[0_24px_60px_-24px_rgba(15,42,46,0.35)] ring-1 ring-teal/25 last:mb-0 md:sticky md:top-24 md:mb-20 md:h-[480px] dark:bg-pinecard dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] dark:ring-white/10"
         >
           <div className="grid md:h-full md:grid-cols-2">
             <div className="relative min-h-[220px] overflow-hidden">
@@ -84,7 +84,12 @@ export default function ExpertiseCardStack() {
               <p className="mt-3 text-[15px] font-bold leading-snug text-pinedeep dark:text-teallight">
                 {item.short}
               </p>
-              <p className="mt-3 line-clamp-4 text-[15px] leading-relaxed text-slate-600 dark:text-minttext/75">
+              {/* No line-clamp: every description is now 2 complete
+                  sentences (see content.ts) and renders in full on the
+                  front card — no mid-sentence ellipsis. The 480px card
+                  height leaves headroom for the full paragraph, the
+                  chips and the link. */}
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-minttext/75">
                 {item.body}
               </p>
               <ul className="mt-5 flex flex-wrap gap-2">
@@ -113,6 +118,13 @@ export default function ExpertiseCardStack() {
           </div>
         </article>
       ))}
+      {/* End spacer (desktop stack only): extends the sticky container
+          below the final card, so card 07 stays stuck fully below the
+          76px header while you scroll through it — it is never sliced
+          at the top by the header as the next section arrives. The
+          outgoing "Discuss…" link slicing mid-transition is expected
+          stack behaviour and is left as-is. */}
+      <div aria-hidden className="hidden h-[30vh] md:block" />
     </div>
   )
 }

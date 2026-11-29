@@ -14,17 +14,22 @@ import { scrollToTarget } from '../../lib/lenis'
  * wobble on the centre card.
  *
  * GEOMETRY (measured, 1920x1000 and 1440x900 — do not reintroduce overlap):
- * - Header is 76px. Top wordmark: top 88px, 8.5vw at lg (163px at 1920,
- *   122px at 1440), line-height 0.82 → bottom edge ≈ 222px (1920) /
- *   188px (1440), right margin fixed 64px (right-16).
+ * - Header is 76px. Top wordmark: top 88px, 6.5vw at lg (125px at 1920,
+ *   94px at 1440), line-height 0.82 → bottom edge ≈ 190px (1920) /
+ *   165px (1440), right margin fixed 80px (right-20). APPROVAL (8
+ *   letters, widest word) is ≈ 680px wide at 1920 / ≈ 510px at 1440,
+ *   so the full word fits with ≥60px to spare on both sides.
  * - Main grid is items-start with pt-44 at lg (176px), so the centre
  *   image top = 76 + 176 = 252px. Gap wordmark-bottom → image-top is
- *   ≈30px at 1920 and ≈64px at 1440 — the first letter of TRIALS /
+ *   ≈62px at 1920 and ≈87px at 1440 — the first letter of TRIALS /
  *   APPROVAL / DEVICES is never covered by the image.
- * - SCIENCE sits bottom-[118px]: its bottom edge is 118px above the
- *   section bottom, while the bottom bar's "Explore Our Services" pill
- *   tops out ≈76px above the section bottom — a ≈42px clear gap, so
- *   the pill can never sit on a SCIENCE letter.
+ * - SCIENCE is NOT absolutely positioned (that was the bug: absolute
+ *   bottom-[118px] put it behind the left CTA card, which sits ~78px
+ *   above the section bottom, and its bottom bled off the hero).
+ *   It is now a FLOW row between the grid and the bottom bar, so
+ *   layout guarantees it: the CTA card is inside the grid above it
+ *   (≥140px clear at 1920px) and the bottom bar is below it — no
+ *   overlap with any letter is possible at any viewport height.
  * - Variant switches are a TRUE crossfade: all 3 images stay mounted
  *   stacked in the fixed aspect box (opacity only), all 3 are preloaded
  *   on mount, and headline/desc crossfade opacity-only inside containers
@@ -125,13 +130,16 @@ export default function Hero() {
       <div aria-hidden className="dna-dots pointer-events-none absolute inset-0 opacity-60" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white/70 via-white/20 to-transparent dark:from-black/60" />
 
-      {/* Giant background wordmarks. Top word: right margin fixed 64px,
-          top 88px (just below the 76px header), 8.5vw at lg — its bottom
-          edge clears the centre image top (252px) by 30px+ at 1920px
-          and 64px at 1440px. SCIENCE: solid pine/mint (see .wordmark-
-          science), bottom 118px so the bottom-bar pill can never cover
-          a letter. Both crossfade opacity-only (mode="sync"), never
-          unmount-then-enter. */}
+      {/* Giant background wordmark (top word only). 6.5vw at lg with a
+          fixed 80px right margin: APPROVAL, the widest word, is ≈680px
+          at 1920px / ≈510px at 1440px, so the full word fits with room
+          to spare. Its bottom edge clears the centre image top (252px)
+          by ≈62px at 1920px and ≈87px at 1440px. SCIENCE is NOT here:
+          it was absolutely positioned at bottom-[118px] and the left
+          CTA card (bottom ≈78px above the section bottom) sat on top
+          of it while its bottom bled off the hero — see the flow row
+          below the grid instead. The word crossfades opacity-only
+          (mode="sync"), never unmount-then-enter. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 select-none overflow-hidden">
         <AnimatePresence mode="sync" initial={false}>
           <motion.p
@@ -140,14 +148,11 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="wordmark absolute right-16 top-[88px] whitespace-nowrap text-[13vw] lg:text-[8.5vw]"
+            className="wordmark absolute right-20 top-[88px] whitespace-nowrap text-[10vw] lg:text-[6.5vw]"
           >
             {v.word}
           </motion.p>
         </AnimatePresence>
-        <p className="wordmark-science absolute bottom-[118px] left-16 whitespace-nowrap text-[9vw] lg:text-[6.5vw]">
-          SCIENCE
-        </p>
       </div>
 
       {/* Main 3-column layer — items-start + large top padding so the
@@ -369,6 +374,18 @@ export default function Hero() {
             </AnimatePresence>
           </div>
         </div>
+      </div>
+
+      {/* SCIENCE wordmark — IN FLOW between the grid and the bottom
+          bar, not absolutely positioned. Flow layout guarantees the
+          full word is visible: the CTA card lives inside the grid
+          above (its bottom is ~140px+ clear of this row at 1920px)
+          and the bottom bar is below it. No letter can be covered
+          or bleed off the hero at any viewport height. */}
+      <div aria-hidden className="relative z-0 mx-auto w-full max-w-7xl select-none px-5 pb-1 pt-4 sm:px-8">
+        <p className="wordmark-science whitespace-nowrap text-[10vw] leading-[0.82] lg:text-[5vw]">
+          SCIENCE
+        </p>
       </div>
 
       {/* Bottom bar */}
