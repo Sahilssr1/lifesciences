@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Check, Languages } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Check, Languages, Search, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 /** Header language switcher (the circled "EN" badge, now functional).
  *
@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from 'react'
  * and highlight UI are hidden in index.css; our own dropdown drives the
  * hidden Google <select>. The panel says plainly that it is machine
  * translation by Google.
+ *
+ * A search box at the top of the dropdown filters by English name,
+ * native name or code (focused on open; Enter picks the first match).
  *
  * The switcher itself, the logo and the giant hero type are marked
  * `notranslate` so language names and the brand stay as written. */
@@ -139,8 +142,29 @@ function applyViaCombo(code: string, tries = 40) {
 export default function LanguageSwitcher() {
   const [lang, setLang] = useState('en')
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const reduce = useReducedMotion()
   const wrap = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  const matches = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return LANGUAGES
+    return LANGUAGES.filter(
+      (l) => l.label.toLowerCase().includes(q) || l.native.toLowerCase().includes(q) || l.code.toLowerCase().startsWith(q),
+    )
+  }, [query])
+
+  // Fresh search each time the panel opens; focus the box (desktop
+  // only — on touch it would pop the keyboard over the list).
+  useEffect(() => {
+    if (!open) return
+    setQuery('')
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const t = window.setTimeout(() => searchRef.current?.focus(), 60)
+      return () => window.clearTimeout(t)
+    }
+  }, [open])
 
   // Returning visitor who chose a language before: translate again.
   useEffect(() => {
@@ -211,8 +235,49 @@ export default function LanguageSwitcher() {
               <Languages className="h-4 w-4 text-bevred" aria-hidden />
               <span className="font-display text-sm uppercase tracking-[0.12em]">Choose language</span>
             </div>
-            <ul role="listbox" aria-label="Languages" className="max-h-[min(60vh,420px)] overflow-y-auto py-1" data-lenis-prevent>
-              {LANGUAGES.map((l) => {
+            <div className="border-b-2 border-bevnavy/15 p-3">
+              <label className="flex items-center gap-2 border-2 border-bevnavy bg-creamtext px-3 py-2 focus-within:border-bevred">
+                <Search className="h-4 w-4 shrink-0 text-bevnavy/60" aria-hidden />
+                <input
+                  ref={searchRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && matches[0]) {
+                      e.preventDefault()
+                      choose(matches[0].code)
+                    }
+                  }}
+                  placeholder="Search languages…"
+                  aria-label="Search languages"
+                  aria-controls="lang-listbox"
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="w-full min-w-0 bg-transparent text-[14px] font-semibold text-bevnavy outline-none placeholder:text-bevnavy/45 [&::-webkit-search-cancel-button]:hidden"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('')
+                      searchRef.current?.focus()
+                    }}
+                    aria-label="Clear search"
+                    className="shrink-0 text-bevnavy/60 hover:text-bevred"
+                  >
+                    <X className="h-4 w-4" aria-hidden />
+                  </button>
+                )}
+              </label>
+            </div>
+            <ul id="lang-listbox" role="listbox" aria-label="Languages" className="max-h-[min(52vh,360px)] overflow-y-auto py-1" data-lenis-prevent>
+              {matches.length === 0 && (
+                <li className="px-4 py-6 text-center text-[13px] font-semibold text-bevnavy/60">
+                  No language matches “{query.trim()}”.
+                </li>
+              )}
+              {matches.map((l) => {
                 const active = l.code === lang
                 return (
                   <li key={l.code} role="option" aria-selected={active}>

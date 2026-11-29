@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORISED, SERVICES } from '../../data/content'
@@ -8,6 +8,8 @@ import { Reveal } from '../Reveal'
 const GROUPS = ['Documents', 'Spoken & Sound', 'Digital & Design'] as const
 const EASE = [0.22, 1, 0.36, 1] as const
 const TOTAL = String(SERVICES.length).padStart(2, '0')
+/** Auto-advance interval (ms). */
+const AUTOPLAY_MS = 5000
 // No drop-shadow() after url(): Chrome renders that chain solid black.
 const CUTOUT_FILTER = 'brightness(1.04) contrast(1.06) url(#svc-cutout)'
 
@@ -29,7 +31,13 @@ const lead = (body: string) => body.split(/(?<=\.)\s/)[0]
  * Motion: per slide the photo circle spins/scales in, the title rises
  * from a clip mask, the counter digit rolls, the rings pulse once;
  * scroll slowly turns the ring stack; swipe (drag), keyboard ←/→ and
- * the rail all work. prefers-reduced-motion: cross-fades only. */
+ * the rail all work. prefers-reduced-motion: cross-fades only.
+ *
+ * AUTOPLAY: advances every 5s; the active rail segment fills as a
+ * progress bar. Pauses while hovered, keyboard-focused, dragged, off
+ * screen or in a hidden tab; any manual change restarts the timer.
+ * A pause/play button sits by the rail (WCAG 2.2.2). Off by default
+ * under prefers-reduced-motion. */
 export function ServicesCarousel() {
   const [idx, setIdx] = useState(0)
   const [dir, setDir] = useState(1)
@@ -40,6 +48,27 @@ export function ServicesCarousel() {
   const ringScale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1, 1, 1] : [0.9, 1, 1.06])
   const s = SERVICES[idx]
 
+  // ── Autoplay state ──
+  const [playing, setPlaying] = useState(!reduce)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+  // 20% of this tall section (~1400px) — a higher ratio can't be met on
+  // short laptop/phone viewports, which would stall autoplay entirely.
+  const inView = useInView(ref, { amount: 0.2 })
+  const running = playing && !reduce && !hovered && !focused && !dragging && inView && pageVisible
+
+  useEffect(() => {
+    if (reduce) setPlaying(false)
+  }, [reduce])
+
+  useEffect(() => {
+    const onVis = () => setPageVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
+
   const go = useCallback((d: number) => {
     setDir(d)
     setIdx((i) => (i + SERVICES.length + d) % SERVICES.length)
@@ -49,6 +78,13 @@ export function ServicesCarousel() {
     setDir(next > idx ? 1 : -1)
     setIdx(next)
   }
+
+  // Advance after AUTOPLAY_MS; restarts on every slide change or resume.
+  useEffect(() => {
+    if (!running) return
+    const t = window.setTimeout(() => go(1), AUTOPLAY_MS)
+    return () => window.clearTimeout(t)
+  }, [running, idx, go])
 
   // Preload neighbouring slide photos so a swap never flashes empty.
   useEffect(() => {
@@ -140,6 +176,12 @@ export function ServicesCarousel() {
         className="relative mx-auto mt-14 max-w-7xl px-5 outline-none sm:mt-8 sm:px-8"
         tabIndex={0}
         onKeyDown={onKey}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(e) => setFocused(e.currentTarget.matches(':focus-visible, :has(:focus-visible)'))}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false)
+        }}
         aria-label="Services carousel — use the left and right arrow keys to browse"
       >
         <div className="relative mx-auto aspect-square w-[min(66vw,460px)]">
@@ -196,7 +238,9 @@ export function ServicesCarousel() {
               drag={reduce ? false : 'x'}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.25}
+              onDragStart={() => setDragging(true)}
               onDragEnd={(_, info) => {
+                setDragging(false)
                 if (info.offset.x < -60) go(1)
                 else if (info.offset.x > 60) go(-1)
               }}
@@ -319,9 +363,19 @@ export function ServicesCarousel() {
           </Link>
         </div>
 
-        {/* ───────── Numbered rail ───────── */}
+        {/* ───────── Numbered rail + pause/play ───────── */}
+        <div className="relative z-10 mx-auto mt-12 flex max-w-3xl items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? 'Pause automatic slideshow' : 'Play automatic slideshow'}
+          aria-pressed={!playing}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-creamtext text-creamtext transition-colors duration-300 hover:bg-creamtext hover:text-bevred"
+        >
+          {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-[1px]" aria-hidden />}
+        </button>
         <div
-          className="relative z-10 mx-auto mt-12 flex max-w-3xl items-center justify-center gap-1.5 sm:gap-2"
+          className="flex flex-1 items-center justify-center gap-1.5 sm:gap-2"
           role="group"
           aria-label="Choose a service"
         >
@@ -345,12 +399,23 @@ export function ServicesCarousel() {
               {i === idx && (
                 <motion.span
                   layoutId="svc-rail"
-                  className="absolute inset-x-0 bottom-0 h-[3px] bg-creamtext"
+                  className="absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-creamtext/45"
                   transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                />
+                >
+                  {/* Progress fill: runs for AUTOPLAY_MS while autoplay is
+                      live, sits full while paused. */}
+                  <motion.span
+                    key={`${idx}-${running}`}
+                    className="absolute inset-0 origin-left bg-creamtext"
+                    initial={{ scaleX: running ? 0 : 1 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: running ? AUTOPLAY_MS / 1000 : 0, ease: 'linear' }}
+                  />
+                </motion.span>
               )}
             </button>
           ))}
+        </div>
         </div>
       </div>
     </section>
