@@ -36,7 +36,12 @@ export default function ContactPage() {
             </Reveal>
             <div className="mt-7 space-y-5">
               {OFFICES.map((o, i) => (
-                <Reveal key={o.city} delay={0.08 + i * 0.06}>
+                <Reveal
+                  key={o.city}
+                  delay={0.08 + i * 0.04}
+                  initialOpacity={0.6}
+                  duration={0.45}
+                >
                   <article className="rounded-2xl border border-ink/10 bg-white p-6">
                     <h3 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
                       <MapPin className="h-5 w-5 text-teal" aria-hidden /> {o.city}

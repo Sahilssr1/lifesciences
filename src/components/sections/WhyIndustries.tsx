@@ -4,7 +4,7 @@ import { Reveal } from '../Reveal'
 
 export function Why() {
   return (
-    <section aria-labelledby="why-heading" className="bg-mist py-24 sm:py-32">
+    <section aria-labelledby="why-heading" className="bg-mist pb-16 pt-24 sm:pb-20 sm:pt-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

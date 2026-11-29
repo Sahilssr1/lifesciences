@@ -76,6 +76,22 @@ export default function Expertise() {
                 )
               })}
             </div>
+            {/* Balances the left column under the accordion (previously a
+                large empty navy area): verified facts only, plus the
+                project link that also sits in the detail panel. */}
+            <div className="mt-8 border-t border-white/12 pt-6">
+              <p className="text-sm font-bold tracking-wide text-teal">ISO 9001:2015 CERTIFIED</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/70">
+                Up to 100 languages, with native-speaker review on every project — and a free
+                quote within 3 hours.
+              </p>
+              <a
+                href="/contact"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal transition hover:text-white"
+              >
+                Discuss a clinical trials project <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="hidden lg:block">

@@ -13,10 +13,18 @@ import { Reveal } from './Reveal'
  * Fixed states:
  * - Gathered = a real readable grid (3×2 desktop, 2×3 tablet, 1 column
  *   mobile), never a single centred pile.
+ * - Scattered = ALSO a real layout, not a pile: a 3-column grid whose
+ *   cells are staggered with different margin-tops (layout, not
+ *   transform) and small rotations (-6° to +6°). Because the stagger is
+ *   margin, grid rows grow to fit it — cards can never overlap, so no
+ *   card can ever cover another card's caption or number strip.
+ *   Each caption + its 01/06–06/06 number live inside the same
+ *   figcaption on the same image, so the pairing always travels
+ *   together in both states.
  * - Every caption is a solid navy bar overlaid on its own image
- *   (z-10, white text), so overlapping cards can never hide it.
- * - Scattered offsets shrink on small screens, so nothing clips or
- *   overflows horizontally below 480px.
+ *   (z-10, white text).
+ * - Scattered offsets shrink on small screens; below 640px the grid
+ *   is 2 columns, still staggered, never a pile.
  */
 export default function ImageCollage() {
   const [expanded, setExpanded] = useState(false)
@@ -30,9 +38,22 @@ export default function ImageCollage() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Scattered offsets (up to ±170px) would push 300px cards off a 390px
-  // screen — scale them down on small viewports.
-  const scale = vw < 480 ? 0.4 : vw < 640 ? 0.58 : vw < 1024 ? 0.8 : 1
+  // Stagger is layout (margin-top), so it can never cause overlap — but
+  // keep it modest on small screens so the collage does not get too tall.
+  const scale = vw < 480 ? 0.4 : vw < 640 ? 0.55 : vw < 1024 ? 0.75 : 1
+
+  // Per-image scatter layout, in COLLAGE order:
+  // Laboratory research, Clinical research, Diagnostics,
+  // Healthcare professionals, Patient care, Biotechnology.
+  // marginTop staggers each column/row; rotate stays within ±6°.
+  const SCATTER = [
+    { margin: 0, rotate: -6 },
+    { margin: 64, rotate: 5 },
+    { margin: 32, rotate: -4 },
+    { margin: 56, rotate: 4 },
+    { margin: 8, rotate: -5 },
+    { margin: 72, rotate: 6 },
+  ]
 
   const toggle = () => setExpanded((v) => !v)
 
@@ -107,32 +128,25 @@ export default function ImageCollage() {
             ))}
           </div>
         ) : (
-          /* Scattered state: artistic offsets, captions on a solid bar. */
+          /* Scattered state: staggered 3-column grid (2 columns <640px).
+             Stagger via margin-top, so rows grow to fit and cards never
+             overlap — every caption stays fully legible. */
           <div
-            className="relative mx-auto mt-14 h-[460px] max-w-4xl min-[480px]:h-[540px] sm:h-[620px]"
+            className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-7"
             role="group"
-            aria-label="Scientific image collage"
+            aria-label="Scientific image collage — scattered"
           >
             {COLLAGE.map((img, i) => {
-              const isCenter = i === 0
+              const pos = SCATTER[i]
               return (
                 <motion.figure
                   key={img.src}
-                  className="absolute left-1/2 top-1/2 w-[200px] min-[480px]:w-[240px] sm:w-[300px]"
-                  style={{ zIndex: isCenter ? 10 : 5 + i }}
+                  className="relative w-full"
+                  style={{ marginTop: Math.round(pos.margin * scale), zIndex: 5 + i }}
                   initial={false}
-                  animate={
-                    reduce
-                      ? { x: '-50%', y: '-50%', rotate: 0 }
-                      : {
-                          x: `calc(-50% + ${Math.round(img.x * scale)}px)`,
-                          y: `calc(-50% + ${Math.round(img.y * scale)}px)`,
-                          rotate: img.rotate,
-                          scale: 1,
-                        }
-                  }
-                  transition={{ type: 'spring', stiffness: 90, damping: 16 }}
-                  whileHover={reduce ? undefined : { scale: 1.04, rotate: 0, zIndex: 20 }}
+                  animate={reduce ? { opacity: 1, rotate: 0 } : { opacity: 1, rotate: pos.rotate }}
+                  transition={{ type: 'spring', stiffness: 90, damping: 16, delay: i * 0.04 }}
+                  whileHover={reduce ? undefined : { scale: 1.03, rotate: 0, zIndex: 20 }}
                 >
                   <button
                     type="button"
@@ -158,7 +172,6 @@ export default function ImageCollage() {
                 </motion.figure>
               )
             })}
-            <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-teal/10 blur-3xl" aria-hidden />
           </div>
         )}
 
