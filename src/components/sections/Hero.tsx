@@ -85,7 +85,9 @@ export default function Hero() {
       {/* dark vignette across lower third for legibility */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 via-black/10 to-transparent dark:from-black/60" />
 
-      {/* Giant background wordmark — staggered, partly cropped */}
+      {/* Giant background wordmark — sized to FIT the viewport, never
+          cropped mid-letter. Top word: max ~60vw wide; SCIENCE: ~40vw.
+          Both sit with a clear margin from the viewport edges. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 select-none overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.p
@@ -94,12 +96,12 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0, rotate: -3 }}
             exit={{ opacity: 0, y: -30 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="wordmark absolute -right-[4vw] top-[9%] whitespace-nowrap text-[24vw] lg:text-[19vw]"
+            className="wordmark absolute right-[3vw] top-[9%] whitespace-nowrap text-[15vw] lg:text-[12vw]"
           >
             {v.word}
           </motion.p>
         </AnimatePresence>
-        <p className="wordmark absolute -left-[2vw] bottom-[16%] whitespace-nowrap text-[13vw] opacity-70 lg:text-[10vw]">
+        <p className="wordmark absolute bottom-[4%] left-[3vw] whitespace-nowrap text-[10vw] opacity-50 lg:text-[7.5vw]">
           SCIENCE
         </p>
       </div>
@@ -111,7 +113,7 @@ export default function Hero() {
           <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink dark:border-white/20 dark:bg-white/10 dark:text-creamtext">
             <ShieldCheck className="h-4 w-4 text-amberdeep dark:text-amber" aria-hidden /> ISO 9001:2015 CERTIFIED
           </p>
-          <h1 id="hero-heading" className="bubble mt-5 text-[2.6rem] font-extrabold text-ink sm:text-5xl lg:text-[3.4rem] dark:text-creamtext">
+          <h1 id="hero-heading" className="bubble mt-5 min-h-[7.8rem] text-[2.6rem] font-extrabold text-ink sm:min-h-[8.6rem] sm:text-5xl lg:min-h-[10.2rem] lg:text-[3.4rem] dark:text-creamtext">
             <AnimatePresence mode="wait">
               <motion.span
                 key={v.no}
@@ -142,84 +144,96 @@ export default function Hero() {
           <p className="mt-4 text-sm font-semibold text-ink/60 dark:text-creamtext/60">
             Bridging science, language &amp; global healthcare — from clinical trials to product launch.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-bold text-white shadow-lg transition hover:bg-black dark:bg-amber dark:text-ink"
-            >
-              Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+          {/* CTA row — solid backdrop so the links never sit directly on
+              the SCIENCE wordmark. "Explore Our Services" lives only in
+              the bottom bar (Goldie bar); the mid-hero duplicate is removed. */}
+          <div className="mt-7 flex flex-wrap items-center gap-4 rounded-2xl bg-white/70 p-3 shadow-sm ring-1 ring-black/5 backdrop-blur-sm dark:bg-black/40 dark:ring-white/10">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1 text-[15px] font-bold text-ink underline decoration-amberdeep/40 underline-offset-4 transition hover:text-amberdeep dark:text-creamtext dark:hover:text-amber"
+              className="inline-flex items-center gap-1 rounded-full bg-ink px-5 py-2.5 text-[15px] font-bold text-white transition hover:bg-black dark:bg-amber dark:text-ink"
             >
               Contact Our Experts <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1 text-[15px] font-bold text-ink underline decoration-amberdeep/40 underline-offset-4 transition hover:text-amberdeep dark:text-creamtext dark:hover:text-amber"
+            >
+              See all services <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </div>
 
-        {/* Centre visual */}
+        {/* Centre visual — fixed-height container that stays mounted
+            during variant switches, so the image never vanishes. The
+            AnimatePresence is mode="wait" INSIDE the fixed aspect box:
+            the exiting image is absolutely positioned, the box keeps its
+            height, and the new image enters into the same box. */}
         <div className="relative mx-auto w-full max-w-[420px]">
           <motion.div
             style={reduce ? undefined : { rotateX: rx, rotateY: ry, x: cx, y: cy, transformPerspective: 900 }}
             className="relative"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={v.no}
-                initial={reduce ? false : { opacity: 0, scale: 0.94, y: 24, rotate: -2 }}
-                animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: -16 }}
-                transition={{ type: 'spring', stiffness: 110, damping: 16 }}
-                className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(26,20,8,0.55)] ring-4 ring-white/70 dark:ring-white/15"
-              >
-                <img
-                  src={v.image}
-                  alt={v.alt}
-                  fetchPriority="high"
-                  width={900}
-                  height={1150}
-                  className="aspect-[3/4] w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink/85 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-sm">
-                  <span>{v.caption}</span>
-                  <span className="text-white/60">{v.no} / 03</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            <div className="relative aspect-[3/4] w-full">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={v.no}
+                  initial={reduce ? false : { opacity: 0, scale: 0.94, y: 24, rotate: -2 }}
+                  animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -16 }}
+                  transition={{ type: 'spring', stiffness: 110, damping: 16 }}
+                  className="absolute inset-0 overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(26,20,8,0.55)] ring-4 ring-white/70 dark:ring-white/15"
+                >
+                  <img
+                    src={v.image}
+                    alt={v.alt}
+                    fetchPriority="high"
+                    width={900}
+                    height={1150}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-ink/85 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-sm">
+                    <span>{v.caption}</span>
+                    <span className="text-white/60">{v.no} / 03</span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-            {/* Floating chips — change per variant */}
-            <AnimatePresence mode="wait">
-              <motion.div key={v.no + '-chips'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="contents">
-                {v.chips.map((c, i) => (
-                  <motion.span
-                    key={c}
-                    initial={reduce ? false : { opacity: 0, y: 10, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: 0.25 + i * 0.12, type: 'spring', stiffness: 160, damping: 15 }}
-                    className={`absolute z-10 rounded-full bg-cream/95 px-3.5 py-2 text-xs font-bold text-ink shadow-lg ring-1 ring-black/5 dark:bg-carddark dark:text-creamtext ${
-                      i === 0 ? '-left-3 top-[12%] sm:-left-8' : i === 1 ? '-right-2 top-[46%] sm:-right-7' : '-left-2 bottom-[20%] sm:-left-6'
-                    }`}
-                  >
-                    {c}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </AnimatePresence>
+            {/* Floating chips — kept mounted (no AnimatePresence exit
+                wait), so they never all disappear mid-switch; each chip
+                animates in quickly with a short stagger. */}
+            <div className="contents">
+              {v.chips.map((c, i) => (
+                <motion.span
+                  key={c}
+                  initial={reduce ? false : { opacity: 0, y: 10, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: 0.05 + i * 0.08, type: 'spring', stiffness: 160, damping: 15 }}
+                  className={`absolute z-10 rounded-full bg-cream/95 px-3.5 py-2 text-xs font-bold text-ink shadow-lg ring-1 ring-black/5 dark:bg-carddark dark:text-creamtext ${
+                    i === 0 ? '-left-3 top-[12%] sm:-left-8' : i === 1 ? '-right-2 top-[46%] sm:-right-7' : '-left-2 bottom-[20%] sm:-left-6'
+                  }`}
+                >
+                  {c}
+                </motion.span>
+              ))}
+            </div>
           </motion.div>
         </div>
 
-        {/* Right variant selector */}
-        <div className="rounded-3xl bg-white/60 p-5 backdrop-blur-sm dark:bg-white/[0.06] lg:bg-transparent lg:p-0 lg:backdrop-blur-0">
-          <p className="text-[11px] font-bold tracking-[0.2em] text-ink/55 dark:text-creamtext/55">CHOOSE A FOCUS</p>
-          <div className="mt-3 flex gap-2 rounded-full bg-white/80 p-1.5 ring-1 ring-black/5 dark:bg-white/10" role="group" aria-label="Choose a service focus">
+        {/* Right variant selector — solid background in BOTH themes and
+            at every breakpoint, so the label and pills sit on a solid
+            surface and never on the DEVICES wordmark (no white blur
+            smear). Pills have room: nowrap + wider padding. */}
+        <div className="relative z-20 rounded-3xl bg-white/85 p-5 shadow-lg ring-1 ring-black/10 backdrop-blur-md dark:bg-black/45 dark:ring-white/15">
+          <p className="inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white dark:bg-amber dark:text-ink">CHOOSE A FOCUS</p>
+          <div className="mt-3 flex gap-1.5 rounded-full bg-white/90 p-1.5 ring-1 ring-black/5 dark:bg-white/10" role="group" aria-label="Choose a service focus">
             {VARIANTS.map((item, i) => (
               <button
                 key={item.no}
                 type="button"
                 onClick={() => setIdx(i)}
                 aria-pressed={idx === i}
-                className={`flex-1 rounded-full px-3 py-2 text-[13px] font-bold transition ${
+                className={`min-w-0 flex-1 whitespace-nowrap rounded-full px-2 py-2 text-[12px] font-bold transition sm:px-3 sm:text-[13px] ${
                   idx === i ? 'bg-ink text-white shadow dark:bg-amber dark:text-ink' : 'text-ink/70 hover:text-ink dark:text-creamtext/70 dark:hover:text-creamtext'
                 }`}
               >
@@ -258,12 +272,12 @@ export default function Hero() {
         <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white shadow dark:bg-amber dark:text-ink">
           Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <p className="text-sm font-bold text-ink dark:text-creamtext">
-          <span className="font-bubble text-xl">100</span> languages
-          <span className="mx-3 text-ink/30">·</span>
-          <span className="font-bubble text-xl">24×7</span> coordination
-          <span className="mx-3 text-ink/30">·</span>
-          <span className="font-bubble text-xl">3 hrs</span> free-quote reply
+        <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold tracking-wide text-ink [word-spacing:0.25em] dark:text-creamtext">
+          <span className="whitespace-nowrap"><span className="font-bubble text-xl">100</span>&nbsp;languages</span>
+          <span className="mx-2 text-ink/30" aria-hidden>·</span>
+          <span className="whitespace-nowrap"><span className="font-bubble text-xl">24×7</span>&nbsp;coordination</span>
+          <span className="mx-2 text-ink/30" aria-hidden>·</span>
+          <span className="whitespace-nowrap"><span className="font-bubble text-xl">3&nbsp;hrs</span>&nbsp;free-quote&nbsp;reply</span>
         </p>
         <div className="ml-auto flex items-center gap-3">
           <span className="font-bubble text-lg font-extrabold text-ink dark:text-creamtext">{v.no} / 03</span>

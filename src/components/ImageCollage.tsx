@@ -58,7 +58,7 @@ export default function ImageCollage() {
   const toggle = () => setExpanded((v) => !v)
 
   return (
-    <section aria-labelledby="collage-heading" className="overflow-hidden bg-paper dark:bg-coal py-24 sm:py-32">
+    <section aria-labelledby="collage-heading" className="overflow-hidden bg-paper dark:bg-coal py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
@@ -91,7 +91,7 @@ export default function ImageCollage() {
         {expanded ? (
           /* Gathered state: readable grid, one caption per image, no overlap. */
           <div
-            className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
             role="group"
             aria-label="Scientific image collage — gathered grid"
           >
@@ -132,7 +132,7 @@ export default function ImageCollage() {
              Stagger via margin-top, so rows grow to fit and cards never
              overlap — every caption stays fully legible. */
           <div
-            className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+            className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-7"
             role="group"
             aria-label="Scientific image collage — scattered"
           >

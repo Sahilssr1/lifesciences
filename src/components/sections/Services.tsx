@@ -14,7 +14,7 @@ export default function Services() {
   const visible = group === 'All' ? SERVICES : SERVICES.filter((s) => s.group === group)
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-white dark:bg-carddark py-24 sm:py-32">
+    <section id="services" aria-labelledby="services-heading" className="bg-white dark:bg-carddark py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <p className="eyebrow text-amberdeep dark:text-amber">E — Our services</p>

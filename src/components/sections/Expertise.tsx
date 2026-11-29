@@ -10,7 +10,7 @@ export default function Expertise() {
   const open = EXPERTISE.find((e) => e.id === openId) ?? EXPERTISE[0]
 
   return (
-    <section id="expertise" aria-labelledby="expertise-heading" className="bg-coal dark:bg-coaldark py-24 text-white sm:py-32">
+    <section id="expertise" aria-labelledby="expertise-heading" className="bg-coal dark:bg-coaldark py-16 text-white sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
@@ -77,20 +77,15 @@ export default function Expertise() {
               })}
             </div>
             {/* Balances the left column under the accordion (previously a
-                large empty navy area): verified facts only, plus the
-                project link that also sits in the detail panel. */}
+                large empty navy area): verified facts only. The "Discuss
+                a … project" link lives once, in the detail panel — the
+                duplicate that also sat here is removed. */}
             <div className="mt-8 border-t border-white/12 pt-6">
               <p className="text-sm font-bold tracking-wide text-amber">ISO 9001:2015 CERTIFIED</p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/70">
                 Up to 100 languages, with native-speaker review on every project — and a free
                 quote within 3 hours.
               </p>
-              <a
-                href="/contact"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber transition hover:text-white"
-              >
-                Discuss a clinical trials project <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </a>
             </div>
           </Reveal>
 

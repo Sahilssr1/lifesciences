@@ -5,7 +5,7 @@ import { Reveal } from '../Reveal'
 
 export function Global() {
   return (
-    <section aria-labelledby="global-heading" className="relative overflow-hidden bg-coal dark:bg-coaldark py-24 text-white sm:py-32">
+    <section aria-labelledby="global-heading" className="relative overflow-hidden bg-coal dark:bg-coaldark py-16 text-white sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.14]"
@@ -81,28 +81,33 @@ export function Global() {
 }
 
 export function FinalCta() {
+  // Contrast fix: the gold band keeps near-black ink text in BOTH
+  // themes (ink #1a1408 on honey #e9a319 is ~7:1; on the dark-mode
+  // deeper gold #b97f0a it is still >4.5:1). White/pale-cream body
+  // text on bright gold was unreadable. The coal button keeps white
+  // text on a near-black background (~15:1) in both themes.
   return (
-    <section aria-labelledby="cta-heading" className="bg-honey py-24 sm:py-28">
+    <section aria-labelledby="cta-heading" className="bg-honey py-16 sm:py-20 dark:bg-[#b97f0a]">
       <div className="mx-auto max-w-7xl px-5 text-center sm:px-8">
         <Reveal>
-          <p className="eyebrow text-white/80">I — Start a conversation</p>
+          <p className="eyebrow text-ink/60">I — Start a conversation</p>
           <h2
             id="cta-heading"
-            className="display mx-auto mt-4 max-w-3xl text-4xl font-extrabold text-white sm:text-6xl"
+            className="display mx-auto mt-4 max-w-3xl text-4xl font-extrabold text-ink sm:text-6xl"
           >
             Say it in every language that matters.
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
             Connect with our team to discuss your life sciences and healthcare localization
             requirements.
           </p>
           <Link
             to="/contact"
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-coal dark:bg-coaldark px-8 py-4 font-display text-[15px] font-bold text-white transition hover:bg-coaldark"
+            className="mt-9 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 font-display text-[15px] font-bold text-white transition hover:bg-black"
           >
             Start a Conversation <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <p className="mt-5 text-sm font-semibold text-white/75">
+          <p className="mt-5 text-sm font-semibold text-ink/70">
             Contact us now for a free quote — we will get back to you within 3 hours.
           </p>
         </Reveal>
