@@ -52,11 +52,32 @@ import { IMG } from '../../data/content'
  * width + 24px); below lg a single centred "LIFE SCIENCES" line is
  * used instead (mobile layout).
  *
- * Circular red badge mid-left and navy tagline mid-right sit at 62%
- * height, BESIDE the photo below the type lines (previously 38–40%,
- * where the widened SOMYA line now reaches). Badge says
- * "ISO / 17100:2015" — ISO 17100:2015 confirmed current by the user
- * 2026-11-29 (was "ISO CERTIFIED" with no number while unconfirmed).
+ * Circular red badge mid-left and navy tagline mid-right sit BESIDE
+ * the photo below the type lines. Their top is NOT a bare 62% of
+ * the section height: 62% is height-fragile — at 1024x497 it is
+ * 308px while the line-2 glyph bottom is ~386px, so the badge
+ * covered LIFE's "L" and the tagline printed across SCIENCES
+ * (QA 2026-11-29; 1919x999 passed only because 62% = 619px vs a
+ * 587px line-2 bottom). Top is now max(62%, line-2 glyph bottom +
+ * 24px) via the .hero-side rule in index.css: at 1920x999 it is
+ * still exactly 619px, and everywhere else it is floored below
+ * the headline. Badge says "ISO / 17100:2015" — ISO 17100:2015
+ * confirmed current by the user 2026-11-29.
+ *
+ * RESPONSIVE MODES (fix 2026-11-29 — 1024px overlap): the absolute
+ * desktop composition (photo + badge + tagline absolutely
+ * positioned) applies ONLY when the viewport is both wide
+ * (>=1280px) and tall (>=800px) enough for the 170px badge to fit
+ * below the floored top (worst case 1920px: top 611 + 170 = 781
+ * <= 800). Below that — width <1280 OR height <800 — an
+ * unlayered media query in index.css restacks the hero in normal
+ * flow: section height auto, photo relative below the headline,
+ * badge/tagline hidden, and the flow row (badge + tagline +
+ * rotator, normally mobile-only) shown instead. In flow mode
+ * nothing is absolutely positioned, so no element can overlap the
+ * headline at any width or height. The 1919px layout is untouched
+ * (1920x999 is desktop mode: badge top still 619px, photo top
+ * still 16px below the SOMYA baseline).
  *
  * HERO ANIMATION (added 2026-11-29, nothing else changed — same
  * wording, size, position, photo and geometry):
@@ -158,7 +179,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-cream pt-[100px] md:h-svh"
+      className="hero-section relative flex min-h-svh flex-col overflow-hidden bg-cream pt-[100px] md:h-svh"
     >
       <h1 id="hero-heading" className="sr-only">
         Somya Life Sciences — Bridging Science, Language &amp; Global Healthcare
@@ -235,7 +256,7 @@ export default function Hero() {
         initial={reduce ? false : { opacity: 0, scale: 0.7, rotate: -12 }}
         animate={{ opacity: 1, scale: 1, rotate: -8 }}
         transition={{ delay: 0.7, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-[4%] top-[62%] z-20 hidden h-[170px] w-[170px] items-center justify-center rounded-full bg-bevred text-center text-creamtext shadow-xl md:flex lg:left-[7%]"
+        className="hero-badge hero-side absolute left-[4%] z-20 hidden h-[170px] w-[170px] items-center justify-center rounded-full bg-bevred text-center text-creamtext shadow-xl md:flex lg:left-[7%]"
       >
         <p className="display px-4 text-[1.35rem] leading-[1.1]">
           ISO
@@ -249,7 +270,7 @@ export default function Hero() {
         initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.7 }}
-        className="absolute right-[4%] top-[62%] z-20 hidden max-w-[240px] text-right md:block lg:right-[7%] lg:max-w-[280px]"
+        className="hero-tagline hero-side absolute right-[4%] z-20 hidden max-w-[240px] text-right md:block lg:right-[7%] lg:max-w-[280px]"
       >
         <p className="text-[19px] font-semibold leading-snug text-bevnavy">
           Bridging Science, Language &amp; Global Healthcare.
@@ -257,21 +278,24 @@ export default function Hero() {
         <RotatingFocus reduce={reduce} align="end" />
       </motion.div>
 
-      {/* Tall centre photograph, IN FRONT of both type lines.
-          Mobile: in-flow below the type (flex-1, -mt pulls it up over
-          the type). Desktop (md+): absolutely positioned, top
-          calc(116px + 19.86vw) — 448px fixed above the 1669px width
-          cap — bottom -180px: starts 16px BELOW the SOMYA baseline
-          (measured, see header comment — ~40svh would still overlap
-          by ~32px at 1920×999), extends 180px past the hero's bottom
-          edge and is cropped by the section's overflow-hidden. */}
+      {/* Tall centre photograph, IN FRONT of both type lines in
+          desktop-tall mode (md+, width >=1280px AND height >=800px):
+          absolutely positioned, top calc(116px + 19.86vw) — 448px
+          fixed above the 1669px width cap — bottom -180px: starts
+          16px BELOW the SOMYA baseline (measured, see header
+          comment — ~40svh would still overlap by ~32px at 1920×999),
+          extends 180px past the hero's bottom edge and is cropped
+          by the section's overflow-hidden. Below that mode the
+          index.css media query restacks it in normal flow below the
+          headline (relative, no overlap). Mobile: in-flow below the
+          type (flex-1, -mt pulls it up over the type). */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[calc(116px+19.86vw)] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2 min-[1669px]:top-[448px]"
+        className="hero-photo relative z-10 mx-auto -mt-[clamp(6rem,14vw,13rem)] w-[var(--hero-photo-w)] min-h-0 flex-1 md:absolute md:bottom-[-180px] md:left-1/2 md:top-[calc(116px+19.86vw)] md:mt-0 md:w-[var(--hero-photo-w)] md:flex-none md:-translate-x-1/2 min-[1669px]:top-[448px]"
       >
-        <div className="h-[52svh] min-h-[380px] overflow-hidden border-2 border-bevnavy shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] sm:h-[58svh] md:h-full md:min-h-0">
+        <div className="hero-photo-frame h-[52svh] min-h-[380px] overflow-hidden border-2 border-bevnavy shadow-[0_40px_80px_-30px_rgba(22,35,85,0.5)] sm:h-[58svh] md:h-full md:min-h-0">
           <motion.img
             src={IMG.hero}
             alt="Scientist working in a laboratory"
@@ -285,8 +309,12 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* Mobile tagline + badge + rotating focus, below the image. */}
-      <div className="relative z-20 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-4 px-5 pb-8 pt-6 text-center md:hidden">
+      {/* Mobile tagline + badge + rotating focus, below the image.
+          Also the flow row for every viewport below the desktop-tall
+          mode (see index.css): there the absolute badge/tagline are
+          hidden and this row carries them in normal flow, so nothing
+          can overlap the headline. */}
+      <div className="hero-flow-row relative z-20 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-4 px-5 pb-8 pt-6 text-center md:hidden">
         <span className="flex h-24 w-24 items-center justify-center rounded-full bg-bevred text-center text-creamtext">
           <span className="display px-2 text-[11px] leading-tight">
             ISO
