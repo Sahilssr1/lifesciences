@@ -42,8 +42,8 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid
-          ? 'bg-paper/90 text-ink shadow-[0_10px_40px_-18px_rgba(26,20,8,0.45)] backdrop-blur dark:bg-coal/90 dark:text-creamtext'
-          : 'bg-transparent text-ink dark:text-creamtext'
+          ? 'bg-paper/90 text-ink shadow-[0_10px_40px_-18px_rgba(15,42,46,0.45)] backdrop-blur dark:bg-pine/90 dark:text-minttext'
+          : 'bg-transparent text-ink dark:text-minttext'
       }`}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -73,16 +73,16 @@ export default function Header() {
               }
             >
               {item.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-honey transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-tealdeep transition-transform duration-300 group-hover:scale-x-100" />
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="text-ink hover:bg-black/5 dark:text-creamtext dark:hover:bg-white/10" />
+          <ThemeToggle className="text-ink hover:bg-black/5 dark:text-minttext dark:hover:bg-white/10" />
           <Link
             to="/contact"
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-black dark:bg-amber dark:text-ink xl:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-black dark:bg-tealbright dark:text-ink xl:inline-flex"
           >
             Contact Our Experts <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
@@ -105,7 +105,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-paper text-ink dark:bg-coal dark:text-creamtext xl:hidden"
+            className="overflow-hidden bg-paper text-ink dark:bg-pine dark:text-minttext xl:hidden"
             aria-label="Mobile"
           >
             <div className="space-y-1 px-5 pb-6 pt-2">
@@ -121,17 +121,17 @@ export default function Header() {
                     className="flex items-center justify-between border-b border-ink/10 py-3.5 font-display text-lg font-bold dark:border-white/10"
                   >
                     {item.label}
-                    <ArrowRight className="h-4 w-4 text-amberdeep dark:text-amber" aria-hidden />
+                    <ArrowRight className="h-4 w-4 text-pinedeep dark:text-teallight" aria-hidden />
                   </Link>
                 </motion.div>
               ))}
               <div className="flex items-center justify-between pt-4">
                 <p className="text-sm opacity-60">New Delhi · Mumbai · Noida — 24×7, worldwide.</p>
-                <ThemeToggle className="bg-black/5 text-ink dark:bg-white/10 dark:text-creamtext" />
+                <ThemeToggle className="bg-black/5 text-ink dark:bg-white/10 dark:text-minttext" />
               </div>
               <a
                 href="mailto:info@somyatrans.com"
-                className="mt-2 inline-block text-sm font-semibold text-amberdeep dark:text-amber"
+                className="mt-2 inline-block text-sm font-semibold text-pinedeep dark:text-teallight"
               >
                 info@somyatrans.com
               </a>

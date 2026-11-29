@@ -3,36 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  /* Warm gold / cream — light theme */
-  --color-cream: #fff6d8;
-  --color-paper: #fffdf5;
-  --color-lemon: #ffe873;
-  --color-sun: #ffd93d;
-  --color-amber: #f5b81e;
-  --color-honey: #e9a319;
-  --color-amberdeep: #8a5a00;
-  --color-goldline: #d9a406;
-  /* Deep charcoal — dark theme */
-  --color-coal: #14100a;
-  --color-coaldark: #0e0b06;
-  --color-carddark: #221b0e;
-  --color-carddark2: #2b2110;
-  --color-creamtext: #fff6d8;
-  --color-muteddark: #d8c9a3;
+  /* Life-science theme — clinical, biotech / research-institute palette.
+     Light: clinical white + soft mint + pale lab blue. Dark: deep pine. */
+  --color-mint: #ecfdf5;
+  --color-mist: #f0fdf9;
+  --color-labblue: #eff6ff;
+  --color-sage: #a7f3d0;
+  --color-sagelight: #d1fae5;
+  --color-paper: #ffffff;
+  --color-soft: #ffffff;
+  /* Teal scale */
+  --color-teal: #0d9488;
+  --color-tealdeep: #0f766e;
+  --color-tealbright: #2dd4bf;
+  --color-teallight: #5eead4;
+  --color-pinedeep: #134e4a;
+  /* Pine ink / dark */
+  --color-pine: #0f2a2e;
+  --color-pinedark: #0b1f1e;
+  --color-pinecard: #14332f;
+  --color-pinecard2: #1a3d38;
+  /* Scientific blue (secondary accent) */
+  --color-science: #1769aa;
+  --color-sciencebright: #60a5fa;
   /* Text */
-  --color-ink: #1a1408;
-  --color-muted: #6b5d3a;
-  /* Legacy names remapped so old navy/blue/teal classes stay coherent */
-  --color-navy: #14100a;
-  --color-navy-2: #0e0b06;
-  --color-blue: #8a5a00;
-  --color-teal: #b7791f;
-  --color-soft: #fffdf5;
-  --color-mist: #fff6d8;
+  --color-ink: #0f2a2e;
+  --color-minttext: #d1fae5;
+  --color-muted: #475569;
+  --color-muteddark: #a7f3d0;
   --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
   --font-heading: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-bubble: "Baloo 2", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 html {
@@ -41,24 +42,24 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: #fffdf5;
-  color: #1a1408;
+  background: #ffffff;
+  color: #0f2a2e;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 .dark body {
-  background: #14100a;
-  color: #fff6d8;
+  background: #0b1f1e;
+  color: #d1fae5;
 }
 
 ::selection {
-  background: #f5b81e;
-  color: #1a1408;
+  background: #0d9488;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 3px solid #e9a319;
+  outline: 3px solid #0d9488;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -70,42 +71,38 @@ body {
   line-height: 1.08;
 }
 
-/* Giant Goldie-style bubble wordmark. Light: glossy white at 0.92 on
-   gold. Dark: solid cream at 0.72 — raised from 0.14 (near-invisible
-   olive-grey on dark olive) so TRIALS / APPROVAL / DEVICES reads as
-   clearly in dark mode as in light. SCIENCE below is 0.9 in dark. */
+/* Giant hero wordmark — life-science recolour. Light: pale teal on the
+   mint-white hero (decorative, not body text). Dark: bright teal at
+   0.72 on deep pine. SCIENCE below stays solid and high-contrast. */
 .wordmark {
-  font-family: var(--font-bubble);
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.82;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 18px 40px rgba(26, 20, 8, 0.18);
+  color: rgba(13, 148, 136, 0.22);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 18px 40px rgba(15, 42, 46, 0.1);
 }
 .dark .wordmark {
-  color: rgba(255, 246, 216, 0.72);
-  text-shadow: 0 2px 0 rgba(255, 246, 216, 0.2), 0 18px 40px rgba(0, 0, 0, 0.4);
+  color: rgba(45, 212, 191, 0.72);
+  text-shadow: 0 2px 0 rgba(45, 212, 191, 0.2), 0 18px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* Bottom SCIENCE wordmark — solid and high-contrast, unlike the glossy
-   white top wordmark: solid ink at 88% in light mode, solid cream at
-   90% in dark mode. (The old .wordmark at opacity-50 was pale cream
-   on gold in light mode and near-invisible in dark mode.) */
+/* Bottom SCIENCE wordmark — solid pine in light, solid mint in dark. */
 .wordmark-science {
-  font-family: var(--font-bubble);
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.82;
-  color: rgba(26, 20, 8, 0.88);
+  color: rgba(15, 42, 46, 0.88);
   text-shadow: none;
 }
 .dark .wordmark-science {
-  color: rgba(255, 246, 216, 0.9);
+  color: rgba(209, 250, 229, 0.9);
   text-shadow: none;
 }
 
 .bubble {
-  font-family: var(--font-bubble);
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
   line-height: 1.02;
 }
@@ -120,10 +117,10 @@ body {
 
 /* Hairline rules used instead of card borders */
 .rule {
-  border-color: rgba(26, 20, 8, 0.14);
+  border-color: rgba(15, 42, 46, 0.14);
 }
 .dark .rule {
-  border-color: rgba(255, 246, 216, 0.16);
+  border-color: rgba(209, 250, 229, 0.16);
 }
 .rule-light {
   border-color: rgba(255, 255, 255, 0.16);
@@ -150,6 +147,27 @@ body {
 }
 .word-inner {
   display: inline-block;
+  will-change: transform;
+}
+
+/* Subtle molecule / lab dot pattern for the hero background —
+   lightweight CSS only, no image, no WebGL. */
+.dna-dots {
+  background-image: radial-gradient(circle, rgba(13, 148, 136, 0.16) 1.2px, transparent 1.4px),
+    radial-gradient(circle, rgba(23, 105, 170, 0.12) 1.2px, transparent 1.4px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+.dark .dna-dots {
+  background-image: radial-gradient(circle, rgba(45, 212, 191, 0.14) 1.2px, transparent 1.4px),
+    radial-gradient(circle, rgba(96, 165, 250, 0.1) 1.2px, transparent 1.4px);
+}
+
+/* Sticky card stack (Skiper17-style, hand-built): cards are sticky on
+   md+ screens; GSAP scales/rotates the card underneath as the next
+   one scrolls over it. On mobile and reduced-motion they are plain
+   stacked cards — no overlap, no clipping. */
+.card-stack-card {
   will-change: transform;
 }
 

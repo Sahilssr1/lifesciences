@@ -7,20 +7,27 @@ import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import ContactPage from './pages/ContactPage'
 import { ThemeProvider } from './theme'
+import { destroyLenis, initLenis, scrollToTarget, scrollToTop } from './lib/lenis'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+      scrollToTarget(hash)
     } else {
-      window.scrollTo(0, 0)
+      scrollToTop()
     }
   }, [pathname, hash])
   return null
 }
 
 export default function App() {
+  // Lenis smooth scrolling (Skiper17 card stack). Skipped when the user
+  // prefers reduced motion — see lib/lenis.ts.
+  useEffect(() => {
+    initLenis()
+    return () => destroyLenis()
+  }, [])
   return (
     <ThemeProvider>
       <BrowserRouter>

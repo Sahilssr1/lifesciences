@@ -21,7 +21,7 @@ import { Reveal } from './Reveal'
  *   Each caption + its 01/06–06/06 number live inside the same
  *   figcaption on the same image, so the pairing always travels
  *   together in both states.
- * - Every caption is a solid navy bar overlaid on its own image
+ * - Every caption is a solid pine bar overlaid on its own image
  *   (z-10, white text).
  * - Scattered offsets shrink on small screens; below 640px the grid
  *   is 2 columns, still staggered, never a pile.
@@ -58,20 +58,20 @@ export default function ImageCollage() {
   const toggle = () => setExpanded((v) => !v)
 
   return (
-    <section aria-labelledby="collage-heading" className="overflow-hidden bg-paper dark:bg-coal py-16 sm:py-20">
+    <section aria-labelledby="collage-heading" className="overflow-hidden bg-paper dark:bg-pine py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
-            <p className="eyebrow text-amberdeep dark:text-amber">D — Visual story</p>
+            <p className="eyebrow text-pinedeep dark:text-teallight">D — Visual story</p>
             <h2
               id="collage-heading"
-              className="display mt-4 max-w-2xl text-4xl font-extrabold text-ink dark:text-creamtext sm:text-5xl"
+              className="display mt-4 max-w-2xl text-4xl font-extrabold text-ink dark:text-minttext sm:text-5xl"
             >
               The work, up close.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="max-w-md text-[15px] leading-relaxed text-muted dark:text-muteddark">
+            <p className="max-w-md text-[15px] leading-relaxed text-slate-600 dark:text-sage">
               Laboratories, trials, diagnostics and the people behind them — the world Somya
               translates every day. Tap the collage to gather the images, tap again to scatter
               them.
@@ -80,7 +80,7 @@ export default function ImageCollage() {
               type="button"
               onClick={toggle}
               aria-expanded={expanded}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-ink/20 dark:border-white/15 px-5 py-2.5 text-sm font-bold text-ink dark:text-creamtext transition hover:border-honey hover:text-amberdeep dark:text-amber"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-ink/20 dark:border-white/15 px-5 py-2.5 text-sm font-bold text-ink dark:text-minttext transition hover:border-tealdeep hover:text-pinedeep dark:text-teallight"
             >
               {expanded ? <Minimize2 className="h-4 w-4" aria-hidden /> : <Maximize2 className="h-4 w-4" aria-hidden />}
               {expanded ? 'Scatter the images' : 'Gather the images'}
@@ -118,7 +118,7 @@ export default function ImageCollage() {
                       height={400}
                       className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-coal dark:bg-coaldark/90 px-3 py-2.5 text-[12px] font-bold tracking-wide text-white">
+                    <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-pine dark:bg-pinedark/90 px-3 py-2.5 text-[12px] font-bold tracking-wide text-white">
                       <span>{img.label}</span>
                       <span className="text-white/70">0{i + 1} / 06</span>
                     </figcaption>
@@ -163,7 +163,7 @@ export default function ImageCollage() {
                         height={400}
                         className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105"
                       />
-                      <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-coal dark:bg-coaldark/90 px-3 py-2.5 text-[12px] font-bold tracking-wide text-white">
+                      <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-pine dark:bg-pinedark/90 px-3 py-2.5 text-[12px] font-bold tracking-wide text-white">
                         <span>{img.label}</span>
                         <span className="text-white/70">0{i + 1} / 06</span>
                       </figcaption>
@@ -176,7 +176,7 @@ export default function ImageCollage() {
         )}
 
         <Reveal className="mt-4">
-          <p className="text-center text-sm text-muted dark:text-muteddark">
+          <p className="text-center text-sm text-slate-600 dark:text-sage">
             Medical research · Clinical trials · Laboratory environments · Biotechnology ·
             Pharmaceutical research · Healthcare professionals
           </p>

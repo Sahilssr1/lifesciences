@@ -9,10 +9,10 @@ import { IMG } from '../data/content'
 export default function AboutPage() {
   return (
     <main>
-      <section className="bg-coal dark:bg-coaldark pb-20 pt-36 text-white sm:pt-40">
+      <section className="bg-pine dark:bg-pinedark pb-20 pt-36 text-white sm:pt-40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <p className="eyebrow text-amberdeep dark:text-amber">About us</p>
+            <p className="eyebrow text-teallight">About us</p>
             <h1 className="display mt-4 max-w-3xl text-4xl font-extrabold sm:text-6xl">
               We started because a world where nobody understands each other is a world we could not accept.
             </h1>
@@ -28,13 +28,13 @@ export default function AboutPage() {
 
       <Intro />
 
-      <section aria-labelledby="about-story" className="bg-white dark:bg-carddark py-20">
+      <section aria-labelledby="about-story" className="bg-white dark:bg-pinecard py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
-            <h2 id="about-story" className="display text-3xl font-extrabold text-ink dark:text-creamtext sm:text-4xl">
+            <h2 id="about-story" className="display text-3xl font-extrabold text-ink dark:text-minttext sm:text-4xl">
               Good language, plus the technology to deliver it well.
             </h2>
-            <p className="mt-5 leading-relaxed text-muted dark:text-muteddark">
+            <p className="mt-5 leading-relaxed text-slate-600 dark:text-sage">
               Integrating quality linguistic services with a hint of cutting-edge technology
               helps us achieve our targets and goals. Despite the fact that the market is
               inundated with agencies that provide translation services, only a few cater to
@@ -42,7 +42,7 @@ export default function AboutPage() {
               qualified and are up to date with events related to the pharmaceutical and health
               sector.
             </p>
-            <p className="mt-4 leading-relaxed text-muted dark:text-muteddark">
+            <p className="mt-4 leading-relaxed text-slate-600 dark:text-sage">
               Over the decade, Somya Life Sciences has experience in numerous distinctive sorts
               of document translation services — for legal, telecom, medical, technical,
               aviation, tourism, financial and others. Apart from it we also provide website
@@ -53,7 +53,7 @@ export default function AboutPage() {
             </p>
             <Link
               to="/services"
-              className="mt-6 inline-flex items-center gap-2 font-display text-[15px] font-bold text-amberdeep dark:text-amber hover:text-amberdeep dark:text-amber"
+              className="mt-6 inline-flex items-center gap-2 font-display text-[15px] font-bold text-pinedeep dark:text-teallight hover:text-pinedeep dark:text-teallight"
             >
               See what we do <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>

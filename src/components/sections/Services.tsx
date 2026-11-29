@@ -14,17 +14,17 @@ export default function Services() {
   const visible = group === 'All' ? SERVICES : SERVICES.filter((s) => s.group === group)
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="bg-white dark:bg-carddark py-16 sm:py-20">
+    <section id="services" aria-labelledby="services-heading" className="bg-white dark:bg-pinecard py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <p className="eyebrow text-amberdeep dark:text-amber">E — Our services</p>
+          <p className="eyebrow text-pinedeep dark:text-teallight">E — Our services</p>
           <h2
             id="services-heading"
-            className="display mt-4 max-w-3xl text-4xl font-extrabold text-ink dark:text-creamtext sm:text-5xl"
+            className="display mt-4 max-w-3xl text-4xl font-extrabold text-ink dark:text-minttext sm:text-5xl"
           >
             Nine ways we carry your words.
           </h2>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted dark:text-muteddark">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 dark:text-sage">
             Customer satisfaction is the target we have always hit — and intend to keep hitting. Quality and affordability rarely go together; that is where we come in. Here is what we do:
           </p>
         </Reveal>
@@ -38,7 +38,7 @@ export default function Services() {
                 onClick={() => setGroup(g)}
                 aria-pressed={group === g}
                 className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-                  group === g ? 'bg-coal dark:bg-coaldark text-white' : 'border border-ink/15 dark:border-white/15 text-ink dark:text-creamtext hover:border-honey hover:text-amberdeep dark:text-amber'
+                  group === g ? 'bg-pine dark:bg-pinedark text-white' : 'border border-ink/15 dark:border-white/15 text-ink dark:text-minttext hover:border-tealdeep hover:text-pinedeep dark:text-teallight'
                 }`}
               >
                 {g === 'All' ? 'All services' : g}
@@ -60,16 +60,16 @@ export default function Services() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center gap-4 py-4 text-left"
                     >
-                      <span className={`font-display text-sm font-bold ${isOpen ? 'text-amberdeep dark:text-amber' : 'text-muted dark:text-muteddark'}`}>{s.no}</span>
+                      <span className={`font-display text-sm font-bold ${isOpen ? 'text-pinedeep dark:text-teallight' : 'text-slate-600 dark:text-sage'}`}>{s.no}</span>
                       <span className="flex-1">
-                        <span className={`block font-display text-lg font-bold sm:text-xl ${isOpen ? 'text-amberdeep dark:text-amber' : 'text-ink dark:text-creamtext'}`}>
+                        <span className={`block font-display text-lg font-bold sm:text-xl ${isOpen ? 'text-pinedeep dark:text-teallight' : 'text-ink dark:text-minttext'}`}>
                           {s.title}
                         </span>
-                        <span className="text-xs font-semibold tracking-wide text-muted dark:text-muteddark">{s.group}</span>
+                        <span className="text-xs font-semibold tracking-wide text-slate-600 dark:text-sage">{s.group}</span>
                       </span>
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
-                          isOpen ? 'rotate-45 border-honey bg-honey text-white' : 'border-ink/20 dark:border-white/15 text-ink dark:text-creamtext'
+                          isOpen ? 'rotate-45 border-tealdeep bg-tealdeep text-white' : 'border-ink/20 dark:border-white/15 text-ink dark:text-minttext'
                         }`}
                       >
                         <Plus className="h-4 w-4" aria-hidden />
@@ -92,8 +92,8 @@ export default function Services() {
                 )
               })}
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-muted dark:text-muteddark">
-              <strong className="text-ink dark:text-creamtext">Also categorised:</strong> {CATEGORISED.join(' · ')}.
+            <p className="mt-6 text-sm leading-relaxed text-slate-600 dark:text-sage">
+              <strong className="text-ink dark:text-minttext">Also categorised:</strong> {CATEGORISED.join(' · ')}.
             </p>
           </Reveal>
 
@@ -129,17 +129,17 @@ function ServiceDetail({ service, compact = false }: { service: (typeof SERVICES
           className="aspect-[16/10] w-full object-cover"
         />
       </div>
-      <p className="mt-5 leading-relaxed text-muted dark:text-muteddark">{service.body}</p>
+      <p className="mt-5 leading-relaxed text-slate-600 dark:text-sage">{service.body}</p>
       <ul className="mt-5 space-y-2.5">
         {service.points.map((p) => (
-          <li key={p} className="flex items-start gap-2.5 text-[15px] font-medium text-ink dark:text-creamtext">
-            <Check className="mt-0.5 h-5 w-5 shrink-0 text-amberdeep dark:text-amber" aria-hidden /> {p}
+          <li key={p} className="flex items-start gap-2.5 text-[15px] font-medium text-ink dark:text-minttext">
+            <Check className="mt-0.5 h-5 w-5 shrink-0 text-pinedeep dark:text-teallight" aria-hidden /> {p}
           </li>
         ))}
       </ul>
       <Link
         to="/contact"
-        className="mt-6 inline-flex items-center gap-2 rounded-full bg-coal dark:bg-coaldark px-5 py-2.5 text-sm font-bold text-white transition hover:bg-amberdeep"
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-pine dark:bg-pinedark px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pinedeep"
       >
         Get a free quote <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>

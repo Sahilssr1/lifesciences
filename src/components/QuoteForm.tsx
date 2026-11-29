@@ -16,14 +16,14 @@ export default function QuoteForm() {
 
   if (sent) {
     return (
-      <div className="rounded-2xl border border-honey/40 bg-honey/10 p-8 text-center" role="status">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-amberdeep dark:text-amber" aria-hidden />
-        <h3 className="mt-4 font-display text-2xl font-extrabold text-ink dark:text-creamtext">
+      <div className="rounded-2xl border border-tealdeep/40 bg-tealdeep/10 p-8 text-center" role="status">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-pinedeep dark:text-teallight" aria-hidden />
+        <h3 className="mt-4 font-display text-2xl font-extrabold text-ink dark:text-minttext">
           Thank you{name ? `, ${name}` : ''}.
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted dark:text-muteddark">
+        <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-slate-600 dark:text-sage">
           Your request has been noted. For a real quote, please email{' '}
-          <a href="mailto:info@somyatrans.com" className="font-semibold text-amberdeep dark:text-amber">
+          <a href="mailto:info@somyatrans.com" className="font-semibold text-pinedeep dark:text-teallight">
             info@somyatrans.com
           </a>{' '}
           or call +91-11-22486881 — Somya aims to reply within 3 hours. This form does not
@@ -34,27 +34,27 @@ export default function QuoteForm() {
   }
 
   const input =
-    'w-full rounded-xl border border-ink/15 dark:border-white/15 bg-white dark:bg-carddark px-4 py-3 text-[15px] text-ink dark:text-creamtext placeholder:text-muted/70 focus:border-honey focus:outline-none'
+    'w-full rounded-xl border border-ink/15 dark:border-white/15 bg-white dark:bg-pinecard px-4 py-3 text-[15px] text-ink dark:text-minttext placeholder:text-slate-500/70 focus:border-tealdeep focus:outline-none'
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-carddark p-6 shadow-[0_24px_60px_-30px_rgba(16,36,58,0.35)] sm:p-8">
-      <h3 className="font-display text-xl font-extrabold text-ink dark:text-creamtext">Request a free quote</h3>
-      <p className="mt-1.5 text-sm text-muted dark:text-muteddark">We will get back to you within 3 hours.</p>
+    <form onSubmit={onSubmit} className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-pinecard p-6 shadow-[0_24px_60px_-30px_rgba(16,36,58,0.35)] sm:p-8">
+      <h3 className="font-display text-xl font-extrabold text-ink dark:text-minttext">Request a free quote</h3>
+      <p className="mt-1.5 text-sm text-slate-600 dark:text-sage">We will get back to you within 3 hours.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-creamtext">Your name *</span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-minttext">Your name *</span>
           <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className={input} autoComplete="name" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-creamtext">Work email *</span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-minttext">Work email *</span>
           <input required type="email" placeholder="you@company.com" className={input} autoComplete="email" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-creamtext">Organization</span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-minttext">Organization</span>
           <input placeholder="Company / institution" className={input} autoComplete="organization" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-creamtext">Service needed *</span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-minttext">Service needed *</span>
           <select required defaultValue="" className={input}>
             <option value="" disabled>
               Select a service
@@ -72,7 +72,7 @@ export default function QuoteForm() {
           </select>
         </label>
         <label className="block sm:col-span-2">
-          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-creamtext">Languages &amp; document details *</span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink dark:text-minttext">Languages &amp; document details *</span>
           <textarea
             required
             rows={4}
@@ -83,11 +83,11 @@ export default function QuoteForm() {
       </div>
       <button
         type="submit"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-coal dark:bg-coaldark px-7 py-3.5 font-display text-[15px] font-bold text-white transition hover:bg-amberdeep sm:w-auto"
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-pine dark:bg-pinedark px-7 py-3.5 font-display text-[15px] font-bold text-white transition hover:bg-pinedeep sm:w-auto"
       >
         Send quote request <Send className="h-4 w-4" aria-hidden />
       </button>
-      <p className="mt-3 text-xs leading-relaxed text-muted dark:text-muteddark">
+      <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-sage">
         This form shows a confirmation on this page only — it does not send an email. To reach
         Somya directly, email info@somyatrans.com.
       </p>

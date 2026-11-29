@@ -6,10 +6,10 @@ import { Reveal } from '../components/Reveal'
 export default function ServicesPage() {
   return (
     <main>
-      <section className="bg-coal dark:bg-coaldark pb-20 pt-36 text-white sm:pt-40">
+      <section className="bg-pine dark:bg-pinedark pb-20 pt-36 text-white sm:pt-40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <p className="eyebrow text-amberdeep dark:text-amber">Services</p>
+            <p className="eyebrow text-teallight">Services</p>
             <h1 className="display mt-4 max-w-3xl text-4xl font-extrabold sm:text-6xl">
               Translation for the documents that decide things.
             </h1>

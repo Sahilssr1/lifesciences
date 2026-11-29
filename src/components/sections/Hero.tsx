@@ -3,11 +3,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IMG } from '../../data/content'
+import { scrollToTarget } from '../../lib/lenis'
 
 /**
- * Goldie-style hero, adapted — structure and feeling only, Somya content.
- * Full-bleed single viewport, sunny gold radial background, giant glossy
- * bubble wordmark behind a tall centre visual, left headline column,
+ * Goldie-structure hero, rethemed life-science — structure only, Somya content.
+ * Full-bleed single viewport, clinical mint-to-white gradient with a subtle
+ * molecule dot pattern, giant wordmark behind a tall centre visual, left headline column,
  * right variant selector (01 Clinical Trials / 02 Regulatory / 03 Medical
  * Devices), bottom bar with CTAs / stat / stepper. Cursor-driven gentle
  * wobble on the centre card.
@@ -118,15 +119,16 @@ export default function Hero() {
       ref={ref}
       onMouseMove={onMove}
       aria-labelledby="hero-heading"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_50%_38%,#FFE873_0%,#FFD93D_42%,#F5B81E_68%,#E9A319_100%)] pt-[76px] dark:bg-[radial-gradient(120%_90%_at_50%_38%,#3a2c08_0%,#241c05_45%,#14100a_78%,#0e0b06_100%)]"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_50%_38%,#ffffff_0%,#f0fdf9_42%,#d1fae5_68%,#a7f3d0_100%)] pt-[76px] dark:bg-[radial-gradient(120%_90%_at_50%_38%,#14332f_0%,#0f2a2e_45%,#0b1f1e_78%,#081716_100%)]"
     >
       {/* dark vignette across lower third for legibility */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 via-black/10 to-transparent dark:from-black/60" />
+      <div aria-hidden className="dna-dots pointer-events-none absolute inset-0 opacity-60" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white/70 via-white/20 to-transparent dark:from-black/60" />
 
       {/* Giant background wordmarks. Top word: right margin fixed 64px,
           top 88px (just below the 76px header), 8.5vw at lg — its bottom
           edge clears the centre image top (252px) by 30px+ at 1920px
-          and 64px at 1440px. SCIENCE: solid ink/cream (see .wordmark-
+          and 64px at 1440px. SCIENCE: solid pine/mint (see .wordmark-
           science), bottom 118px so the bottom-bar pill can never cover
           a letter. Both crossfade opacity-only (mode="sync"), never
           unmount-then-enter. */}
@@ -155,8 +157,8 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-start gap-8 px-5 pb-6 pt-24 sm:px-8 lg:grid-cols-[minmax(0,30%)_minmax(0,1fr)_minmax(0,25%)] lg:gap-6 lg:pt-44">
         {/* Left headline column */}
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink dark:border-white/20 dark:bg-white/10 dark:text-creamtext">
-            <ShieldCheck className="h-4 w-4 text-amberdeep dark:text-amber" aria-hidden /> ISO 9001:2015 CERTIFIED
+          <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink dark:border-white/20 dark:bg-white/10 dark:text-minttext">
+            <ShieldCheck className="h-4 w-4 text-pinedeep dark:text-teallight" aria-hidden /> ISO 9001:2015 CERTIFIED
           </p>
           {/* Headline crossfades opacity-only inside a container sized
               by a HIDDEN SIZER: all 3 headlines stacked in one grid
@@ -171,7 +173,7 @@ export default function Hero() {
               visible headline crossfades absolutely on top of it. */}
           <h1
             id="hero-heading"
-            className="bubble relative mt-5 text-[2.6rem] font-extrabold text-ink sm:text-5xl lg:text-[3.4rem] dark:text-creamtext"
+            className="bubble relative mt-5 text-[2.6rem] font-extrabold text-ink sm:text-5xl lg:text-[3.4rem] dark:text-minttext"
           >
             <span aria-hidden className="invisible grid">
               {VARIANTS.map((item) => (
@@ -216,13 +218,13 @@ export default function Hero() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="absolute inset-0 max-w-sm text-[15px] leading-relaxed text-ink/75 dark:text-creamtext/80"
+                className="absolute inset-0 max-w-sm text-[15px] leading-relaxed text-ink/75 dark:text-minttext/80"
               >
                 {v.desc}
               </motion.p>
             </AnimatePresence>
           </div>
-          <p className="mt-4 text-sm font-semibold text-ink/60 dark:text-creamtext/60">
+          <p className="mt-4 text-sm font-semibold text-ink/60 dark:text-minttext/60">
             Bridging science, language &amp; global healthcare — from clinical trials to product launch.
           </p>
           {/* CTA row — solid backdrop so the links never sit directly on
@@ -231,13 +233,13 @@ export default function Hero() {
           <div className="mt-7 flex flex-wrap items-center gap-4 rounded-2xl bg-white/70 p-3 shadow-sm ring-1 ring-black/5 backdrop-blur-sm dark:bg-black/40 dark:ring-white/10">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1 rounded-full bg-ink px-5 py-2.5 text-[15px] font-bold text-white transition hover:bg-black dark:bg-amber dark:text-ink"
+              className="inline-flex items-center gap-1 rounded-full bg-ink px-5 py-2.5 text-[15px] font-bold text-white transition hover:bg-black dark:bg-tealbright dark:text-ink"
             >
               Contact Our Experts <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center gap-1 text-[15px] font-bold text-ink underline decoration-amberdeep/40 underline-offset-4 transition hover:text-amberdeep dark:text-creamtext dark:hover:text-amber"
+              className="inline-flex items-center gap-1 text-[15px] font-bold text-ink underline decoration-tealdeep/40 underline-offset-4 transition hover:text-pinedeep dark:text-minttext dark:hover:text-teallight"
             >
               See all services <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -253,7 +255,7 @@ export default function Hero() {
             style={reduce ? undefined : { rotateX: rx, rotateY: ry, x: cx, y: cy, transformPerspective: 900 }}
             className="relative"
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(26,20,8,0.55)] ring-4 ring-white/70 dark:ring-white/15">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(15,42,46,0.55)] ring-4 ring-white/70 dark:ring-white/15">
               {VARIANTS.map((item, i) => (
                 <div
                   key={item.no}
@@ -272,7 +274,7 @@ export default function Hero() {
                   />
                   {/* Solid ink caption bar — no transparency, white text,
                       so it reads on the dark photo in both themes. */}
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/15 bg-[#1a1408] px-5 py-3.5 text-sm font-bold text-white">
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/15 bg-pine px-5 py-3.5 text-sm font-bold text-white">
                     <span>{item.caption}</span>
                     <span className="text-white/90">{item.no} / 03</span>
                   </div>
@@ -291,7 +293,7 @@ export default function Hero() {
                   initial={reduce ? false : { opacity: 0, y: 10, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ delay: 0.05 + i * 0.08, type: 'spring', stiffness: 160, damping: 15 }}
-                  className={`absolute z-10 max-w-[80%] rounded-full bg-cream/95 px-3.5 py-2 text-center text-xs font-bold leading-tight text-ink shadow-lg ring-1 ring-black/5 dark:bg-carddark dark:text-creamtext ${
+                  className={`absolute z-10 max-w-[80%] rounded-full bg-mint/95 px-3.5 py-2 text-center text-xs font-bold leading-tight text-ink shadow-lg ring-1 ring-black/5 dark:bg-pinecard dark:text-minttext ${
                     i === 0 ? 'left-3 top-[12%]' : i === 1 ? 'right-3 top-[46%]' : 'left-3 bottom-[20%]'
                   }`}
                 >
@@ -309,7 +311,7 @@ export default function Hero() {
             in both themes. "Clinical Trials", "Regulatory" and
             "Medical Devices" each render in full inside their button. */}
         <div className="relative z-20 rounded-3xl bg-white/85 p-5 shadow-lg ring-1 ring-black/10 backdrop-blur-md dark:bg-black/45 dark:ring-white/15">
-          <p className="inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white dark:bg-amber dark:text-ink">CHOOSE A FOCUS</p>
+          <p className="inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white dark:bg-tealbright dark:text-ink">CHOOSE A FOCUS</p>
           <div className="mt-4 space-y-2.5" role="group" aria-label="Choose a service focus">
             {VARIANTS.map((item, i) => {
               const active = idx === i
@@ -321,16 +323,16 @@ export default function Hero() {
                   aria-pressed={active}
                   className={`flex w-full items-start gap-3 rounded-2xl px-4 py-3 text-left transition ${
                     active
-                      ? 'bg-ink text-white shadow dark:bg-amber dark:text-ink'
-                      : 'bg-white/60 text-ink ring-1 ring-black/10 hover:bg-white dark:bg-white/5 dark:text-creamtext dark:ring-white/10 dark:hover:bg-white/10'
+                      ? 'bg-ink text-white shadow dark:bg-tealbright dark:text-ink'
+                      : 'bg-white/60 text-ink ring-1 ring-black/10 hover:bg-white dark:bg-white/5 dark:text-minttext dark:ring-white/10 dark:hover:bg-white/10'
                   }`}
                 >
-                  <span className="shrink-0 pt-0.5 font-bubble text-lg font-extrabold leading-none">{item.no}</span>
+                  <span className="shrink-0 pt-0.5 font-display text-lg font-extrabold leading-none">{item.no}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block whitespace-normal text-[15px] font-bold leading-snug">{item.name}</span>
                     <span
                       className={`mt-0.5 block whitespace-normal text-[13px] leading-snug ${
-                        active ? 'text-white/75 dark:text-ink/70' : 'text-ink/60 dark:text-creamtext/60'
+                        active ? 'text-white/75 dark:text-ink/70' : 'text-ink/60 dark:text-minttext/60'
                       }`}
                     >
                       {item.short}
@@ -355,11 +357,11 @@ export default function Hero() {
                 transition={{ duration: 0.3, ease: 'easeOut' }}
                 className="absolute inset-0"
               >
-                <p className="text-[11px] font-bold tracking-[0.18em] text-ink/50 dark:text-creamtext/50">IN THIS FOCUS</p>
+                <p className="text-[11px] font-bold tracking-[0.18em] text-ink/50 dark:text-minttext/50">IN THIS FOCUS</p>
                 <ul className="mt-3 space-y-2">
                   {v.chips.map((c) => (
-                    <li key={c} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-creamtext">
-                      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-honey" /> {c}
+                    <li key={c} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-minttext">
+                      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tealdeep" /> {c}
                     </li>
                   ))}
                 </ul>
@@ -371,25 +373,25 @@ export default function Hero() {
 
       {/* Bottom bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 pb-7 pt-2 sm:px-8">
-        <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white shadow dark:bg-amber dark:text-ink">
+        <Link to="/services" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white shadow dark:bg-tealbright dark:text-ink">
           Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold tracking-wide text-ink [word-spacing:0.25em] dark:text-creamtext">
-          <span className="whitespace-nowrap"><span className="font-bubble text-xl">100</span>&nbsp;languages</span>
+        <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold tracking-wide text-ink [word-spacing:0.25em] dark:text-minttext">
+          <span className="whitespace-nowrap"><span className="font-display text-xl">100</span>&nbsp;languages</span>
           <span className="mx-2 text-ink/30" aria-hidden>·</span>
-          <span className="whitespace-nowrap"><span className="font-bubble text-xl">24×7</span>&nbsp;coordination</span>
+          <span className="whitespace-nowrap"><span className="font-display text-xl">24×7</span>&nbsp;coordination</span>
           <span className="mx-2 text-ink/30" aria-hidden>·</span>
-          <span className="whitespace-nowrap"><span className="font-bubble text-xl">3&nbsp;hrs</span>&nbsp;free-quote&nbsp;reply</span>
+          <span className="whitespace-nowrap"><span className="font-display text-xl">3&nbsp;hrs</span>&nbsp;free-quote&nbsp;reply</span>
         </p>
         <div className="ml-auto flex items-center gap-3">
-          <span className="font-bubble text-lg font-extrabold text-ink dark:text-creamtext">{v.no} / 03</span>
-          <button type="button" onClick={prev} aria-label="Previous focus" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-ink shadow ring-1 ring-black/5 transition hover:bg-white dark:bg-white/10 dark:text-creamtext">
+          <span className="font-display text-lg font-extrabold text-ink dark:text-minttext">{v.no} / 03</span>
+          <button type="button" onClick={prev} aria-label="Previous focus" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-ink shadow ring-1 ring-black/5 transition hover:bg-white dark:bg-white/10 dark:text-minttext">
             <ChevronLeft className="h-5 w-5" aria-hidden />
           </button>
-          <button type="button" onClick={next} aria-label="Next focus" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow transition hover:bg-black dark:bg-amber dark:text-ink">
+          <button type="button" onClick={next} aria-label="Next focus" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow transition hover:bg-black dark:bg-tealbright dark:text-ink">
             <ChevronRight className="h-5 w-5" aria-hidden />
           </button>
-          <button type="button" onClick={() => document.querySelector('#intro')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Scroll down" className="hidden h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:bg-white/60 sm:flex dark:border-white/25 dark:text-creamtext">
+          <button type="button" onClick={() => scrollToTarget('#intro')} aria-label="Scroll down" className="hidden h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:bg-white/60 sm:flex dark:border-white/25 dark:text-minttext">
             <ArrowLeft className="h-5 w-5 rotate-[-90deg]" aria-hidden />
           </button>
         </div>
