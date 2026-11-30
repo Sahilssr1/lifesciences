@@ -12,9 +12,12 @@ export const IMG = {
     'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1400&auto=format&fit=crop',
   introSmall:
     'https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=900&auto=format&fit=crop',
-  /** Our Company arched portrait + circular inset (Unsplash, free licence). Base URLs — size added per use. */
-  introPortrait: 'https://images.unsplash.com/photo-1631556761867-50fd6cf7f0bb?q=80&auto=format&fit=crop',
-  introInset: 'https://images.unsplash.com/photo-1766297246935-b0546638f63e?q=80&auto=format&fit=crop',
+  /** Our Company spread (Unsplash, free licence). Base URLs — size added per use.
+   * Review: reviewer marking up printed documents in red pen.
+   * Interp: interpreters on headsets. Chart: doctor writing on a medical chart. */
+  introReview: 'https://images.unsplash.com/photo-1610188794377-d6f20e81a929?q=80&auto=format&fit=crop',
+  introInterp: 'https://images.unsplash.com/photo-1626863905121-3b0c0ed7b94c?q=80&auto=format&fit=crop',
+  introChart: 'https://images.unsplash.com/photo-1758691461990-03b49d969495?q=80&auto=format&fit=crop',
   clinical:
     'https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1400&auto=format&fit=crop',
   regulatory:

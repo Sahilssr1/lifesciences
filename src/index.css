@@ -298,3 +298,11 @@ body {
     0 0 1px rgba(245, 242, 233, 0.9),
     0 0 18px rgba(245, 242, 233, 0.55);
 }
+
+/* Outlined display numerals (Our Company "100"): red stroke only — it
+   reads over the photo and where it hangs below it onto the cream. (No
+   text-shadow: on transparent text it fills the counters with haze.) */
+.text-outline-red {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #bb2a40;
+}
