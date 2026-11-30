@@ -66,12 +66,25 @@ export default function Solutions() {
     if (!el || reduce) return
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
+      // fromTo (not from): under React StrictMode's dev double-run a
+      // from() tween can read the previous run's leftover offset as its
+      // END value and freeze the cards 50px low. Explicit end values
+      // always settle at the resting layout.
       const st = { trigger: el, start: 'top 72%', once: true }
-      gsap.from(q('.sol-head'), { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: st })
-      gsap.from(q('.sol-featured'), { x: -40, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { ...st, start: 'top 65%' } })
-      gsap.from(q('.sol-featured .sol-tag'), { y: 14, opacity: 0, duration: 0.5, stagger: 0.07, delay: 0.5, ease: 'power2.out', scrollTrigger: { ...st, start: 'top 65%' } })
-      gsap.from(q('.sol-card'), { y: 50, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: { ...st, start: 'top 62%' } })
-      gsap.from(q('.sol-img'), { clipPath: 'inset(0 0 100% 0)', duration: 1.2, stagger: 0.12, ease: 'power3.inOut', scrollTrigger: { ...st, start: 'top 62%' } })
+      const late = { ...st, start: 'top 62%' }
+      gsap.fromTo(q('.sol-head'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: st })
+      gsap.fromTo(q('.sol-featured'), { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: 'power3.out', scrollTrigger: { ...st, start: 'top 65%' } })
+      gsap.fromTo(
+        q('.sol-featured .sol-tag'),
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, delay: 0.5, ease: 'power2.out', scrollTrigger: { ...st, start: 'top 65%' } },
+      )
+      gsap.fromTo(q('.sol-card'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', clearProps: 'transform', scrollTrigger: late })
+      gsap.fromTo(
+        q('.sol-img'),
+        { clipPath: 'inset(0% 0% 100% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, stagger: 0.12, ease: 'power3.inOut', scrollTrigger: late },
+      )
     }, el)
     return () => ctx.revert()
   }, [reduce])
@@ -127,7 +140,7 @@ export default function Solutions() {
               <Link
                 key={id}
                 to="/#expertise"
-                className="sol-card group relative flex min-h-[220px] flex-col overflow-hidden rounded-[22px] border-2 border-bevnavy/15 text-white shadow-[0_20px_40px_-28px_rgba(8,40,110,0.7)] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-[#16B8B0] hover:shadow-[0_30px_60px_-30px_rgba(8,102,198,0.75)] sm:min-h-[230px]"
+                className="sol-card group relative flex min-h-[220px] flex-col overflow-hidden rounded-[22px] border-2 border-bevnavy/15 text-white shadow-[0_20px_40px_-28px_rgba(8,40,110,0.7)] transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-[#16B8B0] hover:shadow-[0_30px_60px_-30px_rgba(8,102,198,0.75)] sm:min-h-[230px]"
               >
                 <div className="sol-img absolute inset-0">
                   <img
