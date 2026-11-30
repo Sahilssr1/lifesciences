@@ -18,14 +18,15 @@ gsap.registerPlugin(ScrollTrigger)
  *     connection lines, a 3D DNA double helix, two tumbling molecules.
  *  4. Transparent glass spheres (CSS) at three parallax depths.
  *  5. Content: ISO badge, oversized SOMYA / LIFE SCIENCES (split into
- *     characters), brand statement + rotating focus, two CTAs, scroll cue.
+ *     characters), brand statement + rotating focus, two CTAs (the scroll
+ *     cue was removed 2026-11-30 at the owner's request).
  *
  * MOTION — one GSAP context (cleaned up on unmount; Lenis already
  * forwards scroll to ScrollTrigger.update in lib/lenis.ts):
  *  Opening timeline: background + grid fade in → particles appear →
  *  SOMYA letters rise from a mask (staggered) → LIFE SCIENCES letters
  *  resolve from blur → DNA + molecules build in → statement, focus line,
- *  CTAs, spheres, badge and cue enter. A slow colour shimmer then sweeps
+ *  CTAs, spheres and badge enter. A slow colour shimmer then sweeps
  *  SOMYA blue → teal → blue every few seconds.
  *  Scroll (scrubbed): headline scales down and drifts; canvas layers,
  *  spheres, grid and glows move at different parallax speeds; the
@@ -134,7 +135,6 @@ export default function Hero() {
         .from(q('.hs-statement, .hs-focus, .hs-ctas, .hs-badge-row'), { y: 26, opacity: 0, duration: 0.85, stagger: 0.12 }, '-=1.5')
         .from(q('.hs-sphere'), { scale: 0.5, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'back.out(1.6)' }, '<')
         .from(q('.hs-badge'), { scale: 0.6, opacity: 0, rotate: -25, duration: 0.9, ease: 'back.out(1.7)' }, '<0.2')
-        .from(q('.hs-cue'), { opacity: 0, y: -10, duration: 0.6 }, '-=0.3')
 
       // ── Colour shimmer through SOMYA: blue → teal → blue, looping ──
       gsap
@@ -241,14 +241,6 @@ export default function Hero() {
         <div className="hs-badge-row mt-3 lg:hidden">
           <IsoBadge size={96} reduce={reduce} />
         </div>
-      </div>
-
-      {/* scroll cue (lg+ — below lg the ISO badge sits in the flow there) */}
-      <div aria-hidden className="hs-cue pointer-events-none absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center lg:flex">
-        <span className="flex h-9 w-[22px] justify-center rounded-full border-2 pt-1.5" style={{ borderColor: 'rgba(8,102,198,0.45)' }}>
-          <span className="hero-cue-dot block h-2 w-[3px] rounded-full" style={{ background: TEAL }} />
-        </span>
-        <span className="mt-1.5 text-[10px] font-extrabold uppercase tracking-[0.3em] text-bevnavy/50">Scroll</span>
       </div>
 
       {/* blend into the next section's cream */}
