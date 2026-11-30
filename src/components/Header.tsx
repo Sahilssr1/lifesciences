@@ -104,9 +104,9 @@ export default function Header() {
           also hid two of its three bars. Icon is the lucide Menu glyph:
           three solid white lines, not hand-drawn spans.
           FIX 2026-11-29 round 3: the disc fill is now the darker
-          #a42338 (bevreddisc token) instead of #bb2a40, so the disc
-          reads as a disc on the #bb2a40 section red while staying
-          clearly red; hover deepens to #9c1f33 (bevreddeep). The
+          #0059b3 (bevreddisc token) instead of #0066cc, so the disc
+          reads as a disc on the #0066cc section red while staying
+          clearly red; hover deepens to #004f9e (bevreddeep). The
           3px cream ring, shadow and 3 white lines are unchanged.
           The in-header burger above (3 navy lines, no circle, top
           of page only) is a different state and is intentionally

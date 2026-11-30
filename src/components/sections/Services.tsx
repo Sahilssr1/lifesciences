@@ -192,7 +192,7 @@ export function ServicesCarousel() {
               <motion.span
                 key={`${m}-${idx}`}
                 className={`absolute left-1/2 top-1/2 rounded-full border-2 ${
-                  i % 2 ? 'border-dashed border-creamtext/15' : 'border-[#d23a52]'
+                  i % 2 ? 'border-dashed border-creamtext/15' : 'border-[#2f80d9]'
                 }`}
                 style={{ width: `${m * 100}%`, height: `${m * 100}%`, x: '-50%', y: '-50%' }}
                 initial={reduce ? false : { scale: 0.94, opacity: 0.4 }}

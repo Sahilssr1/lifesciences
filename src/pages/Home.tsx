@@ -15,13 +15,13 @@ export default function Home() {
     <main>
       <Hero />
       <Intro />
-      <WaveDivider from="#e9e7dc" to="#bb2a40" />
+      <WaveDivider from="#e9e7dc" to="#0066cc" />
       <ServicesCarousel />
       <Expertise />
-      <WaveDivider from="#bb2a40" to="#e9e7dc" flip />
+      <WaveDivider from="#0066cc" to="#e9e7dc" flip />
       <ImageCollage />
       <Industries />
-      <WaveDivider from="#bb2a40" to="#e9e7dc" flip />
+      <WaveDivider from="#0066cc" to="#e9e7dc" flip />
       <Why />
       <Global />
       <FinalCta />

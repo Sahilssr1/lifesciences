@@ -3,7 +3,7 @@
 
 export function WaveDivider({
   from = '#e9e7dc',
-  to = '#bb2a40',
+  to = '#0066cc',
   flip = false,
 }: {
   from?: string
