@@ -1,4 +1,5 @@
 import Hero from '../components/sections/Hero'
+import StatsBar from '../components/sections/StatsBar'
 import Intro from '../components/sections/Intro'
 import Expertise from '../components/sections/Expertise'
 import { ServicesCarousel } from '../components/sections/Services'
@@ -14,6 +15,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <WaveDivider from="#e9e7dc" to="#0066cc" />
+      <StatsBar />
+      <WaveDivider from="#0066cc" to="#e9e7dc" flip />
       <Intro />
       <WaveDivider from="#e9e7dc" to="#0066cc" />
       <ServicesCarousel />

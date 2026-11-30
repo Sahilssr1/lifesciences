@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import HeroWaves from '../HeroWaves'
+import HeroFlutedGlass from '../HeroFlutedGlass'
 
 /** HERO — Somya copy only.
  *
- * 2026-11-30: the flask still-life ("bottle animation") was removed and
- * replaced by an animated WAVE BACKGROUND (HeroWaves: flowing wave
- * sheets, DNA helixes, signal line on a 2D canvas), and the theme
- * moved from red to blue (#0066cc).
+ * 2026-11-30: the flask still-life ("bottle animation") was removed, the
+ * theme moved from red to blue (#0066cc), and the background is now a
+ * LIGHT FLUTED-GLASS animation (HeroFlutedGlass: pale drifting light
+ * refracted through vertical glass ribs on a 2D canvas; it replaced the
+ * earlier wave canvas).
  *
  * COMPOSITION:
  * - Two lines of giant Anton type — "SOMYA" / "LIFE SCIENCES" — centred
- *   over the waves.
+ *   over the fluted glass.
  * - Circular navy ISO 17100:2015 badge top-left (rotating ring text),
  *   navy tagline + rotating focus line top-right (lg+). Below lg both
  *   move into a flow row under the type so nothing collides.
@@ -19,7 +20,7 @@ import HeroWaves from '../HeroWaves'
  * MOTION (Framer Motion, transform/opacity only):
  * - Per-letter clip reveal on the headline (staggered).
  * - Scroll: type drifts down slower than the page; side elements fade.
- * - Waves/helixes animate continuously (paused off screen).
+ * - Fluted-glass light drifts continuously (paused off screen).
  * - prefers-reduced-motion: everything static, all text visible. */
 
 const FOCUS_WORDS = ['Clinical Trials', 'Regulatory', 'Medical Devices'] as const
@@ -140,9 +141,9 @@ export default function Hero() {
         Somya Life Sciences — Bridging Science, Language &amp; Global Healthcare
       </h1>
 
-      {/* Background animation: flowing wave sheets, DNA helixes and a
-          signal line on one 2D canvas (HeroWaves). */}
-      <HeroWaves reduce={reduce} />
+      {/* Background animation: light fluted glass — drifting pale light
+          refracted through vertical glass ribs (HeroFlutedGlass). */}
+      <HeroFlutedGlass reduce={reduce} />
 
       {/* ───────── TYPE ─────────
           Giant SOMYA / LIFE SCIENCES centred over the wave background
