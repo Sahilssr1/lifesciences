@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import HeroBackdrop from '../hero/HeroBackdrop'
+import HeroIntro from '../hero/HeroIntro'
 import { ProtectedFlow, ProtectedSides } from '../hero/Protected'
 import { lowPowerDevice, webglAvailable } from '../hero/webgl'
 
@@ -92,6 +93,9 @@ export default function Hero() {
         </div>
       )}
       {mode === 'fallback' && <StaticWave />}
+
+      {/* Centre intro: company eyebrow, serif tagline, short description. */}
+      <HeroIntro reduce={reduce} />
 
       {/* ISO badge + tagline/focus — same placements as the source. */}
       <ProtectedSides reduce={reduce} />

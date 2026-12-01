@@ -16,6 +16,8 @@
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-script: "Manrope", system-ui, sans-serif; /* Caveat removed 2026-12-01 */
   --font-body: "Manrope", system-ui, sans-serif;
+  /* Editorial serif for the hero intro headline (2026-12-01). */
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -325,4 +327,13 @@ body {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* Hero intro headline — editorial serif (Fraunces 600). */
+.hero-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variation-settings: "opsz" 120;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
