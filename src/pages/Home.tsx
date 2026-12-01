@@ -5,12 +5,13 @@ import Solutions from '../components/sections/Solutions'
 import Expertise from '../components/sections/Expertise'
 import { ServicesCarousel } from '../components/sections/Services'
 import ImageCollage from '../components/ImageCollage'
-import { Why, Industries } from '../components/sections/WhyIndustries'
+import { Industries } from '../components/sections/WhyIndustries'
 import { Global, FinalCta } from '../components/sections/GlobalCta'
 
 // Sections meet on straight edges (wavy dividers removed 2026-12-01).
+// "Why choose Somya" lives on the About page only (moved 2026-12-01).
 // Royal Bev homepage order: Hero → About intro → Services carousel
-// (red) → Expertise (red) → Visual Story → Industries (red) → Why →
+// (red) → Expertise (red) → Visual Story → Industries (red) →
 // Global Reach → Final CTA (red) → Footer (cream).
 export default function Home() {
   return (
@@ -23,7 +24,6 @@ export default function Home() {
       <Expertise />
       <ImageCollage />
       <Industries />
-      <Why />
       <Global />
       <FinalCta />
     </main>
