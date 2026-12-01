@@ -1,4 +1,6 @@
-/** Somya logo — the red ST monogram uploaded 2026-11-29
+/** Somya logo — the ORIGINAL red ST monogram (restored 2026-12-01 and
+ * used everywhere, including on blue bands — it was briefly recoloured
+ * blue). Uploaded 2026-11-29
  * (public/logo.png, 676×369 PNG, transparent background — corners
  * are alpha 0, so it must NEVER sit on a black background or inside
  * a white chip/card; it goes directly on cream). The monogram alone
@@ -29,19 +31,10 @@ export default function Logo({
   const wordColor = variant === 'cream' ? 'text-creamtext' : 'text-bevnavy'
   return (
     <span className="flex items-center gap-3">
-      {onRed ? (
-        <img
-          src="/logo-cream.png"
-          alt="Somya Translators Pvt. Ltd. logo"
-          className={imgClassName}
-        />
-      ) : (
-        <img
-          src="/logo.png"
-          alt="Somya Translators Pvt. Ltd. logo"
-          className={imgClassName}
-        />
-      )}
+      {/* Always the ORIGINAL red monogram (owner's request 2026-12-01),
+          on cream and on the blue bands alike. `onRed` no longer swaps
+          the image; it is kept so existing call sites still compile. */}
+      <img src="/logo.png" alt="Somya Translators Pvt. Ltd. logo" className={imgClassName} data-on-band={onRed || undefined} />
       <span className={`display flex flex-col ${wordColor}`}>
         <span className={wordmarkClassName}>Somya</span>
         <span className="mt-1 text-[0.6rem] font-bold tracking-[0.32em]">Life Sciences</span>
