@@ -7,7 +7,7 @@ import { Rings } from '../Royal'
  * site's own Royal Bev language instead of a generic dark stat bar).
  *
  * Full-bleed brand-blue band (framed by the site's wavy dividers in
- * Home.tsx), concentric rings that turn slowly with scroll, a Caveat
+ * Home.tsx), concentric rings that turn slowly with scroll, a Manrope
  * script eyebrow + giant Anton heading, and six 2px-bordered cream-line
  * tiles: icon disc, index, huge Anton figure that counts up, caption,
  * and a progress rule that draws in. Hover = the site's flat

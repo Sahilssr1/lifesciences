@@ -14,7 +14,7 @@
   --color-bevnavy: #162355;
   --color-creamtext: #f5f2e9;
   --font-display: "Anton", "Arial Narrow", sans-serif;
-  --font-script: "Caveat", cursive;
+  --font-script: "Manrope", system-ui, sans-serif; /* Caveat removed 2026-12-01 */
   --font-body: "Manrope", system-ui, sans-serif;
 }
 
@@ -49,11 +49,18 @@ body {
   line-height: 0.9;
 }
 
-/* Script eyebrows/labels: loose handwritten (Caveat), sentence case. */
+/* Eyebrows / short labels (2026-12-01): the handwritten Caveat face was
+   replaced site-wide by a professional label — Manrope semibold at ONE
+   consistent size. Unlayered on purpose: it overrides the per-element
+   text-[…] sizes that were tuned for the much smaller-looking script
+   face, so every former script line converts uniformly. */
 .script {
-  font-family: var(--font-script);
+  font-family: var(--font-body);
   font-weight: 600;
-  line-height: 1.1;
+  font-style: normal;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+  letter-spacing: 0.005em;
+  line-height: 1.35;
 }
 
 /* REMOVED 2026-11-29 (P0): the feTurbulence mask that used to live here
