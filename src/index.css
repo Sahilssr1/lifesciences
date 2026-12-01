@@ -337,3 +337,21 @@ body {
   letter-spacing: -0.015em;
   line-height: 1.02;
 }
+
+/* Hero intro accent word: serif italic with a blue → teal gradient. */
+.hero-serif-accent {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(100deg, #1a5a85 0%, #216d9f 35%, #3f9fb8 70%, #63bacb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em; /* keep the italic overhang inside the clip */
+}
+@keyframes hero-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 186, 203, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(99, 186, 203, 0); }
+}
+.hero-dot {
+  animation: hero-dot-pulse 2.4s ease-in-out infinite;
+}

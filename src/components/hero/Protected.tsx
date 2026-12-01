@@ -36,7 +36,7 @@ export function ProtectedSides({ reduce }: { reduce: boolean }) {
         </motion.div>
       </div>
 
-      <div className="absolute bottom-[12svh] right-[4.5%] z-30 hidden max-w-[280px] rounded-2xl bg-white/60 px-4 py-3 text-right shadow-[0_10px_30px_-18px_rgba(33,109,159,0.5)] backdrop-blur-md lg:block">
+      <div className="absolute bottom-[6svh] right-[4.5%] z-30 hidden max-w-[280px] rounded-2xl bg-white/60 px-4 py-3 text-right shadow-[0_10px_30px_-18px_rgba(33,109,159,0.5)] backdrop-blur-md lg:block">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -80,7 +80,7 @@ export function ProtectedFlow({ reduce }: { reduce: boolean }) {
         initial={reduce ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.05, duration: 0.7, ease: EASE }}
-        className="absolute bottom-[12svh] right-[4%] z-30 hidden max-w-[230px] rounded-2xl bg-white/60 px-3.5 py-2.5 text-right backdrop-blur-md md:block lg:hidden"
+        className="absolute bottom-[6svh] right-[4%] z-30 hidden max-w-[230px] rounded-2xl bg-white/60 px-3.5 py-2.5 text-right backdrop-blur-md md:block lg:hidden"
       >
         <p className="text-[15px] font-semibold leading-snug text-bevnavy">
           Bridging Science, Language &amp; Global Healthcare.
