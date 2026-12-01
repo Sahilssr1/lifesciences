@@ -12,8 +12,9 @@ import { EASE } from './Protected'
 //  • tall desktop (≥768px wide AND ≥780px tall): a second description
 //    sentence and a 'Specialist fields' row of the seven expertise
 //    areas — fills the desktop gap without crowding short laptops.
-// Copy uses only Somya's own claims. A soft white glow sits behind it so
-// it reads clearly over the 3D wave. Reduced motion: shown immediately.
+// Copy uses only Somya's own claims. No glow behind it (removed
+// 2026-12-01 so the 3D wave shows fully); the copy is dark navy for
+// contrast. Reduced motion: shown immediately.
 
 const PROOF = ['ISO 17100:2015 certified', 'Up to 100 languages', 'Native-speaker review']
 /** The seven expertise fields (from the Seven Fields section). */
@@ -42,12 +43,6 @@ export default function HeroIntro({ reduce }: { reduce: boolean }) {
 
   return (
     <div className="pointer-events-none relative z-20 flex flex-col items-center px-5 pt-6 text-center md:absolute md:inset-x-0 md:top-[100px] md:bottom-[20svh] md:justify-center-safe md:pt-0">
-      {/* readability glow behind the copy */}
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-1/2 -z-10 h-[160%] w-[min(1150px,130%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(250,252,255,0.97)_0%,rgba(250,252,255,0.85)_45%,rgba(250,252,255,0)_75%)]"
-      />
-
       {/* Eyebrow pill */}
       <motion.p
         {...fade(0.1)}
@@ -58,7 +53,7 @@ export default function HeroIntro({ reduce }: { reduce: boolean }) {
       </motion.p>
 
       {/* Headline */}
-      <h2 className="hero-serif mt-4 text-[clamp(2.7rem,min(6.8vw,11.5svh),6.4rem)] text-bevnavy">
+      <h2 className="hero-serif hero-halo mt-4 text-[clamp(2.7rem,min(6.8vw,11.5svh),6.4rem)] text-bevnavy">
         <span className="block">
           <Word delay={0.2} reduce={reduce}>Science,</Word>{' '}
           <Word delay={0.3} reduce={reduce}>Spoken</Word>
@@ -76,7 +71,7 @@ export default function HeroIntro({ reduce }: { reduce: boolean }) {
       {/* Description */}
       <motion.p
         {...fade(0.65)}
-        className="mt-4 max-w-[600px] text-[15px] md:max-w-[700px] font-medium leading-[1.65] text-bevnavy sm:text-[17px]"
+        className="hero-halo mt-4 max-w-[600px] text-[15px] md:max-w-[700px] font-medium leading-[1.65] text-bevnavy sm:text-[17px]"
       >
         Life-science translation and localization for{' '}
         <span className="font-semibold text-bevnavy">clinical trials, regulatory submissions, pharmaceuticals</span> and{' '}
@@ -89,7 +84,7 @@ export default function HeroIntro({ reduce }: { reduce: boolean }) {
       {/* Proof row */}
       <motion.ul
         {...fade(0.8)}
-        className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-bold uppercase tracking-[0.16em] text-bevnavy sm:text-[12px]"
+        className="hero-halo mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-bold uppercase tracking-[0.16em] text-bevnavy sm:text-[12px]"
       >
         {PROOF.map((p, i) => (
           <li key={p} className="flex items-center gap-5">
