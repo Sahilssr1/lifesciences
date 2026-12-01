@@ -16,8 +16,8 @@ import { IMG } from '../../data/content'
  * Redesign 2026-11-30: an EDITORIAL SPREAD. All copy, the /about button
  * and the showAboutButton prop are unchanged.
  *
- * 1. Masthead: script eyebrow, then "OUR ◖photo◗ COMPANY" — a pill of a
- *    doctor writing on a medical chart opens INSIDE the headline.
+ * 1. Masthead: script eyebrow, then "OUR COMPANY" (the photo pill that
+ *    opened between the words was removed 2026-12-01).
  * 2. Spread (lg: 5 / 7 columns):
  *    LEFT (sticky on desktop) — tall portrait revealed by a clip wipe,
  *    (reviewer marking up documents in red pen), scroll-scrubbed zoom,
@@ -191,25 +191,6 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
                   Our
                 </motion.span>
               </span>
-
-              {/* Photo pill opening inside the headline. */}
-              <motion.span
-                aria-hidden
-                className="relative inline-block h-[0.74em] overflow-hidden rounded-full border-2 border-bevnavy align-middle"
-                initial={reduce ? false : { width: '0em', opacity: 0 }}
-                whileInView={{ width: '1.85em', opacity: 1 }}
-                viewport={inViewOnce}
-                transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
-                style={reduce ? { width: '1.85em' } : undefined}
-              >
-                <img
-                  src={`${IMG.introChart}&w=500&h=220`}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </motion.span>
 
               <span aria-hidden className="word-mask">
                 <motion.span
@@ -415,7 +396,12 @@ export default function Intro({ showAboutButton = true }: { showAboutButton?: bo
                 <span className="display text-xl text-bevred transition-colors duration-500 group-hover:text-creamtext/60 sm:text-2xl">
                   0{i + 1}
                 </span>
-                <h3 className="display text-[1.45rem] leading-tight text-bevnavy transition-colors duration-500 group-hover:text-creamtext sm:text-[2rem]">
+                {/* Inline line-height: the unlayered .display rule (0.9) beats
+                    Tailwind's leading-*, so wrapped titles overlapped. */}
+                <h3
+                  className="display text-[1.35rem] text-bevnavy transition-colors duration-500 group-hover:text-creamtext sm:text-[1.6rem] xl:text-[1.9rem]"
+                  style={{ lineHeight: 1.08 }}
+                >
                   {title}
                 </h3>
                 <Icon

@@ -17,8 +17,8 @@ gsap.registerPlugin(ScrollTrigger)
  * edge glow. GSAP ScrollTrigger reveal (featured slides in, cards rise
  * in sequence, images unmask). prefers-reduced-motion: static. */
 
-const BLUE = '#0866C6'
-const TEAL = '#16B8B0'
+const BLUE = '#216d9f'
+const TEAL = '#63bacb'
 
 type Icon = ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean }>
 const PICK: { id: string; label: string; icon: Icon }[] = [
@@ -105,8 +105,8 @@ export default function Solutions() {
         <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,2fr)]">
           {/* ── Featured card ── */}
           <article
-            className="sol-featured group relative flex min-h-[460px] flex-col overflow-hidden rounded-[22px] border-2 p-7 text-white shadow-[0_30px_60px_-34px_rgba(8,40,110,0.8)] sm:p-9"
-            style={{ borderColor: '#0a4fa3', background: `radial-gradient(120% 90% at 85% 0%, #1170cf 0%, #0a4a9c 42%, #072c66 100%)` }}
+            className="sol-featured group relative flex min-h-[460px] flex-col overflow-hidden rounded-[22px] border-2 p-7 text-white shadow-[0_30px_60px_-34px_rgba(18,63,95,0.8)] sm:p-9"
+            style={{ borderColor: '#1d6493', background: `radial-gradient(120% 90% at 85% 0%, #2b82b6 0%, #216d9f 42%, #123f5f 100%)` }}
           >
             <MolecularArt />
             <span className="relative inline-flex w-fit items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] backdrop-blur-sm">
@@ -140,7 +140,7 @@ export default function Solutions() {
               <Link
                 key={id}
                 to="/#expertise"
-                className="sol-card group relative flex min-h-[220px] flex-col overflow-hidden rounded-[22px] border-2 border-bevnavy/15 text-white shadow-[0_20px_40px_-28px_rgba(8,40,110,0.7)] transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-[#16B8B0] hover:shadow-[0_30px_60px_-30px_rgba(8,102,198,0.75)] sm:min-h-[230px]"
+                className="sol-card group relative flex min-h-[220px] flex-col overflow-hidden rounded-[22px] border-2 border-bevnavy/15 text-white shadow-[0_20px_40px_-28px_rgba(18,63,95,0.7)] transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-[#63bacb] hover:shadow-[0_30px_60px_-30px_rgba(33,109,159,0.75)] sm:min-h-[230px]"
               >
                 <div className="sol-img absolute inset-0">
                   <img
@@ -152,8 +152,8 @@ export default function Solutions() {
                   />
                 </div>
                 {/* blue overlay, deepens on hover */}
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,44,102,0.35)_0%,rgba(7,44,102,0.78)_58%,rgba(5,26,62,0.95)_100%)] transition-opacity duration-500 group-hover:opacity-90" />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,rgba(22,184,176,0.28),transparent_55%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,63,95,0.35)_0%,rgba(18,63,95,0.78)_58%,rgba(12,40,62,0.95)_100%)] transition-opacity duration-500 group-hover:opacity-90" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,rgba(99,186,203,0.28),transparent_55%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                 <div className="relative flex h-full flex-col p-6">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/30 bg-white/15 backdrop-blur-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">

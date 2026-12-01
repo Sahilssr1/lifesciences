@@ -152,7 +152,14 @@ type AccentPosition = [number, number, number]
 // double helix and two molecule clusters, floating over the
 // wave. Ported from somya-lifescience's ScientificAccent —
 // same geometry, colours and gentle float/spin motion.
-function ScientificAccent({ position, kind, scale = 1, phase = 0 }: { position: AccentPosition; kind: 'dna' | 'molecule'; scale?: number; phase?: number }) {
+/** `ride`: instead of floating at a fixed point, the accent sits INSIDE
+ * the wave — every frame it is placed on the top membrane's own surface
+ * (same equation and clock rate as Membrane) at sheet coordinate `f`
+ * (−1…1 across the band), sunk by `depth` so the sheet passes through
+ * it. Added 2026-12-01 at the owner's request. */
+type Ride = { f: number; depth?: number }
+
+function ScientificAccent({ position, kind, scale = 1, phase = 0, ride }: { position: AccentPosition; kind: 'dna' | 'molecule'; scale?: number; phase?: number; ride?: Ride }) {
   const anchor = useRef<THREE.Group>(null)
   const spin = useRef<THREE.Group>(null)
   const elapsed = useRef(0)
@@ -170,7 +177,21 @@ function ScientificAccent({ position, kind, scale = 1, phase = 0 }: { position: 
   useFrame((_, delta) => {
     elapsed.current += Math.min(delta, .05)
     const t = elapsed.current
-    if (anchor.current) anchor.current.position.y = position[1] + .14 * Math.sin(t * .75 + phase)
+    if (anchor.current) {
+      if (ride) {
+        // Same time base as Membrane (elapsed × .58), layer 0.
+        const wt = t * .58
+        const x = position[0]
+        const y = surfaceY(x, ride.f, 0, wt)
+        // The membrane mesh is rotated −0.06 rad about Z — apply the
+        // same tilt so the accent sits exactly on the sheet.
+        const c = Math.cos(-.06)
+        const sn = Math.sin(-.06)
+        anchor.current.position.set(x * c - y * sn, x * sn + y * c, surfaceZ(x, ride.f, 0, wt) - (ride.depth ?? 0))
+      } else {
+        anchor.current.position.y = position[1] + .14 * Math.sin(t * .75 + phase)
+      }
+    }
     if (spin.current) {
       spin.current.rotation.y = phase + t * .16
       spin.current.rotation.x = .22 * Math.sin(t * .42 + phase)
@@ -228,9 +249,14 @@ export default function WaveComposition({ compact }: { compact: boolean }) {
       <Membrane layer={1} compact={compact} />
       <Membrane layer={0} compact={compact} />
       <MembraneFilaments />
-      <ScientificAccent kind="dna" position={[-3.65, 2.35, 1.2]} scale={.78} phase={.7} />
-      <ScientificAccent kind="molecule" position={[.35, -2.75, 1.2]} scale={.8} phase={1.8} />
-      <ScientificAccent kind="molecule" position={[4.1, .05, 1.1]} scale={.6} phase={3.1} />
+      {/* DNA + molecules ride INSIDE the wave (2026-12-01): placed on
+          the top membrane's surface every frame, so they travel with
+          the flowing sheet instead of floating above/below it. */}
+      {/* depth < 0 lifts an accent just in front of the sheet (fully
+          visible, still travelling with it); > 0 sinks it into it. */}
+      <ScientificAccent kind="dna" position={[-3.3, 0, 0]} scale={.85} phase={.7} ride={{ f: .1, depth: -.45 }} />
+      <ScientificAccent kind="molecule" position={[.6, 0, 0]} scale={.72} phase={1.8} ride={{ f: -.35, depth: -.2 }} />
+      <ScientificAccent kind="molecule" position={[3.1, 0, 0]} scale={.6} phase={3.1} ride={{ f: -.45, depth: -.2 }} />
     </group>
   )
 }

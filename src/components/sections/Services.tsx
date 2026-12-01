@@ -33,6 +33,10 @@ const lead = (body: string) => body.split(/(?<=\.)\s/)[0]
  * scroll slowly turns the ring stack; swipe (drag), keyboard ←/→ and
  * the rail all work. prefers-reduced-motion: cross-fades only.
  *
+ * COMPACT (2026-12-01): on lg+ the disc and caption sit side by side
+ * (rail spans underneath) and padding/type are tighter — the section
+ * dropped from ~1460px to well under one screen tall at 1440×900.
+ *
  * AUTOPLAY: advances every 5s; the active rail segment fills as a
  * progress bar. Pauses while hovered, keyboard-focused, dragged, off
  * screen or in a hidden tab; any manual change restarts the timer.
@@ -117,15 +121,15 @@ export function ServicesCarousel() {
       // overflow-clip, NOT overflow-hidden: the ring stack overflows the
       // section, and a hidden-overflow box is still programmatically
       // scrollable — focusing an arrow scrolled the whole stage sideways.
-      className="relative overflow-clip bg-bevred pb-20 pt-16 text-creamtext sm:pb-24 sm:pt-20"
+      className="relative overflow-clip bg-bevred pb-14 pt-12 text-creamtext sm:pb-16 sm:pt-14"
     >
       {/* ───────── Header row ───────── */}
       <div className="relative z-20 mx-auto flex max-w-7xl items-start justify-between gap-6 px-5 sm:px-8">
         <div>
           <Reveal>
-            <p className="script text-[1.7rem] text-creamtext sm:text-[2.2rem]">Nine ways we carry your words</p>
+            <p className="script text-[1.5rem] text-creamtext sm:text-[1.9rem]">Nine ways we carry your words</p>
           </Reveal>
-          <h2 id="services-heading" className="display mt-1 text-[clamp(3rem,9vw,7.5rem)] leading-[0.9] text-creamtext">
+          <h2 id="services-heading" className="display mt-1 text-[clamp(2.6rem,6.5vw,5.2rem)] leading-[0.9] text-creamtext">
             <span className="word-mask">
               <motion.span
                 className="word-inner"
@@ -139,7 +143,7 @@ export function ServicesCarousel() {
             </span>
           </h2>
           <Reveal delay={0.1}>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-creamtext/80">
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-creamtext/80">
               Customer satisfaction is the target we have always hit — and intend to keep hitting.
               Quality and affordability rarely go together; that is where we come in.
             </p>
@@ -147,7 +151,7 @@ export function ServicesCarousel() {
         </div>
 
         {/* Oversized counter — the current number rolls. */}
-        <p className="display hidden shrink-0 items-baseline text-[clamp(3rem,7vw,6rem)] leading-none sm:flex">
+        <p className="display hidden shrink-0 items-baseline text-[clamp(2.6rem,5vw,4.4rem)] leading-none sm:flex">
           <span className="sr-only" aria-live="polite">
             Service {s.no} of {TOTAL}: {s.title}
           </span>
@@ -173,7 +177,7 @@ export function ServicesCarousel() {
 
       {/* ───────── Stage: rings + disc + arrows ───────── */}
       <div
-        className="relative mx-auto mt-14 max-w-7xl px-5 outline-none sm:mt-8 sm:px-8"
+        className="relative mx-auto mt-12 max-w-7xl px-5 outline-none sm:mt-8 sm:px-8 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-x-10"
         tabIndex={0}
         onKeyDown={onKey}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
@@ -184,7 +188,9 @@ export function ServicesCarousel() {
         }}
         aria-label="Services carousel — use the left and right arrow keys to browse"
       >
-        <div className="relative mx-auto aspect-square w-[min(66vw,460px)]">
+        {/* lg: disc column (padded so the flanking arrows fit) */}
+        <div className="lg:px-24">
+        <div className="relative mx-auto aspect-square w-[min(62vw,340px)] lg:w-[min(28vw,360px)]">
           {/* Concentric rings centred on the disc: scroll turns them,
               each slide change pulses them once. */}
           <motion.div aria-hidden style={{ rotate: ringRotate, scale: ringScale }} className="pointer-events-none absolute inset-0">
@@ -192,7 +198,7 @@ export function ServicesCarousel() {
               <motion.span
                 key={`${m}-${idx}`}
                 className={`absolute left-1/2 top-1/2 rounded-full border-2 ${
-                  i % 2 ? 'border-dashed border-creamtext/15' : 'border-[#2f80d9]'
+                  i % 2 ? 'border-dashed border-creamtext/15' : 'border-[#4a93bf]'
                 }`}
                 style={{ width: `${m * 100}%`, height: `${m * 100}%`, x: '-50%', y: '-50%' }}
                 initial={reduce ? false : { scale: 0.94, opacity: 0.4 }}
@@ -302,9 +308,10 @@ export function ServicesCarousel() {
             <ChevronRight className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.5} aria-hidden />
           </button>
         </div>
+        </div>
 
         {/* ───────── Caption ───────── */}
-        <div className="relative z-10 mx-auto mt-10 max-w-3xl text-center">
+        <div className="relative z-10 mx-auto mt-8 max-w-3xl text-center lg:mx-0 lg:mt-0 lg:text-left">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={s.id}
@@ -314,14 +321,14 @@ export function ServicesCarousel() {
               transition={{ duration: 0.3 }}
             >
               <motion.p
-                className="script text-[1.8rem] text-creamtext/90 sm:text-[2.2rem]"
+                className="script text-[1.6rem] text-creamtext/90 sm:text-[1.9rem]"
                 initial={reduce ? false : { y: 14, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
               >
                 {s.group}
               </motion.p>
-              <h3 className="display mt-1 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] text-creamtext">
+              <h3 className="display mt-1 text-[clamp(2.1rem,4.6vw,3.8rem)] leading-[0.95] text-creamtext">
                 <span className="word-mask">
                   <motion.span
                     className="word-inner"
@@ -334,14 +341,14 @@ export function ServicesCarousel() {
                 </span>
               </h3>
               <motion.p
-                className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-creamtext/85 sm:text-[16px]"
+                className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-creamtext/85 lg:mx-0"
                 initial={reduce ? false : { y: 14, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
               >
                 {lead(s.body)}
               </motion.p>
-              <ul className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-2">
+              <ul className="mx-auto mt-4 flex max-w-2xl flex-wrap justify-center gap-2 lg:mx-0 lg:justify-start">
                 {s.points.map((p, i) => (
                   <motion.li
                     key={p}
@@ -357,14 +364,14 @@ export function ServicesCarousel() {
             </motion.div>
           </AnimatePresence>
 
-          <Link to={`/services#${s.id}`} className="btn btn-cream group mt-8">
+          <Link to={`/services#${s.id}`} className="btn btn-cream group mt-6">
             View Service{' '}
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
 
         {/* ───────── Numbered rail + pause/play ───────── */}
-        <div className="relative z-10 mx-auto mt-12 flex max-w-3xl items-center gap-3 sm:gap-4">
+        <div className="relative z-10 mx-auto mt-8 flex max-w-3xl items-center gap-3 sm:gap-4 lg:col-span-2 lg:mt-10 lg:max-w-none">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
@@ -462,7 +469,9 @@ export function ServicesList() {
               <article id={s.id} className="grid gap-6 border-2 border-bevnavy px-5 py-8 sm:px-8 lg:grid-cols-[80px_1fr_1.2fr] lg:gap-10">
                 <p className="display text-3xl text-bevred">{s.no}</p>
                 <div>
-                  <h3 className="display text-2xl leading-tight text-bevnavy sm:text-3xl">{s.title}</h3>
+                  <h3 className="display text-2xl text-bevnavy sm:text-3xl" style={{ lineHeight: 1.08 }}>
+                    {s.title}
+                  </h3>
                   <p className="mt-1 text-sm font-bold tracking-wide text-bevnavy/60">{s.group}</p>
                   <ul className="mt-4 space-y-1.5">
                     {s.points.map((p) => (

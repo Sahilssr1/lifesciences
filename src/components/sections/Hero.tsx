@@ -1,7 +1,6 @@
 import { useReducedMotion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import HeroBackdrop from '../hero/HeroBackdrop'
-import HeroCopy from '../hero/HeroCopy'
 import { ProtectedFlow, ProtectedSides } from '../hero/Protected'
 import { lowPowerDevice, webglAvailable } from '../hero/webgl'
 
@@ -18,8 +17,9 @@ import { lowPowerDevice, webglAvailable } from '../hero/webgl'
  * At the owner's request the giant SOMYA / LIFE SCIENCES headline is
  * REMOVED (both the DOM type and the 3D brand plane). Without it the
  * source's pinned scroll sequence has nothing to reveal, so the hero
- * scrolls normally. The centre keeps the source's translation line,
- * plus the site's two CTAs.
+ * scrolls normally. 2026-12-01: the centre translation line and the
+ * two CTAs were removed too (owner's request) — the hero is the wave,
+ * the ISO badge and the tagline with its rotating focus line.
  *
  * The 3D canvas is lazy-loaded only after a WebGL check and pauses
  * off screen / in a hidden tab. No WebGL or prefers-reduced-motion →
@@ -75,7 +75,7 @@ export default function Hero() {
     <section
       ref={stage}
       aria-labelledby="hero-heading"
-      className="hero relative isolate flex flex-col overflow-hidden bg-cream pt-[100px] md:h-svh md:min-h-[620px]"
+      className="hero relative isolate flex min-h-[86svh] flex-col overflow-hidden bg-cream pt-[100px] md:h-svh md:min-h-[620px]"
     >
       <h1 id="hero-heading" className="sr-only">
         Somya Life Sciences — Bridging Science, Language &amp; Global Healthcare
@@ -92,8 +92,6 @@ export default function Hero() {
         </div>
       )}
       {mode === 'fallback' && <StaticWave />}
-
-      <HeroCopy reduce={reduce} />
 
       {/* ISO badge + tagline/focus — same placements as the source. */}
       <ProtectedSides reduce={reduce} />

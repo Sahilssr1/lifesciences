@@ -6,11 +6,11 @@
      no dark mode anywhere (Royal Bev has none). */
   --color-cream: #e9e7dc;
   --color-creamdark: #dddbd3;
-  --color-bevred: #0066cc;
-  --color-bevreddeep: #004f9e;
+  --color-bevred: #216d9f;
+  --color-bevreddeep: #1a5a85;
   /* Fixed hamburger disc on red sections: darker than bevred so the
-     disc reads against the #0066cc section red (round 3 fix). */
-  --color-bevreddisc: #0059b3;
+     disc reads against the #216d9f section red (round 3 fix). */
+  --color-bevreddisc: #1d6493;
   --color-bevnavy: #162355;
   --color-creamtext: #f5f2e9;
   --font-display: "Anton", "Arial Narrow", sans-serif;
@@ -31,12 +31,12 @@ body {
 }
 
 ::selection {
-  background: #0066cc;
+  background: #216d9f;
   color: #f5f2e9;
 }
 
 :focus-visible {
-  outline: 3px solid #0066cc;
+  outline: 3px solid #216d9f;
   outline-offset: 2px;
 }
 
@@ -100,15 +100,15 @@ body {
   overflow: hidden;
 }
 .btn-red {
-  background: #0066cc;
+  background: #216d9f;
   color: #f5f2e9;
   border: 2px solid #f5f2e9;
 }
 .btn-red:hover {
   background: #f5f2e9;
-  color: #0066cc;
-  border-color: #0066cc;
-  box-shadow: inset -6px 0 0 #0066cc;
+  color: #216d9f;
+  border-color: #216d9f;
+  box-shadow: inset -6px 0 0 #216d9f;
 }
 /* FIX 2026-11-29: red button sitting ON CREAM (About Somya, See what
    we do, email button). The plain .btn-red cream border blends into
@@ -117,15 +117,15 @@ body {
    is the same flat colour-swap: cream fill, red text, border swaps
    to red so it stays visible against the cream hover fill. */
 .btn-red-on-cream {
-  background: #0066cc;
+  background: #216d9f;
   color: #f5f2e9;
   border: 2px solid #162355;
 }
 .btn-red-on-cream:hover {
   background: #f5f2e9;
-  color: #0066cc;
-  border-color: #0066cc;
-  box-shadow: inset -6px 0 0 #0066cc;
+  color: #216d9f;
+  border-color: #216d9f;
+  box-shadow: inset -6px 0 0 #216d9f;
 }
 .btn-navy {
   background: #162355;
@@ -140,11 +140,11 @@ body {
 }
 .btn-cream {
   background: #f5f2e9;
-  color: #0066cc;
-  border: 2px solid #0066cc;
+  color: #216d9f;
+  border: 2px solid #216d9f;
 }
 .btn-cream:hover {
-  background: #0066cc;
+  background: #216d9f;
   color: #f5f2e9;
   border-color: #f5f2e9;
   box-shadow: inset -6px 0 0 #f5f2e9;
@@ -157,8 +157,8 @@ body {
 }
 .btn-outline-cream:hover {
   background: #f5f2e9;
-  color: #0066cc;
-  border-color: #0066cc;
+  color: #216d9f;
+  border-color: #216d9f;
 }
 
 /* Hairline rules */
@@ -304,7 +304,7 @@ body {
    text-shadow: on transparent text it fills the counters with haze.) */
 .text-outline-red {
   color: transparent;
-  -webkit-text-stroke: 2.5px #0066cc;
+  -webkit-text-stroke: 2.5px #216d9f;
 }
 
 /* 3D wave hero: canvas fades/zooms in on load (from the

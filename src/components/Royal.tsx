@@ -1,30 +1,5 @@
-/** Shared Royal Bev-language primitives: wavy dividers, concentric
- * rings, section headings. Design reference only — all copy is Somya's. */
-
-export function WaveDivider({
-  from = '#e9e7dc',
-  to = '#0066cc',
-  flip = false,
-}: {
-  from?: string
-  to?: string
-  flip?: boolean
-}) {
-  return (
-    <div aria-hidden className="block w-full leading-[0]" style={{ background: from }}>
-      <svg
-        viewBox="0 0 1440 90"
-        preserveAspectRatio="none"
-        className={`block h-[48px] w-full sm:h-[72px] ${flip ? 'rotate-180' : ''}`}
-      >
-        <path
-          d="M0,48 C180,90 360,0 560,28 C760,56 900,6 1080,32 C1260,58 1360,18 1440,40 L1440,90 L0,90 Z"
-          fill={to}
-        />
-      </svg>
-    </div>
-  )
-}
+/** Shared Royal Bev-language primitives: concentric rings, section
+ * headings (the wavy dividers were removed 2026-12-01 — straight edges). Design reference only — all copy is Somya's. */
 
 /** Concentric rings motif used in red sections. */
 export function Rings({ className = '' }: { className?: string }) {
