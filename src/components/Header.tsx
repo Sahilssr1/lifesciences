@@ -61,6 +61,13 @@ export default function Header() {
   // In-header hamburger (top of page): 3 navy bars. The `bg-current`
   // prefix that used to sit on these spans is gone — two competing
   // background-color utilities made the bar colour order-dependent.
+  // Pages whose first section is a full blue band (About, Services,
+  // Contact) get the LIGHT header at the top: cream monogram + wordmark,
+  // cream menu bars and language badge — the blue logo and navy marks
+  // disappeared against the band. The homepage opens on the light hero.
+  const onBand = ['/about', '/services', '/contact'].includes(pathname)
+  const bar = onBand ? 'bg-creamtext' : 'bg-bevnavy'
+
   const burger = (
     <button
       type="button"
@@ -69,9 +76,9 @@ export default function Header() {
       aria-expanded={open}
       className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] transition"
     >
-      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
-      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
-      <span aria-hidden className="block h-[3px] w-[30px] bg-bevnavy" />
+      <span aria-hidden className={`block h-[3px] w-[30px] ${bar}`} />
+      <span aria-hidden className={`block h-[3px] w-[30px] ${bar}`} />
+      <span aria-hidden className={`block h-[3px] w-[30px] ${bar}`} />
     </button>
   )
 
@@ -86,10 +93,10 @@ export default function Header() {
         <div className="mx-auto flex h-[100px] max-w-[1600px] items-center justify-between px-5 sm:px-8">
           <div className="flex w-24 justify-start">{!scrolled && burger}</div>
           <Link to="/" className="notranslate flex items-center" translate="no" aria-label="Somya Life Sciences — home">
-            <Logo />
+            {onBand ? <Logo variant="cream" onRed /> : <Logo />}
           </Link>
           <div className="flex w-24 justify-end">
-            <LanguageSwitcher />
+            <LanguageSwitcher light={onBand} />
           </div>
         </div>
       </header>

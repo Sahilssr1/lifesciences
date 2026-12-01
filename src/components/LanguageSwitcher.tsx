@@ -139,7 +139,8 @@ function applyViaCombo(code: string, tries = 40) {
   if (tries > 0) window.setTimeout(() => applyViaCombo(code, tries - 1), 150)
 }
 
-export default function LanguageSwitcher() {
+/** `light`: cream badge for headers sitting on a blue band. */
+export default function LanguageSwitcher({ light = false }: { light?: boolean }) {
   const [lang, setLang] = useState('en')
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -216,7 +217,11 @@ export default function LanguageSwitcher() {
         aria-label={`Language: ${current.label}. Change language`}
         title="Change language"
         className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-display text-sm tracking-wide transition-colors duration-300 ${
-          open ? 'border-bevred bg-bevred text-creamtext' : 'border-bevnavy text-bevnavy hover:border-bevred hover:bg-bevred hover:text-creamtext'
+          open
+            ? 'border-bevred bg-bevred text-creamtext'
+            : light
+              ? 'border-creamtext text-creamtext hover:bg-creamtext hover:text-bevred'
+              : 'border-bevnavy text-bevnavy hover:border-bevred hover:bg-bevred hover:text-creamtext'
         }`}
       >
         {badge}

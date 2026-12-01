@@ -39,7 +39,10 @@ export default function AboutPage() {
             <Reveal>
               <h2
                 id="about-story"
-                className="display text-[clamp(2.4rem,5vw,4rem)] leading-[0.95] text-bevnavy"
+                className="display text-[clamp(2.4rem,5vw,4rem)] text-bevnavy"
+                // inline: the unlayered .display rule (0.9) beats leading-*,
+                // which crushed the wrapped lines together.
+                style={{ lineHeight: 1.02 }}
               >
                 Good language, plus the technology to deliver it well.
               </h2>
@@ -76,9 +79,12 @@ export default function AboutPage() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
+                {/* Caption BELOW the photo (it used to hang over the
+                    image's bottom edge and print across the picture). */}
                 <p
                   aria-hidden
-                  className="display pointer-events-none absolute -bottom-6 left-4 select-none text-[clamp(2.6rem,6vw,4.5rem)] leading-none text-bevred"
+                  className="display pointer-events-none mt-4 select-none text-[clamp(2rem,4.4vw,3.4rem)] text-bevred"
+                  style={{ lineHeight: 1 }}
                 >
                   The work, up close
                 </p>
@@ -99,7 +105,7 @@ export default function AboutPage() {
           className="h-[70svh] w-full object-cover"
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cream via-cream/60 to-transparent pb-6 pt-24">
-          <p className="display mx-auto max-w-7xl px-5 text-[clamp(2.4rem,6vw,5rem)] leading-[0.92] text-bevnavy sm:px-8">
+          <p className="display mx-auto max-w-7xl px-5 text-[clamp(2.4rem,6vw,5rem)] text-bevnavy sm:px-8" style={{ lineHeight: 1.02 }}>
             The science stays exact. In every language.
           </p>
         </div>
